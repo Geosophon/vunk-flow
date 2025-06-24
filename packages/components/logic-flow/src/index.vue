@@ -1,15 +1,17 @@
 <script lang="ts">
-import { props, emits } from './ctx'
 import { defineComponent } from 'vue'
+import { emits, props } from './ctx'
+
 export default defineComponent({
   name: 'VkLogicFlow',
-  emits,
   props,
+  emits,
   setup (props, { emit }) {
     return {}
   },
 })
 </script>
+
 <template>
   <div>LogicFlow</div>
 </template>
