@@ -1,2 +1,21 @@
+import type { EventArgs, LogicFlow } from '@logicflow/core'
+import type { ReturnVoid } from '@vunk/shared'
+import type { Emitter } from 'mitt'
 
-export {}
+export interface LoadEvent {
+  lf: LogicFlow
+}
+
+export type OnLoad = (e: LoadEvent) => ReturnVoid
+
+export interface LogicFlowEvents {
+  'node:click': EventArgs['node:click']
+  'node:mousedown': EventArgs['node:mousedown']
+  'blank:click': EventArgs['blank:click']
+  'node:mouseup': EventArgs['node:mouseup']
+  'node:move': any
+  'node:mousemove': EventArgs['node:mousemove']
+  [key: string | symbol]: any
+}
+
+export type LogicFlowEmitter = Emitter<LogicFlowEvents>

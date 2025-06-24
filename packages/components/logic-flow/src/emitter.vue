@@ -1,0 +1,40 @@
+<script lang="ts" setup>
+import type { LogicFlowEmitter } from './types'
+import mitt from 'mitt'
+import { provide } from 'vue'
+import { providerLogicFlowMitter, useLogicFlow } from './use'
+
+const lf = useLogicFlow()
+const emitter = mitt() as LogicFlowEmitter
+
+lf.on('node:click', (args) => {
+  emitter.emit('node:click', args)
+})
+lf.on('node:move', (args) => {
+  emitter.emit('node:move', args)
+})
+lf.on('node:mouseup', (args) => {
+  emitter.emit('node:mouseup', args)
+})
+lf.on('node:mousemove', (args) => {
+  emitter.emit('node:mousemove', args)
+})
+lf.on('node:mousedown', (args) => {
+  emitter.emit('node:mousedown', args)
+})
+lf.on('selection:changed', (args) => {
+  emitter.emit('selection:changed', args)
+})
+lf.on('blank:click', (args) => {
+  emitter.emit('blank:click', args)
+})
+lf.on('graph:rendered', (args) => {
+  emitter.emit('graph:rendered', args)
+})
+
+providerLogicFlowMitter(emitter)
+</script>
+
+<template>
+  <slot></slot>
+</template>
