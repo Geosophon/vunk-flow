@@ -23,6 +23,8 @@
   "dependencies": {
     "@arcgis/core": "^4.32.10",
     "@element-plus/icons-vue": "^2.3.1",
+    "@logicflow/core": "^2.0.16",
+    "@logicflow/vue-node-registry": "^1.0.18",
     "@skzz/platform": "0.0.0-alpha.76",
     "@vuesri/core": "^2.0.0",
     "@vuesri/three": "0.0.4",
