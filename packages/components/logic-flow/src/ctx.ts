@@ -1,10 +1,9 @@
-import type { Options } from '@logicflow/core'
 import type { PropType } from 'vue'
-import type { LoadEvent } from './types'
+import type { DefaultOptions, LoadEvent } from './types'
 
 export const props = {
   defaultOptions: {
-    type: Object as PropType<Partial<Options.Common>>,
+    type: Object as PropType<DefaultOptions>,
     default: () => ({}),
   },
 }

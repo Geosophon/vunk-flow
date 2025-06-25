@@ -1,14 +1,13 @@
 <script lang="ts" setup>
-import { getTeleport, register } from '@logicflow/vue-node-registry'
+import { getTeleport } from '@logicflow/vue-node-registry'
 import { ref } from 'vue'
 import { useLogicFlowEmitter } from './use'
 
 const flowId = ref('')
 const TeleportContainer = getTeleport()
 const { emitterOn } = useLogicFlowEmitter()
-
-emitterOn('graph:rendered', ({ lf }) => {
-  // flowId.value = lf.id
+emitterOn('graph:rendered', ({ graphModel }) => {
+  flowId.value = graphModel.flowId
 })
 </script>
 

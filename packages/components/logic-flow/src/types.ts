@@ -1,6 +1,8 @@
-import type { EventArgs, LogicFlow } from '@logicflow/core'
+import type { EventArgs, LogicFlow, Options } from '@logicflow/core'
 import type { ReturnVoid } from '@vunk/shared'
 import type { Emitter } from 'mitt'
+
+export type DefaultOptions = Partial<Options.Common>
 
 export interface LoadEvent {
   lf: LogicFlow

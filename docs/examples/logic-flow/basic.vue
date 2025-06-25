@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import { nextTick } from 'vue'
 
 const renderData = {
   // 节点数据
@@ -38,7 +39,8 @@ const renderData = {
   ],
 }
 
-const flowLoad: __VkLogicFlow.OnLoad = ({ lf }) => {
+const flowLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
+  await nextTick()
   lf.render(renderData)
 }
 </script>
