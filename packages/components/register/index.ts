@@ -1,0 +1,12 @@
+import type { App } from 'vue'
+import VkRegister from './src/index.vue'
+
+export * as __VkRegister from './src/types'
+
+VkRegister.install = (app: App): void => {
+  app.component(VkRegister.name || 'VkRegister', VkRegister)
+}
+export {
+  VkRegister,
+}
+export default VkRegister

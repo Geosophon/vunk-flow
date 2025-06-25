@@ -5,6 +5,10 @@
       {
         "link": "/logic-flow",
         "text": "LogicFlow"
+      },
+      {
+        "link": "/register",
+        "text": "Register"
       }
     ]
   }
