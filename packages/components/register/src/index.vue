@@ -22,7 +22,7 @@ export default defineComponent({
     class RegisterVueNodeModel extends VueNodeModel {
       setAttributes () {}
     }
-    watchEffect(() => {
+    watchEffect(() => { // 控制链接桩
       if (!props.getDefaultAnchor) {
         return
       }
