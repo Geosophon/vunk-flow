@@ -1,20 +1,14 @@
 <script lang="tsx">
-import type { EventCallback } from '@logicflow/core'
+import type { EventCallback, Model } from '@logicflow/core'
 import type { RegisterComponentProps } from './types'
 import { register, VueNodeModel, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { getValue } from '@vunk/core'
 import { noop } from '@vunk/shared/function'
-import { defineComponent, onBeforeUnmount, ref } from 'vue'
+import { defineComponent, onBeforeUnmount, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { createPropertyProxy } from './utils'
-
-// ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
-// ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
-class RegisterVueNodeModel extends VueNodeModel {
-  setAttributes () {}
-}
 
 export default defineComponent({
   name: 'VkRegister',
@@ -22,6 +16,18 @@ export default defineComponent({
   emits,
   setup (props, { slots }) {
     const lf = useLogicFlow()
+
+    // ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
+    // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
+    class RegisterVueNodeModel extends VueNodeModel {
+      setAttributes () {}
+    }
+    watchEffect(() => {
+      if (!props.getDefaultAnchor) {
+        return
+      }
+      RegisterVueNodeModel.prototype.getDefaultAnchor = props.getDefaultAnchor
+    })
 
     // 注册自定义 vue 节点
     register({

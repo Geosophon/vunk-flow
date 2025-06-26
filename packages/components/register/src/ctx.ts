@@ -1,4 +1,5 @@
 import type { PropType } from 'vue'
+import type { GetDefaultAnchor } from './types'
 
 export const props = {
   type: {
@@ -8,6 +9,11 @@ export const props = {
 
   effect: {
     type: Array as PropType<Array<string>>,
+    required: false as const,
+  },
+
+  getDefaultAnchor: {
+    type: Function as PropType<GetDefaultAnchor>,
     required: false as const,
   },
 }

@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import type { __VkRegister } from '@vunk-flow/components/register'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkRegister } from '@vunk-flow/components/register'
 import { nextTick } from 'vue'
@@ -25,6 +26,16 @@ const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
     edges: [],
   })
 }
+
+const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
+  const { x, y, width } = this
+  return [
+    {
+      x: x + width / 2,
+      y,
+    },
+  ]
+}
 </script>
 
 <template>
@@ -33,7 +44,10 @@ const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
       :default-options="flowOptions"
       @load="handleLoad"
     >
-      <VkRegister type="custom-vue-node">
+      <VkRegister
+        type="custom-vue-node"
+        :get-default-anchor="getDefaultAnchor"
+      >
         <template #default="{ node, properties }">
           <ElCard h-200px w-400px :header="node.properties.title">
             <p> count: {{ properties.count }}</p>
