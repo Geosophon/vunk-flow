@@ -10,6 +10,9 @@ const emitter = mitt() as LogicFlowEmitter
 lf.on('node:click', (args) => {
   emitter.emit('node:click', args)
 })
+lf.on('node:dragstart', (args) => {
+  emitter.emit('node:dragstart', args)
+})
 lf.on('node:move', (args) => {
   emitter.emit('node:move', args)
 })

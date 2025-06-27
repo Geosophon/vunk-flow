@@ -11,5 +11,14 @@
         "text": "Register"
       }
     ]
+  },
+  "node": {
+    "text": "Node",
+    "children": [
+      {
+        "link": "/collapse",
+        "text": "Collapse"
+      }
+    ]
   }
 }
