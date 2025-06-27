@@ -16,6 +16,15 @@ export const props = {
     type: Function as PropType<GetDefaultAnchor>,
     required: false as const,
   },
+
+  /**
+   * @description 阻止某些元素的的 mousedown 冒泡，以阻止后续拖拽
+   */
+  stopMousedownClass: {
+    type: Array<string>,
+    default: () => ['vk-register-stop-mousedown'],
+  },
+
 }
 
 export const emits = {

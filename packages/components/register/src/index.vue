@@ -3,10 +3,10 @@ import type { EventCallback, Model } from '@logicflow/core'
 import type { RegisterComponentProps } from './types'
 import { register, VueNodeModel, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
-import { useLogicFlow } from '@vunk-flow/composables'
+import { useLogicFlow, useLogicFlowEmitter } from '@vunk-flow/composables'
 import { getValue } from '@vunk/core'
 import { noop } from '@vunk/shared/function'
-import { defineComponent, onBeforeUnmount, ref, watchEffect } from 'vue'
+import { defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { createPropertyProxy } from './utils'
 
@@ -40,6 +40,7 @@ export default defineComponent({
           const properties = createPropertyProxy(
             nodeProps.node,
             {
+              self: nodeProps.node.properties,
               get: (target: VueNodeModel, path) => {
                 return getValue(target.getProperties(), path)
               },
@@ -80,6 +81,30 @@ export default defineComponent({
             nodeProps.node.width = width
             nodeProps.node.height = height
           })
+
+          /* 阻止 drag */
+          const stopMousedown = (e: MouseEvent) => {
+            const path = e.composedPath()
+            for (const item of path) {
+              if (
+                item instanceof HTMLElement
+              ) {
+                for (const className of props.stopMousedownClass) {
+                  if (item.classList.contains(className)) {
+                    e.stopPropagation()
+                    return
+                  }
+                }
+              }
+            }
+          }
+          onMounted(() => {
+            containerRef.value?.addEventListener('mousedown', stopMousedown)
+          })
+          onBeforeUnmount(() => {
+            containerRef.value?.removeEventListener('mousedown', stopMousedown)
+          })
+          /* 阻止 drag END */
 
           return () => (
             <div

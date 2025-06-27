@@ -4,6 +4,7 @@ import { set } from 'lodash-es'
 export function createPropertyProxy (
   target,
   handlers: {
+    self?: any
     get?: (target, path) => any
     set: (target, path, value) => void
   },
@@ -11,12 +12,14 @@ export function createPropertyProxy (
 ) {
   const getv = handlers.get || getValue
   const setv = handlers.set || set
+  const self = handlers.self || target
+
   const requiredHandlers = {
     get: getv,
     set: setv,
   }
 
-  return new Proxy({}, {
+  return new Proxy(self, {
     get (_, key) {
       const newPath = [...path, key]
       const value = requiredHandlers.get(target, newPath)

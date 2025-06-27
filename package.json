@@ -36,7 +36,7 @@
     "@vunk-flow/stores": "workspace:*",
     "@vunk/core": "1.4.4",
     "@vunk/flow": "workspace:*",
-    "@vunk/form": "2.9.1",
+    "@vunk/form": "2.10.0",
     "@vunk/plus": "^1.4.2",
     "@vunk/shared": "^0.8.8",
     "@vunk/skzz": "0.0.0-alpha.111",
