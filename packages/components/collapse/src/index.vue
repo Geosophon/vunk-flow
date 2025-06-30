@@ -5,7 +5,7 @@ import { useModelComputed } from '@vunk/core/composables'
 import { VkfEditableText } from '@vunk/form/components/editable-text'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { ElCollapseTransition } from 'element-plus'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { props as dProps, emits } from './ctx'
 
 defineOptions({
@@ -34,7 +34,9 @@ function expandRender () {
       'is-active': model.value,
     },
     onClick: () => {
-      model.value = !model.value
+      setTimeout(() => {
+        model.value = !model.value
+      })
     },
   })
 }
@@ -90,6 +92,7 @@ function expandRender () {
 .vk-collapse{
  background-color: var(--el-fill-color-blank);
 }
+
 .vk-collapse-header{
   display: grid;
   grid-template-columns: auto  1fr auto;
@@ -124,7 +127,9 @@ function expandRender () {
 }
 .vk-collapse-header__title {
   overflow: hidden;
+  font-weight: bold;
 }
+
 .vk-collapse-header__trailing {
 
 }
