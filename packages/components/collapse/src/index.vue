@@ -30,7 +30,7 @@ function expandRender () {
     color: 'var(--vk-collapse-icon-color)',
     shape: 'square',
     class: {
-      'vk-collapse__icon': true,
+      'vk-collapse-header__expand': true,
       'is-active': model.value,
     },
     onClick: () => {
@@ -45,13 +45,34 @@ function expandRender () {
     <template #one>
       <div class="vk-collapse-header">
         <slot name="header" :expand-render="expandRender">
-          <component
-            :is="expandRender"
-          ></component>
+          <div class="vk-collapse-header__leading">
+            <slot
+              name="header__leading"
+              :expand-render="expandRender"
+            >
+              <component
+                :is="expandRender"
+              ></component>
+            </slot>
+          </div>
+
           <VkfEditableText
             v-model="title"
+            class="vk-collapse-header__title"
             v-bind="titleProps"
-          ></VkfEditableText>
+            :text-props="{
+              placement: 'top',
+              truncated: true,
+            }"
+          >
+          </VkfEditableText>
+
+          <div class="vk-collapse-header__trailing">
+            <slot
+              name="header__trailing"
+              :expand-render="expandRender"
+            ></slot>
+          </div>
         </slot>
       </div>
     </template>
@@ -70,22 +91,41 @@ function expandRender () {
  background-color: var(--el-fill-color-blank);
 }
 .vk-collapse-header{
-  display: flex;
+  display: grid;
+  grid-template-columns: auto  1fr auto;
   align-items: center;
+  justify-items: start;
 }
+
+.vk-collapse-header .el-form-item__content {
+  flex-wrap: nowrap;
+}
+
 .vk-collapse-header .el-form-item {
   margin-bottom: 0;
 }
-
-.vk-collapse__icon {
+.vk-collapse-header__expand {
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
-.vk-collapse__icon.is-active {
+.vk-collapse-header__expand.is-active {
   transform:  rotate(90deg);
 }
-.vk-collapse__icon:hover {
+.vk-collapse-header__expand:hover {
   /* --vk-collapse-icon-bg: var(--el-color-primary-light-9); */
   --vk-collapse-icon-color: var(--el-color-primary);
   cursor: pointer;
+}
+
+.vk-collapse-header__leading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vk-collapse-header__title {
+  overflow: hidden;
+}
+.vk-collapse-header__trailing {
+
 }
 </style>

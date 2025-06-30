@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import type { __VkRegister } from '@vunk-flow/components/register'
+import { More } from '@element-plus/icons-vue'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkRegister } from '@vunk-flow/components/register'
+import { VkAvatar } from '@vunk/plus/components/avatar'
 import { nextTick } from 'vue'
 
 const flowOptions: __VkLogicFlow.DefaultOptions = {
@@ -59,7 +61,22 @@ const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
                 required: true,
               }"
             >
-              <div h-200px></div>
+              <template #header__leading="{ expandRender }">
+                <el-avatar
+                  draggable="false"
+                  :size="30"
+                  src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
+                  ml-s
+                />
+                <component :is="expandRender"></component>
+              </template>
+
+              <template #header__trailing>
+                <VkAvatar
+                  :icon="More"
+                ></VkAvatar>
+              </template>
+              <div h-400px></div>
             </VkCollapse>
           </ElForm>
         </template>
