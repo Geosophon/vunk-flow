@@ -25,7 +25,7 @@ importers:
         version: 0.0.0-alpha.76
       '@vuesri/core':
         specifier: ^2.0.0
-        version: 2.0.0(@arcgis/core@4.32.10)(@vunk/core@1.4.4)(vue@3.5.13(typescript@5.8.3))
+        version: 2.0.0(@arcgis/core@4.32.10)(@vunk/core@1.6.5)(vue@3.5.13(typescript@5.8.3))
       '@vuesri/three':
         specifier: 0.0.4
         version: 0.0.4
@@ -48,20 +48,20 @@ importers:
         specifier: workspace:*
         version: link:packages/stores
       '@vunk/core':
-        specifier: 1.4.4
-        version: 1.4.4
+        specifier: 1.6.5
+        version: 1.6.5
       '@vunk/flow':
         specifier: workspace:*
         version: link:packages/entry
       '@vunk/form':
-        specifier: 2.10.0
-        version: 2.10.0
+        specifier: 2.10.4
+        version: 2.10.4
       '@vunk/plus':
-        specifier: ^1.4.2
-        version: 1.4.2
+        specifier: ^1.5.1
+        version: 1.5.1
       '@vunk/shared':
-        specifier: ^0.8.8
-        version: 0.8.8
+        specifier: ^0.8.17
+        version: 0.8.17
       '@vunk/skzz':
         specifier: 0.0.0-alpha.111
         version: 0.0.0-alpha.111
@@ -2545,20 +2545,20 @@ packages:
   '@vueuse/shared@9.13.0':
     resolution: {integrity: sha512-UrnhU+Cnufu4S6JLCPZnkWh0WwZGUp72ktOF2DFptMlOs3TOdVv8xJN53zhHGARmVOsz5KqOls09+J1NR6sBKw==}
 
-  '@vunk/core@1.4.4':
-    resolution: {integrity: sha512-b/Oa/Xnx56xqtuXsUA2ZeYdt2NNJdwUyXggQImjvWJ9EwQceXuyxIUog52fXDphmx/GuHbNa5BYd3BoHzWHTZg==}
+  '@vunk/core@1.6.5':
+    resolution: {integrity: sha512-plDN+pMJ2WOgKIhlHGVZqQeHa4QugKSX2wlZNsHPFPF6/7HKY5ug7VfgbGDeZCm2X9fSX/gqNjkUHUQOtZ9zpw==}
 
-  '@vunk/form@2.10.0':
-    resolution: {integrity: sha512-ZK5E3jU6O7Ci3JsR68zYp72is/rg9oOqk0zJ1qNzTEXCw+5sN2DXS6CEERvKrImDJJhDcXlun+bIJeZj/ZHV3A==}
+  '@vunk/form@2.10.4':
+    resolution: {integrity: sha512-0/Y4YLAqMK/V3Xcl0T3JOkBQpl05no+LtMJznk99QSxrM29CEOSxJPXlhs1yxaqdVfd4IIPDgwnsEfe0XBcrLA==}
 
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
 
-  '@vunk/plus@1.4.2':
-    resolution: {integrity: sha512-Zh/zLlSZgDP5yuzHGT8tDJtrHj82HbmgmhJZBxl+Hd3uZJ8KQaIdCfSvoGU0Hw5Na/2NcIPnDJtceTaAASNmGg==}
+  '@vunk/plus@1.5.1':
+    resolution: {integrity: sha512-vRcG/At1B2aefKtIq2t7F/Q5mRyQLI+1utSi3OBi2q6aT5X/SjeFkGaaHQfVpEy1Gzuf9Q0mxi/cvIe24dgQwg==}
 
-  '@vunk/shared@0.8.8':
-    resolution: {integrity: sha512-It2fDPnCNTxGLT8aUSTuiIiddIgp2VKQFwYFrM9thuOM/S6lVWagpCh8hHhX/EHqTRUKeJuF0nDt014+7ZeMdg==}
+  '@vunk/shared@0.8.17':
+    resolution: {integrity: sha512-/maFPIlSkaklEg06uulpflAUf05U9KaDtMl3qkcfDoPO2SA8kqRq2LrI3uSJ72yZacdY3gyjFpwnPsFkbtiugg==}
 
   '@vunk/skzz@0.0.0-alpha.111':
     resolution: {integrity: sha512-Vk/47vffp+RsFXIN0qjdZ943YibHqMuv9SHzsSXGQImXY8p3EO4nJgdXvEyig4FaKZZhIGxNXsYAO9VC8wl3YA==}
@@ -3260,7 +3260,7 @@ packages:
     resolution: {integrity: sha512-mEQCMmwJu317oSz8CwdIOdwf3xMif1ttiM8LTufzc3g6kR+9Pe236twL8j3IYT1F7GfRgGcW6MWxzZjLIkuHIg==}
 
   delayed-stream@1.0.0:
-    resolution: {integrity: sha1-3zrhmayt+31ECqrgsp4icrJOxhk=}
+    resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
     engines: {node: '>=0.4.0'}
 
   depd@2.0.0:
@@ -9321,11 +9321,11 @@ snapshots:
 
   '@vue/shared@3.5.13': {}
 
-  '@vuesri/core@2.0.0(@arcgis/core@4.32.10)(@vunk/core@1.4.4)(vue@3.5.13(typescript@5.8.3))':
+  '@vuesri/core@2.0.0(@arcgis/core@4.32.10)(@vunk/core@1.6.5)(vue@3.5.13(typescript@5.8.3))':
     dependencies:
       '@arcgis/core': 4.32.10
       '@vueuse/core': 10.11.1(vue@3.5.13(typescript@5.8.3))
-      '@vunk/core': 1.4.4
+      '@vunk/core': 1.6.5
       lodash-es: 4.17.21
       vue: 3.5.13(typescript@5.8.3)
     transitivePeerDependencies:
@@ -9416,15 +9416,15 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@vunk/core@1.4.4': {}
+  '@vunk/core@1.6.5': {}
 
-  '@vunk/form@2.10.0': {}
+  '@vunk/form@2.10.4': {}
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
-  '@vunk/plus@1.4.2': {}
+  '@vunk/plus@1.5.1': {}
 
-  '@vunk/shared@0.8.8': {}
+  '@vunk/shared@0.8.17': {}
 
   '@vunk/skzz@0.0.0-alpha.111': {}
 
