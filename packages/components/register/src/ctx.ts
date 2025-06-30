@@ -1,5 +1,7 @@
+import type { AnyFunc } from '@vunk/shared'
 import type { PropType } from 'vue'
 import type { GetDefaultAnchor } from './types'
+import { RegisterModel } from './Model'
 
 export const props = {
   type: {
@@ -12,9 +14,19 @@ export const props = {
     required: false as const,
   },
 
+  /**
+   * @description
+   */
+  createModel: {
+    type: Function as PropType<AnyFunc>,
+    default: () => RegisterModel,
+  },
+
+  /**
+   *  @description 获取默认的锚点配置
+   */
   getDefaultAnchor: {
     type: Function as PropType<GetDefaultAnchor>,
-    required: false as const,
   },
 
   /**

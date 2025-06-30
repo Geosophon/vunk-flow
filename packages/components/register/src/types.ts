@@ -11,3 +11,4 @@ export interface AnchorConfig extends Model.AnchorConfig {
 }
 
 export type GetDefaultAnchor = (this: VueNodeModel) => AnchorConfig[]
+export type CreateModel = (props, ctx) => VueNodeModel

@@ -1,9 +1,10 @@
 <script lang="tsx">
-import type { EventCallback, Model } from '@logicflow/core'
+import type { EventCallback } from '@logicflow/core'
+import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { RegisterComponentProps } from './types'
-import { register, VueNodeModel, vueNodesMap } from '@logicflow/vue-node-registry'
+import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
-import { useLogicFlow, useLogicFlowEmitter } from '@vunk-flow/composables'
+import { useLogicFlow } from '@vunk-flow/composables'
 import { getValue } from '@vunk/core'
 import { noop } from '@vunk/shared/function'
 import { defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
@@ -14,14 +15,14 @@ export default defineComponent({
   name: 'VkRegister',
   props,
   emits,
-  setup (props, { slots }) {
+  setup (props, ctx) {
+    const { slots } = ctx
     const lf = useLogicFlow()
 
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
-    class RegisterVueNodeModel extends VueNodeModel {
-      setAttributes () {}
-    }
+    const RegisterVueNodeModel = props.createModel(props, ctx)
+
     watchEffect(() => { // 控制链接桩
       if (!props.getDefaultAnchor) {
         return
@@ -128,5 +129,14 @@ export default defineComponent({
 <style>
 .vk-register-x{
   width: max-content;
+  overflow: hidden;
+  border-radius: var(--el-border-radius-base);
+  border: 2px solid var(--el-border-color);
+}
+.vk-register-x:hover {
+ box-shadow: 0px 6px 24px 0px rgba(31, 35, 41, 0.08);
+}
+.lf-node-selected .vk-register-x {
+   border: 2px solid var(--el-color-primary);
 }
 </style>

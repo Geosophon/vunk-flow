@@ -1,9 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
-import { createRouter, createWebHashHistory } from 'vue-router'
-import Layout from '@/layouts/default/index.vue'
-import _PLAY from './_play'
-import _TEMPLATE_PAGE from './_template-page'
-import _UI_CONFIG from './_ui-config'
+import { createRouter, createWebHashHistory, RouterView } from 'vue-router'
 
 export const routes: Array<RouteRecordRaw> = [
   {
@@ -18,7 +14,7 @@ export const routes: Array<RouteRecordRaw> = [
 
   {
     path: '/home',
-    component: Layout,
+    component: RouterView,
 
     meta: {
       display: 1,
@@ -40,25 +36,6 @@ export const routes: Array<RouteRecordRaw> = [
     ],
   },
 
-  {
-    path: '/login',
-    meta: {
-      display: 0,
-    },
-    component: () => import('_v/_login/index.vue'),
-  },
-
-  {
-    path: '/login/:platform',
-    props: true,
-    meta: {
-      display: 0,
-    },
-    component: () => import('_v/_login/index.vue'),
-  },
-  ..._UI_CONFIG,
-  ..._TEMPLATE_PAGE,
-  ..._PLAY,
 ]
 
 const router = createRouter({
