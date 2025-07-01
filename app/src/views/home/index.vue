@@ -2,24 +2,17 @@
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { nextTick } from 'vue'
-import { RegisterBaseNode } from '@/workflow/base-node'
+import { RegisterBaseNode, BaseNodeConst } from '@/workflow/base-node'
 import { RegisterStartNode, StartNodeConst } from '@/workflow/start-node'
+import { AiChatNodeConst, RegisterAiChatNode } from '@/workflow/ai-chat-node'
 
 const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   await nextTick()
   lf.render({
     nodes: [
-      {
-        type: 'base-node',
-        x: 1980,
-        y: 3340,
-        properties: {
-          title: '基础节点',
-          count: 0,
-        },
-      },
-
-      StartNodeConst.node
+      BaseNodeConst.node,
+      StartNodeConst.node,
+      AiChatNodeConst.node,
     ],
     edges: [],
   })
@@ -38,5 +31,6 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
   <VkLogicFlow :default-options="flowOptions" @load="handleLoad">
     <RegisterBaseNode />
     <RegisterStartNode />
+    <RegisterAiChatNode />
   </VkLogicFlow>
 </template>
