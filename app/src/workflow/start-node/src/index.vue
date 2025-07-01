@@ -35,6 +35,7 @@ const _p = (v: StartNodeProperties) =>  v
   >
     <template #default="{ properties }">
       <VkCollapse
+        v-model="properties.showNode"
         v-model:title="properties.stepName"
         plr-m
         w-300px
