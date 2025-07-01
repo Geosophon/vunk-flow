@@ -45,5 +45,6 @@ export class RegisterView extends VueNodeView {
       ],
     )
   }
+  
 
 }
