@@ -4,32 +4,36 @@ import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkRegister } from '@vunk-flow/components/register'
 import Copyable from '@/components/Copyable/index.vue'
 import Icon from './icon.vue'
+import { StartNodeProperties } from './types'
+import { name } from './const'
+
+defineOptions({
+  name
+})
 
 const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
   return []
 }
 
-const globalFields = [
-  { label: '当前时间', value: 'time' },
-  { label: '历史聊天记录', value: 'history_context' },
-  { label: '对话 ID', value: 'chat_id' },
-]
+const _p = (v: StartNodeProperties) =>  v
+
 </script>
 
 <template>
   <VkRegister
-    type="start-node"
+    :type="name"
     :get-default-anchor="getDefaultAnchor"
     :stop-mousedown-class="['el-input']"
   >
     <template #default="{ properties }">
       <VkCollapse
-        v-model:title="properties.title"
+        v-model:title="properties.stepName"
         plr-m
         w-300px
         :title-props="{
-          prop: 'title',
+          prop: 'stepName',
           required: true,
+          readonly: true,
         }"
       >
         <template #header__leading="{ expandRender }">
@@ -43,14 +47,29 @@ const globalFields = [
 
         <div sub-mt-s mb-m>
           <Copyable
-            v-for="field in globalFields"
+            v-for="field in properties.config.globalFields"
             :key="field.value"
             :label="field.label"
             :value="field.value"
             :format-copy-value="({ value }) => `{{ global.${value} }}`"
           ></Copyable>
         </div>
+        <template #footer>
+          <h5 class="title-decoration-1" mtb-m>
+            输出参数
+          </h5>
+          <div sub-mt-s mb-m>
+            <Copyable
+              v-for="field in properties.config.fields"
+              :key="field.value"
+              :label="field.label"
+              :value="field.value"
+              :format-copy-value="({ value }) => `{{ ${properties.stepName}.${value} }}`"
+            ></Copyable>
+          </div>
+        </template>
       </VkCollapse>
     </template>
+
   </VkRegister>
 </template>

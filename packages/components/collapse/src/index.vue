@@ -5,7 +5,7 @@ import { useModelComputed } from '@vunk/core/composables'
 import { VkfEditableText } from '@vunk/form/components/editable-text'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { ElCollapseTransition } from 'element-plus'
-import { h, nextTick } from 'vue'
+import { h } from 'vue'
 import { props as dProps, emits } from './ctx'
 
 defineOptions({
@@ -84,6 +84,7 @@ function expandRender () {
           <slot></slot>
         </div>
       </ElCollapseTransition>
+      <slot name="footer"></slot>
     </template>
   </VkDuplexCalc>
 </template>
