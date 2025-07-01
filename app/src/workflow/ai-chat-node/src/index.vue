@@ -12,15 +12,18 @@ defineOptions({
 
 
 const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
- const { x, y, width } = this
+ const { x, y, width, id } = this
   
   return [
     {
+      id: `${id}-left`,
       x: x - width / 2,
       y,
       magnetRule: MagnetRule.passive,
+      edgeAddable: false
     },
     {
+      id: `${id}-right`,
       x: x + width / 2,
       y,
       magnetRule: MagnetRule.active,
