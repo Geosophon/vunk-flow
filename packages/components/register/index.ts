@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 import VkRegister from './src/index.vue'
-
+export * from './src/const'
 export { RegisterModel } from './src/Model'
 export * as __VkRegister from './src/types'
 
