@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+  <!-- 背景改为透明，移除原背景圆形 -->
+  
+  <!-- 整体向下位移2px，使机器人垂直居中 -->
+  <g transform="translate(0,2)">
+    <!-- 机器人头部（白色线条） -->
+    <rect x="8" y="8" width="14" height="14" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+
+    <!-- 左右耳朵（白色线条） -->
+    <rect x="5" y="12" width="1" height="6" rx="0.5" ry="0.5" fill="none" stroke="#FFFFFF" stroke-width="0.75" />
+    <rect x="24" y="12" width="1" height="6" rx="0.5" ry="0.5" fill="none" stroke="#FFFFFF" stroke-width="0.75" />
+
+    <!-- 天线左 -->
+    <line x1="12" y1="8" x2="12" y2="4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    <circle cx="12" cy="3" r="1" fill="#FFFFFF" />
+
+    <!-- 天线右 -->
+    <line x1="18" y1="8" x2="18" y2="4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+    <circle cx="18" cy="3" r="1" fill="#FFFFFF" />
+
+    <!-- 眼睛 -->
+    <circle cx="12" cy="15" r="1.5" fill="#FFFFFF" />
+    <circle cx="18" cy="15" r="1.5" fill="#FFFFFF" />
+
+    <!-- 嘴巴 -->
+    <line x1="13" y1="19" x2="17" y2="19" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+</svg>

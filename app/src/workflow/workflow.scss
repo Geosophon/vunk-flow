@@ -12,3 +12,10 @@
     background: var(--el-color-primary);
   }
 }
+
+.avatar-gradient {
+  background: var(
+    --app-avatar-gradient-color,
+    linear-gradient(270deg, #9258f7 0%, #3370FF 100%)
+  );
+}

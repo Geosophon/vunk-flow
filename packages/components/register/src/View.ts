@@ -4,7 +4,8 @@ import { AnchorConfig } from './types'
 import {} from 'preact'
 import { MagnetRule } from './const'
 import connectSvgStr from './connect.svg?raw'
-import unconnectSvgStr from './unconnect.svg?raw'
+import passiveSvgStr from './passive.svg?raw'
+import activeSvgStr from './active.svg?raw'
 
 export class RegisterView extends VueNodeView {
   getAnchorShape (anchorData: AnchorConfig) {
@@ -22,8 +23,8 @@ export class RegisterView extends VueNodeView {
       'foreignObject',
       {
         ...anchorData,
-        x: x - 10,
-        y: y - 12,
+        x: x - 14,
+        y: y - 15,
         width: 30,
         height: 30,
       },
@@ -34,7 +35,11 @@ export class RegisterView extends VueNodeView {
           dangerouslySetInnerHTML: {
             __html: isConnect
               ? connectSvgStr
-              : unconnectSvgStr,
+              : (
+                magnetRule == MagnetRule.active
+                  ? activeSvgStr
+                  : passiveSvgStr
+              ),
           },
         }),
       ],
