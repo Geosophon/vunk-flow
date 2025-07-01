@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { __VkRegister } from '@vunk-flow/components/register'
 import { VkCollapse } from '@vunk-flow/components/collapse'
-import { VkRegister } from '@vunk-flow/components/register'
+import { MagnetRule, VkRegister } from '@vunk-flow/components/register'
 import Copyable from '@/components/Copyable/index.vue'
 import Icon from './icon.vue'
 import { StartNodeProperties } from './types'
@@ -12,7 +12,15 @@ defineOptions({
 })
 
 const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
-  return []
+  const { x, y, width } = this
+  
+  return [
+    {
+      x: x + width / 2,
+      y,
+      magnetRule: MagnetRule.active,
+    }
+  ]
 }
 
 const _p = (v: StartNodeProperties) =>  v

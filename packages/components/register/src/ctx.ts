@@ -2,6 +2,12 @@ import type { AnyFunc } from '@vunk/shared'
 import type { PropType } from 'vue'
 import type { GetDefaultAnchor } from './types'
 import { RegisterModel } from './Model'
+import { RegisterView } from './View'
+
+
+const createModel: AnyFunc = () => class DefaultRegisterModel extends RegisterModel {}
+
+const createView: AnyFunc = () => class DefaultRegisterView extends RegisterView {}
 
 export const props = {
   type: {
@@ -15,11 +21,19 @@ export const props = {
   },
 
   /**
-   * @description
+   *  @description class VueNodeView
    */
   createModel: {
     type: Function as PropType<AnyFunc>,
-    default: () => RegisterModel,
+    default: createModel,
+  },
+
+  /**
+   * @description class VueNodeView
+   */
+  createView: {
+    type: Function as PropType<AnyFunc>,
+    default: createView,
   },
 
   /**

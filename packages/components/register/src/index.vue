@@ -21,7 +21,8 @@ export default defineComponent({
 
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
-    const RegisterVueNodeModel = props.createModel(props, ctx)
+    const RegisterVueNodeModel = props.createModel!(props, ctx)
+    const RegisterVueNodeView = props.createView!(props, ctx)
 
     watchEffect(() => { // 控制链接桩
       if (!props.getDefaultAnchor) {
@@ -118,7 +119,9 @@ export default defineComponent({
         },
       },
       model: RegisterVueNodeModel,
+      view: RegisterVueNodeView,
       effect: props.effect,
+  
     }, lf)
 
     return () => null
@@ -138,5 +141,9 @@ export default defineComponent({
 }
 .lf-node-selected .vk-register-x {
    border: 2px solid var(--el-color-primary);
+}
+
+.vk-register-anchor {
+  color: var(--el-color-primary);
 }
 </style>
