@@ -36,7 +36,8 @@ function handlePush() {
     <template #default="{ node, properties }">
       <ElForm :model="node.properties">
         <VkCollapse
-          v-model:title="properties.title" plr-m
+          v-model="properties.showNode"
+          v-model:title="properties.stepName" plr-m
           w-400px
           :title-props="{
             prop: 'title',
