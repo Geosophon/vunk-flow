@@ -5,7 +5,7 @@ import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { MagnetRule, VkRegister } from '@vunk-flow/components/register'
 import Copyable from '@/components/Copyable/index.vue'
-import { defaultNodeProperties, name } from './const'
+import { defaultNodeProperties, description, name } from './const'
 import Icon from './icon.vue'
 
 defineOptions({
@@ -35,7 +35,7 @@ const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
 const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   label: defaultNodeProperties.stepName,
   value: name,
-  description: '与 AI 大模型进行对话',
+  description,
 }
 </script>
 
@@ -83,7 +83,7 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
 
   <VkNodeSegment v-bind="nodeSegmentAttrs">
     <template #icon>
-      <Icon />
+      <Icon :size="32" />
     </template>
   </VkNodeSegment>
 </template>
