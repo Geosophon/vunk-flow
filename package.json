@@ -33,6 +33,7 @@
     "@vunk-flow/api": "workspace:*",
     "@vunk-flow/components": "workspace:*",
     "@vunk-flow/composables": "workspace:*",
+    "@vunk-flow/icons": "workspace:*",
     "@vunk-flow/shared": "workspace:*",
     "@vunk-flow/stores": "workspace:*",
     "@vunk/core": "1.6.5",

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { NormalObject } from '@vunk/shared'
 import { useLogicFlow } from '@vunk-flow/composables'
+import { VkContractIcon } from '@vunk-flow/icons/contract'
+import { VkExtendIcon } from '@vunk-flow/icons/extend'
+import { VkFitviewIcon } from '@vunk-flow/icons/fitview'
+import { VkMagicwandIcon } from '@vunk-flow/icons/magicwand'
 
 const lf = useLogicFlow()
 function zoomIn () {
@@ -33,50 +37,43 @@ function extend () {
   <el-card shadow="always" class="workflow-control">
     <el-button link @click="zoomOut">
       <el-tooltip
-        class="box-item"
         effect="dark"
         content="缩小"
         placement="top"
       >
-        <el-icon :size="16" title="缩小">
+        <el-icon :size="16">
           <ZoomOut />
         </el-icon>
       </el-tooltip>
     </el-button>
     <el-button link @click="zoomIn">
       <el-tooltip
-        class="box-item"
         effect="dark"
         content="放大"
         placement="top"
       >
-        <el-icon :size="16" title="放大">
+        <el-icon :size="16">
           <ZoomIn />
         </el-icon>
       </el-tooltip>
     </el-button>
     <el-button link @click="fitView">
       <el-tooltip
-        class="box-item"
         effect="dark"
         content="适应"
         placement="top"
       >
-        <AppIcon
-          icon-name="app-fitview"
-          title="适应"
-        ></AppIcon>
+        <VkFitviewIcon></VkFitviewIcon>
       </el-tooltip>
     </el-button>
     <el-divider direction="vertical" />
     <el-button link @click="retract">
       <el-tooltip
-        class="box-item"
         effect="dark"
         content="收起全部节点"
         placement="top"
       >
-        1
+        <VkContractIcon />
       </el-tooltip>
     </el-button>
     <el-button link @click="extend">
@@ -86,7 +83,7 @@ function extend () {
         content="展开全部节点"
         placement="top"
       >
-        2
+        <VkExtendIcon></VkExtendIcon>
       </el-tooltip>
     </el-button>
     <el-button link @click="layout">
@@ -96,7 +93,7 @@ function extend () {
         content="一键布局"
         placement="top"
       >
-        3
+        <VkMagicwandIcon />
       </el-tooltip>
     </el-button>
 
