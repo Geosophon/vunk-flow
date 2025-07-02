@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { Ref } from 'vue'
 import { LogicFlow } from '@logicflow/core'
-import { defineComponent, onMounted, ref } from 'vue'
+import { defineComponent, onMounted, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import Emitter from './emitter.vue'
 import TeleportContainer from './TeleportContainer.vue'
@@ -25,6 +25,11 @@ export default defineComponent({
         // 其他配置
         ...props.defaultOptions,
       })
+
+      watchEffect(() => {
+        props.defaultEdgeType && lf.setDefaultEdgeType(props.defaultEdgeType)
+      })
+
       ready.value = true
       provideLogicFlow(lf)
       emit('load', { lf })

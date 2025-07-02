@@ -1,22 +1,22 @@
-import { VueNodeView } from '@logicflow/vue-node-registry'
+import type { AnchorConfig } from './types'
 import { h } from '@logicflow/core'
-import { AnchorConfig } from './types'
+import { VueNodeView } from '@logicflow/vue-node-registry'
 import {} from 'preact'
-import { MagnetRule } from './const'
-import connectSvgStr from './connect.svg?raw'
-import passiveSvgStr from './passive.svg?raw'
 import activeSvgStr from './active.svg?raw'
+import connectSvgStr from './connect.svg?raw'
+import { MagnetRule } from './const'
+import passiveSvgStr from './passive.svg?raw'
 
 export class RegisterView extends VueNodeView {
   getAnchorShape (anchorData: AnchorConfig) {
     const { x, y, magnetRule } = anchorData
     let isConnect = false
 
-    if (magnetRule == MagnetRule.passive) {
-      isConnect = this.props.graphModel.edges.some(edge => edge.targetAnchorId == anchorData.id)
+    if (magnetRule === MagnetRule.passive) {
+      isConnect = this.props.graphModel.edges.some(edge => edge.targetAnchorId === anchorData.id)
     }
     else {
-      isConnect = this.props.graphModel.edges.some(edge => edge.sourceAnchorId == anchorData.id)
+      isConnect = this.props.graphModel.edges.some(edge => edge.sourceAnchorId === anchorData.id)
     }
 
     return h(
@@ -30,21 +30,20 @@ export class RegisterView extends VueNodeView {
       },
       [
         h('div', {
-          class: 'vk-register-anchor' 
-            + (isConnect ? ' is-connect' : ''),
+          class: `vk-register-anchor${
+            isConnect ? ' is-connect' : ''
+          }`,
           dangerouslySetInnerHTML: {
             __html: isConnect
               ? connectSvgStr
               : (
-                magnetRule == MagnetRule.active
-                  ? activeSvgStr
-                  : passiveSvgStr
+                magnetRule === MagnetRule.passive
+                  ? passiveSvgStr
+                  : activeSvgStr
               ),
           },
         }),
       ],
     )
   }
-  
-
 }
