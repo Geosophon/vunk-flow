@@ -12,8 +12,17 @@
       }
     ]
   },
-  "node": {
-    "text": "Node",
+  "edge": {
+    "text": "Edge",
+    "children": [
+      {
+        "link": "/edge-maxkb",
+        "text": "EdgeMaxkb"
+      }
+    ]
+  },
+  "layout": {
+    "text": "Layout",
     "children": [
       {
         "link": "/collapse",

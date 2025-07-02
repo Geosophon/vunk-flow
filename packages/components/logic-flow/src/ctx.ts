@@ -6,6 +6,11 @@ export const props = {
     type: Object as PropType<DefaultOptions>,
     default: () => ({}),
   },
+
+  defaultEdgeType: {
+    type: String,
+    required: false,
+  },
 }
 
 export const emits = {

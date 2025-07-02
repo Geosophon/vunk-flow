@@ -1,5 +1,3 @@
-
-
 export enum MagnetRule {
   /**
    * 当前节点只允许主动输出
@@ -15,4 +13,3 @@ export enum MagnetRule {
    */
   passive = 'passive',
 }
-
