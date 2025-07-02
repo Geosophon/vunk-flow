@@ -44,6 +44,9 @@ importers:
       '@vunk-flow/composables':
         specifier: workspace:*
         version: link:packages/composables
+      '@vunk-flow/icons':
+        specifier: workspace:*
+        version: link:packages/icons
       '@vunk-flow/shared':
         specifier: workspace:*
         version: link:packages/shared
@@ -299,6 +302,8 @@ importers:
   packages/composables: {}
 
   packages/entry: {}
+
+  packages/icons: {}
 
   packages/shared:
     dependencies:
