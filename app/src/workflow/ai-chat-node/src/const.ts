@@ -3,6 +3,8 @@ import type { BaseNodeProperties } from './types'
 
 export const name = 'ai-chat-node'
 
+export const description = '与 AI 大模型进行对话'
+
 export const defaultNodeProperties: BaseNodeProperties = {
   stepName: 'AI 对话',
   config: {

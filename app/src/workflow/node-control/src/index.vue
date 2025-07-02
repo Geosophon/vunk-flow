@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import type { NormalObject } from '@vunk/shared'
+import { CirclePlus } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { VkContractIcon } from '@vunk-flow/icons/contract'
 import { VkExtendIcon } from '@vunk-flow/icons/extend'
 import { VkFitviewIcon } from '@vunk-flow/icons/fitview'
 import { VkMagicwandIcon } from '@vunk-flow/icons/magicwand'
+import { NodeMenu } from '@/workflow/node-menu'
 
 const lf = useLogicFlow()
 function zoomIn () {
@@ -86,6 +88,7 @@ function extend () {
         <VkExtendIcon></VkExtendIcon>
       </el-tooltip>
     </el-button>
+
     <el-button link @click="layout">
       <el-tooltip
         class="box-item"
@@ -96,6 +99,21 @@ function extend () {
         <VkMagicwandIcon />
       </el-tooltip>
     </el-button>
+
+    <el-divider direction="vertical" />
+    <el-dropdown class="el-button is-link" trigger="click">
+      <ElButton
+        link
+        :style="{ padding: '0' }"
+      >
+        <el-icon :size="16">
+          <CirclePlus />
+        </el-icon>
+      </ElButton>
+      <template #dropdown>
+        <NodeMenu />
+      </template>
+    </el-dropdown>
 
     <slot name="after"></slot>
   </el-card>
