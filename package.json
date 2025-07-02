@@ -21,6 +21,7 @@
     "rm:nm": "find . -name \"node_modules\" -type d -prune -exec rm -rf '{}' +"
   },
   "dependencies": {
+    "@antv/layout": "1.2.14-beta.8",
     "@arcgis/core": "^4.32.10",
     "@element-plus/icons-vue": "^2.3.1",
     "@logicflow/core": "^2.0.16",
@@ -49,6 +50,7 @@
     "@lib-env/build-constants": "workspace:*",
     "@lib-env/build-utils": "workspace:*",
     "@lib-env/path": "workspace:*",
+    "@types/dagre": "^0.7.53",
     "@types/gulp": "^4.0.17",
     "@types/node": "18.0.4",
     "@types/three": "^0.176.0",

@@ -1,10 +1,13 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
+import { Dagre } from '@vunk-flow/shared/plugins'
 import { nextTick } from 'vue'
-import { RegisterBaseNode, BaseNodeConst } from '@/workflow/base-node'
-import { RegisterStartNode, StartNodeConst } from '@/workflow/start-node'
 import { AiChatNodeConst, RegisterAiChatNode } from '@/workflow/ai-chat-node'
+import { BaseNodeConst, RegisterBaseNode } from '@/workflow/base-node'
+import { NodeControl } from '@/workflow/node-control'
+import { RegisterStartNode, StartNodeConst } from '@/workflow/start-node'
 
 const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   await nextTick()
@@ -18,20 +21,24 @@ const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   })
 
   setTimeout(() => lf.fitView())
-
 }
 
 const flowOptions: __VkLogicFlow.DefaultOptions = {
   grid: true,
   textEdit: false,
   adjustEdgeMiddle: true,
+  plugins: [Dagre],
 }
 </script>
 
 <template>
   <VkLogicFlow :default-options="flowOptions" @load="handleLoad">
-    <RegisterBaseNode />
-    <RegisterStartNode />
-    <RegisterAiChatNode />
+    <VkNodeSegmentRenderer>
+      <RegisterBaseNode />
+      <RegisterStartNode />
+      <RegisterAiChatNode />
+
+      <NodeControl />
+    </VkNodeSegmentRenderer>
   </VkLogicFlow>
 </template>
