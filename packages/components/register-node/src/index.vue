@@ -1,7 +1,7 @@
 <script lang="tsx">
 import type { EventCallback } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
-import type { RegisterComponentProps } from './types'
+import type { RegisterNodeComponentProps } from './types'
 import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
@@ -12,7 +12,7 @@ import { emits, props } from './ctx'
 import { createPropertyProxy } from './utils'
 
 export default defineComponent({
-  name: 'VkRegister',
+  name: 'VkRegisterNode',
   props,
   emits,
   setup (props, ctx) {
@@ -36,7 +36,7 @@ export default defineComponent({
       type: props.type,
       component: {
         props: ['node', 'graph'],
-        setup (nodeProps: RegisterComponentProps) {
+        setup (nodeProps: RegisterNodeComponentProps) {
           const effectCount = ref(0)
 
           const properties = createPropertyProxy(
@@ -111,7 +111,7 @@ export default defineComponent({
           return () => (
             <div
               ref={setContainerRef}
-              class="vk-register-x"
+              class="vk-register-node-x"
             >
               { renderSlot() }
             </div>
@@ -121,7 +121,7 @@ export default defineComponent({
       model: RegisterVueNodeModel,
       view: RegisterVueNodeView,
       effect: props.effect,
-  
+
     }, lf)
 
     return () => null
@@ -130,20 +130,20 @@ export default defineComponent({
 </script>
 
 <style>
-.vk-register-x{
+.vk-register-node-x{
   width: max-content;
   overflow: hidden;
   border-radius: var(--el-border-radius-base);
   border: 2px solid var(--el-border-color);
 }
-.vk-register-x:hover {
+.vk-register-node-x:hover {
  box-shadow: 0px 6px 24px 0px rgba(31, 35, 41, 0.08);
 }
-.lf-node-selected .vk-register-x {
+.lf-node-selected .vk-register-node-x {
    border: 2px solid var(--el-color-primary);
 }
 
-.vk-register-anchor {
+.vk-register-node-anchor {
   color: var(--el-color-primary);
 }
 </style>

@@ -2,7 +2,7 @@ import type { GraphModel, Model } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { MagnetRule } from './const'
 
-export interface RegisterComponentProps {
+export interface RegisterNodeComponentProps {
   graph: GraphModel
   node: VueNodeModel
 }

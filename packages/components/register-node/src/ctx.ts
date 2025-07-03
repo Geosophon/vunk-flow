@@ -1,13 +1,12 @@
 import type { AnyFunc } from '@vunk/shared'
 import type { PropType } from 'vue'
 import type { GetDefaultAnchor } from './types'
-import { RegisterModel } from './Model'
-import { RegisterView } from './View'
+import { RegisterNodeModel } from './Model'
+import { RegisterNodeView } from './View'
 
+const createModel: AnyFunc = () => class DefaultRegisterModel extends RegisterNodeModel {}
 
-const createModel: AnyFunc = () => class DefaultRegisterModel extends RegisterModel {}
-
-const createView: AnyFunc = () => class DefaultRegisterView extends RegisterView {}
+const createView: AnyFunc = () => class DefaultRegisterView extends RegisterNodeView {}
 
 export const props = {
   type: {
@@ -48,7 +47,7 @@ export const props = {
    */
   stopMousedownClass: {
     type: Array<string>,
-    default: () => ['vk-register-stop-mousedown'],
+    default: () => ['vk-register-node-stop-mousedown'],
   },
 
 }

@@ -1,24 +1,19 @@
----
-title: Register
-lang: zh-CN
----
+# RegisterNode
 
-# Register
-
-Register
+RegisterNode
 
 ## Basic
 
 :::demo
-register/basic
+register-node/basic
 :::
 
 :::warning
 在 `ElForm` - `model` 中直接使用 `properties`存在验证失效问题， 原因未知。请使用 `node.properties` 代替。
 :::
 
-## Register Props
+## RegisterNode Props
 
 :::props
-register/src/ctx
+register-node/src/ctx
 :::

@@ -1,36 +1,35 @@
 <script lang="ts" setup>
-import type { __VkRegister } from '@vunk-flow/components/register'
+import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { StartNodeProperties } from './types'
 import { VkCollapse } from '@vunk-flow/components/collapse'
-import { MagnetRule, VkRegister } from '@vunk-flow/components/register'
+import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
 import Copyable from '@/components/Copyable/index.vue'
-import Icon from './icon.vue'
-import { StartNodeProperties } from './types'
 import { name } from './const'
+import Icon from './icon.vue'
 
 defineOptions({
-  name
+  name,
 })
 
-const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
+const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const { x, y, width, id } = this
-  
+
   return [
     {
       id: `${id}-right`,
       x: x + width / 2,
       y,
       magnetRule: MagnetRule.active,
-      
-    }
+
+    },
   ]
 }
 
-const _p = (v: StartNodeProperties) =>  v
-
+const _p = (v: StartNodeProperties) => v
 </script>
 
 <template>
-  <VkRegister
+  <VkRegisterNode
     :type="name"
     :get-default-anchor="getDefaultAnchor"
     :stop-mousedown-class="['el-input']"
@@ -81,6 +80,5 @@ const _p = (v: StartNodeProperties) =>  v
         </template>
       </VkCollapse>
     </template>
-
-  </VkRegister>
+  </VkRegisterNode>
 </template>

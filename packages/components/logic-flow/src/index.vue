@@ -3,6 +3,8 @@ import type { Ref } from 'vue'
 import { LogicFlow } from '@logicflow/core'
 import { defineComponent, onMounted, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
+
+import { Dnd } from './Dnd'
 import Emitter from './emitter.vue'
 import TeleportContainer from './TeleportContainer.vue'
 import { provideLogicFlow } from './use'
@@ -25,6 +27,8 @@ export default defineComponent({
         // 其他配置
         ...props.defaultOptions,
       })
+
+      lf.dnd = new Dnd({ lf }) as never
 
       watchEffect(() => {
         props.defaultEdgeType && lf.setDefaultEdgeType(props.defaultEdgeType)

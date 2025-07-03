@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
-import type { __VkRegister } from '@vunk-flow/components/register'
+import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
-import { MagnetRule, VkRegister } from '@vunk-flow/components/register'
+import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
 import Copyable from '@/components/Copyable/index.vue'
 import { defaultNodeProperties, description, name } from './const'
 import Icon from './icon.vue'
@@ -12,7 +12,7 @@ defineOptions({
   name,
 })
 
-const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
+const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const { x, y, width, id } = this
 
   return [
@@ -40,7 +40,7 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
 </script>
 
 <template>
-  <VkRegister
+  <VkRegisterNode
     :type="name"
     :get-default-anchor="getDefaultAnchor"
     :stop-mousedown-class="['el-input']"
@@ -79,7 +79,7 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
         </VkCollapse>
       </ElForm>
     </template>
-  </VkRegister>
+  </VkRegisterNode>
 
   <VkNodeSegment v-bind="nodeSegmentAttrs">
     <template #icon>
