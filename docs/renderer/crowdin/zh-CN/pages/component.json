@@ -9,6 +9,10 @@
       {
         "link": "/register-node",
         "text": "RegisterNode"
+      },
+      {
+        "link": "/register-edge",
+        "text": "RegisterEdge"
       }
     ]
   },

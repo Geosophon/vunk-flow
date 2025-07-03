@@ -1,7 +1,8 @@
-import { BezierEdgeModel } from '@logicflow/core'
+import { RegisterEdgeModel } from '@vunk-flow/components/register-edge'
 
-export function createModel (): typeof BezierEdgeModel {
-  class EdgeMaxkbModel extends BezierEdgeModel {
+export function createModel (): typeof RegisterEdgeModel {
+  // ref: https://github.com/1Panel-dev/MaxKB/blob/main/ui/src/workflow/common/edge.ts#L173
+  return class EdgeMaxkbModel extends RegisterEdgeModel {
     getArrowStyle () {
       const arrowStyle = super.getArrowStyle()
       arrowStyle.offset = 1
@@ -22,7 +23,7 @@ export function createModel (): typeof BezierEdgeModel {
      * 重写此方法，使保存数据是能带上锚点数据。
      */
     getData () {
-      const data: any = super.getData()
+      const data = super.getData()
       if (data) {
         data.sourceAnchorId = this.sourceAnchorId
         data.targetAnchorId = this.targetAnchorId
@@ -34,17 +35,15 @@ export function createModel (): typeof BezierEdgeModel {
      * 给边自定义方案，使其支持基于锚点的位置更新边的路径
      */
     updatePathByAnchor () {
-      // TODO
       const sourceNodeModel = this.graphModel.getNodeModelById(this.sourceNodeId)
       const sourceAnchor = sourceNodeModel
         ?.getDefaultAnchor()
-        .find(anchor => anchor.id === this.sourceAnchorId)
+        .find((anchor: any) => anchor.id === this.sourceAnchorId)
 
       const targetNodeModel = this.graphModel.getNodeModelById(this.targetNodeId)
       const targetAnchor = targetNodeModel
         ?.getDefaultAnchor()
-        .find(anchor => anchor.id === this.targetAnchorId)
-
+        .find((anchor: any) => anchor.id === this.targetAnchorId)
       if (sourceAnchor && targetAnchor) {
         const startPoint = {
           x: sourceAnchor.x,
@@ -70,6 +69,4 @@ export function createModel (): typeof BezierEdgeModel {
       this.zIndex = 0
     }
   }
-
-  return EdgeMaxkbModel
 }

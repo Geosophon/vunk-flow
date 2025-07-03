@@ -53,6 +53,7 @@ const flowLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
     <VkLogicFlow
       :default-options="{
         grid: true,
+        adjustEdge: false,
       }"
       :default-edge-type="VkEdgeMaxkb.name"
       @load="flowLoad"

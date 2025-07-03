@@ -1,22 +1,40 @@
 <script lang="ts" setup>
-import { VkRegisterNode } from '@vunk-flow/components/register-node'
+import { useEventListener } from '@vueuse/core'
+import { VkRegisterEdge } from '@vunk-flow/components/register-edge'
+import { useLogicFlow } from '@vunk-flow/composables'
 import Core from './core.vue'
 import { createModel } from './createModel'
-import { createView } from './createView'
 
 defineOptions({
   name: 'VkEdgeMaxkb',
 })
+
+const lf = useLogicFlow()
+
+lf.on('edge:click', ({ e }) => {
+  const target = e.target as HTMLElement
+
+  const closet = target.closest(`.vk-edge-maxkb-close`)
+  if (closet) {
+    const id = closet?.getAttribute('data-id')
+    if (id) {
+      lf.deleteEdge(id)
+    }
+  }
+})
 </script>
 
 <template>
-  <VkRegisterNode
+  <VkRegisterEdge
     type="VkEdgeMaxkb"
-    :create-view="createView"
     :create-model="createModel"
   >
     <template #default="{ node }">
-      <Core :node="node"></Core>
+      <Core
+        class="vk-edge-maxkb-close"
+        :model="node"
+        :data-id="node.id"
+      ></Core>
     </template>
-  </VkRegisterNode>
+  </VkRegisterEdge>
 </template>

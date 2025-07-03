@@ -1,24 +1,21 @@
 <script setup lang="ts">
-import type { VueNodeModel } from '@logicflow/vue-node-registry'
-import type { PropType } from 'vue'
+import type { BezierEdgeModel } from '@logicflow/core'
+import { useMobxRef } from '@vunk-flow/composables'
+import { nextTick, type PropType } from 'vue'
 
 const props = defineProps({
-  node: {
-    type: Object as PropType<VueNodeModel>,
+  model: {
+    type: Object as PropType<BezierEdgeModel>,
     required: true,
   },
 })
-function deleteEdge () {
-  props.node.graphModel.deleteEdgeById(props.node.id)
-}
+
+const isHovered = useMobxRef(() => props.model.isHovered)
 </script>
 
 <template>
   <div
     v-show="true"
-    class="vk-edge-maxkb-close"
-    @mouseup.stop
-    @click.stop
   >
     <svg
       width="22"
@@ -26,7 +23,6 @@ function deleteEdge () {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      @click="deleteEdge"
     >
       <path
         d="M12 23.0001C5.925 23.0001 1 18.0751 1 12.0001C1 5.92512 5.925 1.00012 12 1.00012C18.075 1.00012 23 5.92512 23 12.0001C23 18.0751 18.075 23.0001 12 23.0001Z"
@@ -44,8 +40,5 @@ function deleteEdge () {
 .vk-edge-maxkb-close {
   color: var(--el-color-primary);
   stroke: none;
-  z-index: 100000;
-  position: absolute;
-  pointer-events: all;
 }
 </style>
