@@ -1,24 +1,25 @@
 <script lang="ts" setup>
-import type { __VkRegister } from '@vunk-flow/components/register'
+import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { __StartNode } from '../../start-node'
 import { VkCollapse } from '@vunk-flow/components/collapse'
-import { VkRegister } from '@vunk-flow/components/register'
-import Icon from './icon.vue'
+import { VkRegisterNode } from '@vunk-flow/components/register-node'
 import { useLogicFlow } from '@vunk-flow/composables'
-import { StartNodeConst, __StartNode } from '../../start-node'
+import { StartNodeConst } from '../../start-node'
+import Icon from './icon.vue'
 
 const lf = useLogicFlow()
-const getStartModel = () =>  lf.getModelById(StartNodeConst.name)
+const getStartModel = () => lf.getModelById(StartNodeConst.name)
 
-const getDefaultAnchor: __VkRegister.GetDefaultAnchor = function () {
+const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   return []
 }
 
-function handlePush() {
+function handlePush () {
   const startNode = getStartModel()
   if (!startNode) {
     return
   }
-  const properties = startNode.properties as  __StartNode.StartNodeProperties
+  const properties = startNode.properties as __StartNode.StartNodeProperties
   properties.config.globalFields?.push({
     label: `global-${Math.random().toString(36).substring(2, 15)}`,
     value: Math.random().toString(36).substring(2, 15),
@@ -28,7 +29,7 @@ function handlePush() {
 </script>
 
 <template>
-  <VkRegister
+  <VkRegisterNode
     type="base-node"
     :get-default-anchor="getDefaultAnchor"
     :stop-mousedown-class="['el-input']"
@@ -50,10 +51,12 @@ function handlePush() {
             <component :is="expandRender"></component>
           </template>
           <div h-400px>
-            <ElButton @click="handlePush">push global</ElButton>
+            <ElButton @click="handlePush">
+              push global
+            </ElButton>
           </div>
         </VkCollapse>
       </ElForm>
     </template>
-  </VkRegister>
+  </VkRegisterNode>
 </template>

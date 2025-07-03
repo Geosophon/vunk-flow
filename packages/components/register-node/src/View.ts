@@ -7,7 +7,7 @@ import connectSvgStr from './connect.svg?raw'
 import { MagnetRule } from './const'
 import passiveSvgStr from './passive.svg?raw'
 
-export class RegisterView extends VueNodeView {
+export class RegisterNodeView extends VueNodeView {
   getAnchorShape (anchorData: AnchorConfig) {
     const { x, y, magnetRule } = anchorData
     let isConnect = false
@@ -30,7 +30,7 @@ export class RegisterView extends VueNodeView {
       },
       [
         h('div', {
-          class: `vk-register-anchor${
+          class: `vk-register-node-anchor${
             isConnect ? ' is-connect' : ''
           }`,
           dangerouslySetInnerHTML: {

@@ -1,10 +1,10 @@
+import type LogicFlow from '@logicflow/core'
+import type { AnchorConfig } from './types'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
-import { AnchorConfig } from './types'
 import { MagnetRule } from './const'
-import LogicFlow from '@logicflow/core'
 
-export class RegisterModel extends VueNodeModel {
-  initNodeData(data: LogicFlow.NodeConfig): void {
+export class RegisterNodeModel extends VueNodeModel {
+  initNodeData (data: LogicFlow.NodeConfig): void {
     super.initNodeData(data)
 
     const isLoop = (node_id: string, target_node_id: string) => {
@@ -35,49 +35,52 @@ export class RegisterModel extends VueNodeModel {
           return false
         }
         return !isLoop(sourceNode.id, targetNode.id)
-      }
+      },
     })
 
     this.sourceRules.push({
       message: '只允许从主动的锚点连出',
       validate: (
-        sourceNode, targetNode, 
-        sourceAnchor: AnchorConfig
+        sourceNode,
+        targetNode,
+        sourceAnchor: AnchorConfig,
       ) => {
         return sourceAnchor.magnetRule === MagnetRule.active
-      }
+      },
     })
 
     this.targetRules.push({
       message: '只允许连接到被动的锚点',
       validate: (
-        sourceNode, targetNode, 
-        sourceAnchor, targetAnchor: AnchorConfig
+        sourceNode,
+        targetNode,
+        sourceAnchor,
+        targetAnchor: AnchorConfig,
       ) => {
         return targetAnchor.magnetRule === MagnetRule.passive
-      }
+      },
     })
 
     this.sourceRules.push({
-      message: "不能重复连接到同一个目标节点",
+      message: '不能重复连接到同一个目标节点',
       validate: (
-        sourceNode, targetNode, 
-        sourceAnchor: AnchorConfig, 
-        targetAnchor: AnchorConfig
+        sourceNode,
+        targetNode,
+        sourceAnchor: AnchorConfig,
+        targetAnchor: AnchorConfig,
       ) => {
         if (!sourceNode || !targetNode) {
           return false
         }
         const edges = this.graphModel.edges
-        return !edges.some(edge => {
+        return !edges.some((edge) => {
           return edge.sourceNodeId === sourceNode.id
             && edge.targetNodeId === targetNode.id
             && edge.sourceAnchorId === sourceAnchor.id
             && edge.targetAnchorId === targetAnchor.id
         })
-      }
+      },
     })
-  
   }
 
   setAttributes () { }
@@ -97,10 +100,4 @@ export class RegisterModel extends VueNodeModel {
 
     }
   }
-
-
-  
-
-
-
 }

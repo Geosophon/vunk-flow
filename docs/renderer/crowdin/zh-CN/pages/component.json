@@ -7,8 +7,8 @@
         "text": "LogicFlow"
       },
       {
-        "link": "/register",
-        "text": "Register"
+        "link": "/register-node",
+        "text": "RegisterNode"
       }
     ]
   },

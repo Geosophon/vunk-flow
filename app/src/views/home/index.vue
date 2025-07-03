@@ -27,6 +27,7 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
   grid: true,
   textEdit: false,
   adjustEdgeMiddle: true,
+
   plugins: [Dagre],
 }
 </script>

@@ -1,13 +1,22 @@
 <script lang="ts" setup>
-import { props as dProps, emits } from './ctx'
+import { VkRegisterNode } from '@vunk-flow/components/register-node'
+import Core from './core.vue'
+import { createModel } from './createModel'
+import { createView } from './createView'
 
 defineOptions({
   name: 'VkEdgeMaxkb',
 })
-const props = defineProps(dProps)
-const emit = defineEmits(emits)
 </script>
 
 <template>
-  <div>EdgeMaxkb</div>
+  <VkRegisterNode
+    type="VkEdgeMaxkb"
+    :create-view="createView"
+    :create-model="createModel"
+  >
+    <template #default="{ node }">
+      <Core :node="node"></Core>
+    </template>
+  </VkRegisterNode>
 </template>
