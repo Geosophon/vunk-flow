@@ -1,19 +1,23 @@
 <script lang="tsx">
 import type { EventCallback } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
+import type { AnyFunc } from '@vunk/shared'
 import type { RegisterNodeComponentProps } from './types'
 import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { getValue } from '@vunk/core'
+import { VkSpreadTo } from '@vunk/core/components/spread-to'
+import { sleep } from '@vunk/core/shared/utils-promise'
 import { noop } from '@vunk/shared/function'
-import { defineComponent, inject, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
+import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { createPropertyProxy } from './utils'
 
 export default defineComponent({
   name: 'VkRegisterNode',
+  inheritAttrs: false,
   props,
   emits,
   setup (props, ctx) {
@@ -114,12 +118,34 @@ export default defineComponent({
           })
           /* 阻止 drag END */
 
+          const getContentEl = async (e) => {
+            await nextTick() // 等待 DOM 更新
+            const el = e.el as HTMLDivElement
+            if (!el) {
+              return
+            }
+            const content = el.closest('.lf-node-content')
+            if (!content) {
+              return
+            }
+            return content
+          }
+
+          const spreadToRender = () => h(VkSpreadTo, {
+            target: getContentEl,
+            type: 'class',
+            data: props.contentClass,
+          })
+
           return () => (
             <div
               ref={setContainerRef}
               class="vk-register-node-x"
+              {...ctx.attrs}
             >
               { renderSlot() }
+              { props.contentClass && spreadToRender() }
+
             </div>
           )
         },

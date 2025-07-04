@@ -29,6 +29,7 @@
     "@skzz/platform": "0.0.0-alpha.76",
     "@vuesri/core": "^2.0.0",
     "@vuesri/three": "0.0.4",
+    "@vueuse/components": "^13.5.0",
     "@vueuse/core": "^13.2.0",
     "@vunk-flow/api": "workspace:*",
     "@vunk-flow/components": "workspace:*",

@@ -16,6 +16,15 @@
       }
     ]
   },
+  "node": {
+    "text": "Node",
+    "children": [
+      {
+        "link": "/node-default",
+        "text": "NodeDefault"
+      }
+    ]
+  },
   "edge": {
     "text": "Edge",
     "children": [

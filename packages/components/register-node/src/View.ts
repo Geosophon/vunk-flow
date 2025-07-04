@@ -32,6 +32,10 @@ export class RegisterNodeView extends VueNodeView {
         h('div', {
           class: `vk-register-node-anchor${
             isConnect ? ' is-connect' : ''
+          }${
+            magnetRule === MagnetRule.passive ? ' is-rule-passive' : ''
+          }${
+            magnetRule === MagnetRule.active ? ' is-rule-active' : ''
           }`,
           dangerouslySetInnerHTML: {
             __html: isConnect

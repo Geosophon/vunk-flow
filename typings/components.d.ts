@@ -4,6 +4,8 @@
 import '@vue/runtime-core'
 import 'vite/client'
 import 'vue/jsx'
+import 'vue/jsx-runtime'
+
 
 declare module '@vue/runtime-core' {
   // GlobalComponents for Volar

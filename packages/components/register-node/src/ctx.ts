@@ -50,6 +50,13 @@ export const props = {
     default: () => ['vk-register-node-stop-mousedown'],
   },
 
+  /**
+   * @description 给 lf-node-content 添加额外的 class
+   */
+  contentClass: {
+    type: Object,
+  },
+
 }
 
 export const emits = {
