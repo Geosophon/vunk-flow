@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BezierEdgeModel } from '@logicflow/core'
+import type { PropType } from 'vue'
 import { useMobxRef } from '@vunk-flow/composables'
-import { nextTick, type PropType } from 'vue'
 
 const props = defineProps({
   model: {
@@ -11,11 +11,12 @@ const props = defineProps({
 })
 
 const isHovered = useMobxRef(() => props.model.isHovered)
+const isSelected = useMobxRef(() => props.model.isSelected)
 </script>
 
 <template>
   <div
-    v-show="true"
+    v-show="isHovered || isSelected"
   >
     <svg
       width="22"
