@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import { VkEdgeMaxkb } from '@vunk-flow/components/edge-maxkb'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
 import { Dagre } from '@vunk-flow/shared/plugins'
@@ -26,18 +27,23 @@ const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
 const flowOptions: __VkLogicFlow.DefaultOptions = {
   grid: true,
   textEdit: false,
-  adjustEdgeMiddle: true,
+  adjustEdge: false,
 
   plugins: [Dagre],
 }
 </script>
 
 <template>
-  <VkLogicFlow :default-options="flowOptions" @load="handleLoad">
+  <VkLogicFlow
+    :default-options="flowOptions"
+    :default-edge-type="VkEdgeMaxkb.name"
+    @load="handleLoad"
+  >
     <VkNodeSegmentRenderer>
       <RegisterBaseNode />
       <RegisterStartNode />
       <RegisterAiChatNode />
+      <VkEdgeMaxkb />
 
       <NodeControl />
     </VkNodeSegmentRenderer>
