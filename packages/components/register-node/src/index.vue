@@ -4,10 +4,11 @@ import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { RegisterNodeComponentProps } from './types'
 import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
+import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { getValue } from '@vunk/core'
 import { noop } from '@vunk/shared/function'
-import { defineComponent, onBeforeUnmount, onMounted, ref, watchEffect } from 'vue'
+import { defineComponent, inject, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { createPropertyProxy } from './utils'
 
@@ -18,6 +19,8 @@ export default defineComponent({
   setup (props, ctx) {
     const { slots } = ctx
     const lf = useLogicFlow()
+
+    const nodeSegmentRendererContext = inject(nodeSegmentInjectKey, null)
 
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
@@ -51,6 +54,9 @@ export default defineComponent({
               },
             },
           )
+          if (nodeSegmentRendererContext) {
+            provide(nodeSegmentInjectKey, nodeSegmentRendererContext)
+          }
 
           const renderSlot = () => {
             noop(effectCount.value)

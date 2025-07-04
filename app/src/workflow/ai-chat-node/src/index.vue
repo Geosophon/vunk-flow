@@ -4,6 +4,8 @@ import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
+import { useLogicFlowEmitter } from '@vunk-flow/composables'
+import { defineAsyncComponent } from 'vue'
 import Copyable from '@/components/Copyable/index.vue'
 import { defaultNodeProperties, description, name } from './const'
 import Icon from './icon.vue'
@@ -12,6 +14,9 @@ defineOptions({
   name,
 })
 
+const NodeMenu = defineAsyncComponent(() => import('@/workflow/node-menu'))
+
+const { emitterOn } = useLogicFlowEmitter()
 const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const { x, y, width, id } = this
 
@@ -37,6 +42,10 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   value: name,
   description,
 }
+
+emitterOn('anchor:click', ({ data }) => {
+  console.log('anchor:click', data)
+})
 </script>
 
 <template>
@@ -87,3 +96,14 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
     </template>
   </VkNodeSegment>
 </template>
+
+<style>
+.register-node-menu{
+  position: absolute;
+  left: 100%;
+  width: 100%;
+  margin-left: var(--gap-m);
+  top: 50%;
+  transform: translateY(-50%);
+}
+</style>
