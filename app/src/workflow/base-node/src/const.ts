@@ -1,17 +1,15 @@
-
+import type { LogicFlow } from '@logicflow/core'
 import type { BaseNodeProperties } from './types'
-import { LogicFlow } from '@logicflow/core'
 
 export const name = 'base-node'
 
 export const defaultNodeProperties: BaseNodeProperties = {
   stepName: '基础节点',
   config: {
-    fields: [ ],
+    fields: [],
   },
   showNode: true,
 }
-
 
 export const node: LogicFlow.NodeConfig<BaseNodeProperties> = {
   id: name,

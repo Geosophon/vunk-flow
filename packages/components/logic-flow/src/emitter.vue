@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { LogicFlowEmitter } from './types'
 import mitt from 'mitt'
+import { onBeforeUnmount } from 'vue'
 import { providerLogicFlowMitter, useLogicFlow } from './use'
 
 const lf = useLogicFlow()
@@ -8,6 +9,9 @@ const emitter = mitt() as LogicFlowEmitter
 
 lf.on('node:click', (args) => {
   emitter.emit('node:click', args)
+})
+lf.on('anchor:click', (args) => {
+  emitter.emit('anchor:click', args)
 })
 lf.on('edge:click', (args) => {
   emitter.emit('edge:click', args)
@@ -35,6 +39,10 @@ lf.on('blank:click', (args) => {
 })
 lf.on('graph:rendered', (args) => {
   emitter.emit('graph:rendered', args)
+})
+
+onBeforeUnmount(() => {
+  emitter.all.clear()
 })
 
 providerLogicFlowMitter(emitter)
