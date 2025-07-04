@@ -1,24 +1,24 @@
 <script lang="ts" setup>
-import { useEventListener } from '@vueuse/core'
 import { VkRegisterEdge } from '@vunk-flow/components/register-edge'
-import { useLogicFlow } from '@vunk-flow/composables'
+import { useLogicFlow, useLogicFlowEmitter } from '@vunk-flow/composables'
 import Core from './core.vue'
 import { createModel } from './createModel'
+import { isMouseInElement } from './utils'
 
 defineOptions({
   name: 'VkEdgeMaxkb',
 })
 
 const lf = useLogicFlow()
+const { emitterOn } = useLogicFlowEmitter()
 
-lf.on('edge:click', ({ e }) => {
+emitterOn('edge:click', ({ e, data }) => {
   const target = e.target as HTMLElement
-
-  const closet = target.closest(`.vk-edge-maxkb-close`)
+  const closet = target.closest('.lf-edge')
   if (closet) {
-    const id = closet?.getAttribute('data-id')
-    if (id) {
-      lf.deleteEdge(id)
+    const closeEl = closet.querySelector('.vk-edge-maxkb-close')
+    if (closeEl && isMouseInElement(closeEl as HTMLElement, e)) {
+      lf.deleteEdge(data.id)
     }
   }
 })
