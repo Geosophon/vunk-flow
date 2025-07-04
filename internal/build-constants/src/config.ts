@@ -7,6 +7,7 @@ export const libExternal = [
   /^@vueuse\/core/,
   /^@logicflow\/core/,
   'element-plus',
+  'mobx',
   /^@logicflow\/vue-node-registry/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),

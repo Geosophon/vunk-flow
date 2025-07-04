@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
         '_c': path.resolve(srcRoot, './components'),
         '@': path.resolve(srcRoot, '.'),
         'esri': '@arcgis/core',
+        // '@vunk-flow': '@vunk/flow',
       },
     },
 
