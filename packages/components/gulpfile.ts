@@ -1,11 +1,12 @@
-import { parallel } from 'gulp'
-import path from 'path'
-import { sync } from 'fast-glob'
-import { distDir } from '@lib-env/path'
+import fs from 'node:fs'
+import path from 'node:path'
 import { filePathIgnore } from '@lib-env/build-constants'
-import { genTypes, rollupFiles } from '@lib-env/build-utils'
-import { gulpTask } from '@vunk/shared/function'
+import { genTypes, rollupFiles, rollupRaw } from '@lib-env/build-utils'
+import { distDir } from '@lib-env/path'
 import { createTsPlugins, createVuePlugins } from '@vunk/shared/build/rollup/plugins'
+import { gulpTask } from '@vunk/shared/function'
+import { sync } from 'fast-glob'
+import { parallel } from 'gulp'
 
 const buildFile = '**/index.ts'
 const baseDirname = __dirname.split(path.sep).pop() as string
@@ -25,6 +26,7 @@ export default parallel(
       outputDir: path.resolve(distDir, baseDirname),
       external,
       plugins: [
+        rollupRaw(),
         ...createTsPlugins(),
         ...createVuePlugins(),
       ],
@@ -37,4 +39,3 @@ export default parallel(
     })
   }),
 )
-
