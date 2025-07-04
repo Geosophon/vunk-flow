@@ -32,7 +32,11 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
 </script>
 
 <template>
-  <OnClickOutside @trigger="show = false">
+  <OnClickOutside
+    :options="{
+      ignore: ['.vk-register-node-anchor'],
+    }" @trigger="show = false"
+  >
     <div
       v-if="show"
       class="vk-node-default-add-pane"
