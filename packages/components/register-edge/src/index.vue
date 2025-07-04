@@ -14,6 +14,7 @@ import { register } from './registry'
 
 export default defineComponent({
   name: 'VkRegisterEdge',
+  inheritAttrs: false,
   props,
   emits,
   setup (props, ctx) {
@@ -79,6 +80,7 @@ export default defineComponent({
             <div
               class="vk-register-edge-x"
               ref={setContainerRef}
+              {...ctx.attrs}
             >
               {renderSlot()}
             </div>

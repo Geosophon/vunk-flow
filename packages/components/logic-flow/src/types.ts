@@ -18,6 +18,7 @@ export interface LogicFlowEvents {
   'node:move': any
   'node:mousemove': EventArgs['node:mousemove']
   'node:dragstart': EventArgs['node:dragstart']
+  'edge:click': EventArgs['edge:click']
   [key: string | symbol]: any
 }
 
