@@ -2,6 +2,7 @@
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import { VkCollapse } from '@vunk-flow/components/collapse'
+import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
 import { useLogicFlowEmitter } from '@vunk-flow/composables'
@@ -42,14 +43,10 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   value: name,
   description,
 }
-
-emitterOn('anchor:click', ({ data }) => {
-  console.log('anchor:click', data)
-})
 </script>
 
 <template>
-  <VkRegisterNode
+  <VkNodeDefault
     :type="name"
     :get-default-anchor="getDefaultAnchor"
     :stop-mousedown-class="['el-input']"
@@ -88,7 +85,10 @@ emitterOn('anchor:click', ({ data }) => {
         </VkCollapse>
       </ElForm>
     </template>
-  </VkRegisterNode>
+    <template #anchor_pane>
+      <NodeMenu />
+    </template>
+  </VkNodeDefault>
 
   <VkNodeSegment v-bind="nodeSegmentAttrs">
     <template #icon>
@@ -96,14 +96,3 @@ emitterOn('anchor:click', ({ data }) => {
     </template>
   </VkNodeSegment>
 </template>
-
-<style>
-.register-node-menu{
-  position: absolute;
-  left: 100%;
-  width: 100%;
-  margin-left: var(--gap-m);
-  top: 50%;
-  transform: translateY(-50%);
-}
-</style>
