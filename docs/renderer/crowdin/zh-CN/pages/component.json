@@ -13,6 +13,10 @@
       {
         "link": "/register-edge",
         "text": "RegisterEdge"
+      },
+      {
+        "link": "/logic-flow-render",
+        "text": "LogicFlowRender"
       }
     ]
   },

@@ -12,5 +12,5 @@ emitterOn('graph:rendered', ({ graphModel }) => {
 </script>
 
 <template>
-  <TeleportContainer :flow-id="flowId" />
+  <TeleportContainer v-if="flowId" :flow-id="flowId" />
 </template>

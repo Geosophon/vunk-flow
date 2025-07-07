@@ -1,5 +1,6 @@
 import type LogicFlow from '@logicflow/core'
 import { AiChatNodeConst } from '@/workflow/ai-chat-node'
+import { LoopNodeConst } from '@/workflow/loop-node'
 
 export interface NodeMedia {
   value: string
@@ -13,7 +14,13 @@ export const nodeOptions: NodeMedia[] = [
     value: AiChatNodeConst.name,
     label: AiChatNodeConst.defaultNodeProperties.stepName,
     node: AiChatNodeConst.node,
-    description: '与 AI 大模型进行对话',
+    description: AiChatNodeConst.description,
+  },
+  {
+    value: LoopNodeConst.name,
+    label: LoopNodeConst.defaultNodeProperties.stepName,
+    node: LoopNodeConst.node,
+    description: LoopNodeConst.description,
   },
 ]
 
