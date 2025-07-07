@@ -13,6 +13,14 @@ export const props = {
     type: Number,
   },
 
+  /**
+   * 是否只允许调整大小, left top 不可调整为 undefined
+   */
+  sizeOnly: {
+    type: Boolean,
+    default: true,
+  },
+
   parentNode: null,
 }
 

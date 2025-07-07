@@ -29,6 +29,7 @@ const {
   minHeight,
   minWidth,
   container,
+  sizeOnly: props.sizeOnly,
 })
 </script>
 
@@ -52,6 +53,7 @@ const {
       @mousedown="resizingStart(ResizingDirection.RightBottom, $event)"
     ></div>
     <div
+      v-if="!props.sizeOnly"
       class="vk-resizable__tl"
       @mousedown="resizingStart(ResizingDirection.LeftTop, $event)"
     ></div>
