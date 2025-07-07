@@ -10,6 +10,11 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
   minHeight?: number | Ref<number | undefined>
   minWidth?: number | Ref<number | undefined>
   container?: Ref<HTMLElement>
+
+  /**
+   * 是否只允许调整大小, left top 不可调整为 undefined
+   */
+  sizeOnly?: boolean
 } = {}) {
   const resizing = ref(false)
   const startWidth = ref(0)
@@ -52,11 +57,13 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
     startWidth.value = elRef.value?.offsetWidth || 0
     startHeight.value = elRef.value?.offsetHeight || 0
 
-    startLeft.value = elRef.value?.offsetLeft || 0
-    startTop.value = elRef.value?.offsetTop || 0
+    if (!options.sizeOnly) {
+      startLeft.value = elRef.value?.offsetLeft || 0
+      startTop.value = elRef.value?.offsetTop || 0
+      styleRaw.top = startTop.value
+      styleRaw.left = startLeft.value
+    }
 
-    styleRaw.top = startTop.value
-    styleRaw.left = startLeft.value
     styleRaw.width = startWidth.value
     styleRaw.height = startHeight.value
 
@@ -114,42 +121,52 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
         // 左上角调整大小逻辑
         let newWidth = startWidth.value - dx
         let newHeight = startHeight.value - dy
-        let newLeft = startLeft.value + dx
-        let newTop = startTop.value + dy
 
         if (minWidth !== undefined) {
-          if (newWidth < minWidth) {
-            newLeft -= minWidth - newWidth
-            newWidth = minWidth
-          }
+          newWidth = Math.max(newWidth, minWidth)
         }
         if (minHeight !== undefined) {
-          if (newHeight < minHeight) {
-            newTop -= minHeight - newHeight
-            newHeight = minHeight
-          }
-        }
-
-        if (options.container?.value) {
-        // newLeft startTop 不可超过容器左上角
-        // newLeft 和 newTop 是相对于容器的位置，而不是相对于页面的位置
-
-          // Ensure newLeft is within container bounds
-          if (newLeft < 0) {
-            newLeft = 0
-            newWidth = startWidth.value + startLeft.value
-          }
-          // Ensure newTop is within container bounds
-          if (newTop < 0) {
-            newTop = 0
-            newHeight = startHeight.value + startTop.value
-          }
+          newHeight = Math.max(newHeight, minHeight)
         }
 
         styleRaw.width = newWidth
         styleRaw.height = newHeight
-        styleRaw.left = newLeft
-        styleRaw.top = newTop
+
+        // 如果不是 sizeOnly 模式，才调整位置
+        if (!options.sizeOnly) {
+          let newLeft = startLeft.value + dx
+          let newTop = startTop.value + dy
+
+          if (minWidth !== undefined) {
+            if (startWidth.value - dx < minWidth) {
+              newLeft = startLeft.value + startWidth.value - minWidth
+            }
+          }
+          if (minHeight !== undefined) {
+            if (startHeight.value - dy < minHeight) {
+              newTop = startTop.value + startHeight.value - minHeight
+            }
+          }
+
+          if (options.container?.value) {
+          // newLeft startTop 不可超过容器左上角
+          // newLeft 和 newTop 是相对于容器的位置，而不是相对于页面的位置
+
+            // Ensure newLeft is within container bounds
+            if (newLeft < 0) {
+              newLeft = 0
+              newWidth = startWidth.value + startLeft.value
+            }
+            // Ensure newTop is within container bounds
+            if (newTop < 0) {
+              newTop = 0
+              newHeight = startHeight.value + startTop.value
+            }
+          }
+
+          styleRaw.left = newLeft
+          styleRaw.top = newTop
+        }
         break
       }
     }
