@@ -13,7 +13,7 @@ import { sleep } from '@vunk/core/shared/utils-promise'
 import { noop } from '@vunk/shared/function'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
-import { initNodeModel } from './use'
+import { initNodeModel, initNodeProperties } from './use'
 import { createPropertyProxy } from './utils'
 
 export default defineComponent({
@@ -46,8 +46,8 @@ export default defineComponent({
         props: ['node', 'graph'],
         setup (nodeProps: RegisterNodeComponentProps) {
           initNodeModel(nodeProps.node)
-          const effectCount = ref(0)
 
+          const effectCount = ref(0)
           const properties = createPropertyProxy(
             nodeProps.node,
             {
@@ -60,11 +60,11 @@ export default defineComponent({
               },
             },
           )
+          initNodeProperties(properties)
+
           if (nodeSegmentRendererContext) {
             provide(nodeSegmentInjectKey, nodeSegmentRendererContext)
           }
-
-          provide('lfNode', nodeProps.node)
 
           const renderSlot = () => {
             noop(effectCount.value)
