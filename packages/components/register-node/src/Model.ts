@@ -1,4 +1,5 @@
 import type LogicFlow from '@logicflow/core'
+import type { ResizeControl } from '@logicflow/core/lib/view/Control'
 import type { AnchorConfig } from './types'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
 import { MagnetRule } from './const'
@@ -83,7 +84,6 @@ export class RegisterNodeModel extends VueNodeModel {
     })
   }
 
-  setAttributes () { }
   getOutlineStyle () { // 不显示轮廓, 交给节点自定义实现
     const style = super.getOutlineStyle()
     style.stroke = 'none'

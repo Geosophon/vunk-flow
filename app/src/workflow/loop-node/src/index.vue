@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { __VkResizable } from './resizable'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
@@ -48,33 +50,30 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   <VkNodeDefault
     :type="name"
     :get-default-anchor="getDefaultAnchor"
-    :stop-mousedown-class="['register-loop-node__flow', 'vk-resizable__tl', 'vk-resizable__rb']"
+    :stop-mousedown-class="['register-loop-node__flow', 'vk-resizable__tl', 'vk-resizable__br']"
     class="register-loop-node"
   >
     <template #default="{ node, properties }">
-      <VkResizable>
-        <ElForm :model="node.properties">
-          <VkCollapse
-            v-model="properties.showNode"
-            v-model:title="properties.stepName"
-            w-400px
-            :title-props="{
-              prop: 'title',
-              required: true,
-              readonly: true,
-            }"
-          >
-            <template #header__leading="{ expandRender }">
-              <Icon />
-              <component :is="expandRender"></component>
-            </template>
+      <ElForm :model="node.properties">
+        <VkCollapse
+          v-model="properties.showNode"
+          v-model:title="properties.stepName"
+          :title-props="{
+            prop: 'title',
+            required: true,
+            readonly: true,
+          }"
+        >
+          <template #header__leading="{ expandRender }">
+            <Icon />
+            <component :is="expandRender"></component>
+          </template>
 
-            <div h-200px>
-              <Subflow />
-            </div>
-          </VkCollapse>
-        </ElForm>
-      </VkResizable>
+          <VkResizable :min-height="100" :min-width="200">
+            <Subflow />
+          </VkResizable>
+        </VkCollapse>
+      </ElForm>
     </template>
     <template #anchor_pane>
       <NodeMenu />
