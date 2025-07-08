@@ -8,14 +8,12 @@ defineProps({
 </script>
 
 <template>
-  <div h-200px>
-    <VkLogicFlow
-      class="register-loop-node__flow"
-      :default-options="{
-        grid: true,
-      }"
-    >
-      <VkLogicFlowRender></VkLogicFlowRender>
-    </VkLogicFlow>
-  </div>
+  <VkLogicFlow
+    class="register-loop-node__flow"
+    :default-options="{
+      grid: true,
+    }"
+  >
+    <VkLogicFlowRender></VkLogicFlowRender>
+  </VkLogicFlow>
 </template>

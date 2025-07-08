@@ -1,7 +1,7 @@
 <script lang="tsx">
 import type { EventCallback } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
-import type { AnyFunc } from '@vunk/shared'
+import type { __VkRegisterEdge } from '@vunk-flow/components/register-edge'
 import type { RegisterNodeComponentProps } from './types'
 import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
@@ -13,6 +13,7 @@ import { sleep } from '@vunk/core/shared/utils-promise'
 import { noop } from '@vunk/shared/function'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
+import { initNodeModel } from './use'
 import { createPropertyProxy } from './utils'
 
 export default defineComponent({
@@ -44,6 +45,7 @@ export default defineComponent({
       component: {
         props: ['node', 'graph'],
         setup (nodeProps: RegisterNodeComponentProps) {
+          initNodeModel(nodeProps.node)
           const effectCount = ref(0)
 
           const properties = createPropertyProxy(
@@ -61,6 +63,8 @@ export default defineComponent({
           if (nodeSegmentRendererContext) {
             provide(nodeSegmentInjectKey, nodeSegmentRendererContext)
           }
+
+          provide('lfNode', nodeProps.node)
 
           const renderSlot = () => {
             noop(effectCount.value)
@@ -90,8 +94,33 @@ export default defineComponent({
           const setContainerRef = e => containerRef.value = e
           useResizeObserver(containerRef, (entries) => {
             const { width, height } = entries[0].contentRect
+            const orginalX = nodeProps.node.x
+            const orginalY = nodeProps.node.y
+            const orginalWidth = nodeProps.node.width
+            const orginalHeight = nodeProps.node.height
+
+            // 默认情况下，改变节点大小时，会保持节点中心位置不变
+
             nodeProps.node.width = width
             nodeProps.node.height = height
+
+            // 使用 moveTo 方法来调整节点 left 和 top 位置不变
+            nodeProps.node.moveTo(
+              orginalX - (orginalWidth - width) / 2,
+              orginalY - (orginalHeight - height) / 2,
+            )
+
+            nodeProps.node.outgoing.edges.forEach((
+              edge: __VkRegisterEdge.RegisterEdgeModel,
+            ) => {
+              edge.updatePathByAnchor?.()
+            })
+
+            nodeProps.node.incoming.edges.forEach((
+              edge: __VkRegisterEdge.RegisterEdgeModel,
+            ) => {
+              edge.updatePathByAnchor?.()
+            })
           })
 
           /* 阻止 drag */

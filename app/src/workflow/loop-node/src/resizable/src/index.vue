@@ -21,6 +21,14 @@ const container = computed(() => {
   return props.parentNode
 })
 
+const hasBr = computed(() => {
+  return props.modules.includes('br')
+})
+
+const hasTl = computed(() => {
+  return props.modules.includes('tl')
+})
+
 const {
   start: resizingStart,
   styleValue: resizingStyle,
@@ -29,7 +37,6 @@ const {
   minHeight,
   minWidth,
   container,
-  sizeOnly: props.sizeOnly,
 })
 </script>
 
@@ -49,13 +56,14 @@ const {
   >
     <slot></slot>
     <div
-      class="vk-resizable__rb"
-      @mousedown="resizingStart(ResizingDirection.RightBottom, $event)"
+      v-if="hasBr"
+      class="vk-resizable__br"
+      @mousedown="resizingStart(ResizingDirection.BottomRight, $event)"
     ></div>
     <div
-      v-if="!props.sizeOnly"
+      v-if="hasTl"
       class="vk-resizable__tl"
-      @mousedown="resizingStart(ResizingDirection.LeftTop, $event)"
+      @mousedown="resizingStart(ResizingDirection.TopLeft, $event)"
     ></div>
   </div>
 </template>
@@ -64,10 +72,10 @@ const {
 .vk-resizable{
   min-width: var(--vk-resizable-minwidth);
   min-height: var(--vk-resizable-minheight);
-  /* position: relative; */
+  position: relative;
 }
 
-.vk-resizable__rb{
+.vk-resizable__br{
   position: absolute;
   bottom: 0;
   right: 0;
@@ -76,7 +84,7 @@ const {
   cursor: se-resize;
 }
 
-.vk-resizable__rb::before {
+.vk-resizable__br::before {
   content: "";
   position: absolute;
   bottom: 0;
