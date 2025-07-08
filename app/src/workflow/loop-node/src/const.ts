@@ -11,6 +11,8 @@ export const defaultNodeProperties: LoopNodeProperties = {
     fields: [],
   },
   showNode: true,
+  flowHeight: 250,
+  flowWidth: 400,
 
 }
 

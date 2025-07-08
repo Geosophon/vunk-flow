@@ -1,4 +1,4 @@
-import type { Ref, StyleValue } from 'vue'
+import type { MaybeRef, Ref, StyleValue } from 'vue'
 import { computed, onMounted, onUnmounted, reactive, ref, unref } from 'vue'
 
 export enum ResizingDirection {
@@ -10,6 +10,7 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
   minHeight?: number | Ref<number | undefined>
   minWidth?: number | Ref<number | undefined>
   container?: Ref<HTMLElement>
+  getPct?: () => number
 } = {}) {
   const resizing = ref(false)
   const startWidth = ref(0)
@@ -19,6 +20,7 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
   const startLeft = ref(0)
   const startTop = ref(0)
   const direction = ref(ResizingDirection.BottomRight) // 新增方向变量
+  const getPct = options.getPct || (() => 1)
 
   const styleRaw = reactive({} as {
     width?: number
@@ -73,8 +75,9 @@ export function useResizing (elRef: Ref<HTMLElement>, options: {
     if (!resizing.value || !elRef.value)
       return
 
-    const dx = event.clientX - startX.value
-    const dy = event.clientY - startY.value
+    const dx = (event.clientX - startX.value) * getPct()
+
+    const dy = (event.clientY - startY.value) * getPct()
 
     const minHeight = unref(options.minHeight)
     const minWidth = unref(options.minWidth)

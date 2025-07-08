@@ -1,22 +1,21 @@
 <script lang="ts" setup>
 import type { Ref } from 'vue'
-import { computed, ref } from 'vue'
-import { props as dProps } from './ctx'
+import { computed, ref, watch } from 'vue'
+import { props as dProps, emits } from './ctx'
 import { ResizingDirection, useResizing } from './use'
 
 defineOptions({
   name: 'VkResizable',
 })
 const props = defineProps(dProps)
+const emit = defineEmits(emits)
 const panelNode = ref() as Ref<HTMLElement>
-
 const minHeight = computed(() => {
   return props.minHeight
 })
 const minWidth = computed(() => {
   return props.minWidth
 })
-
 const container = computed(() => {
   return props.parentNode
 })
@@ -32,11 +31,27 @@ const hasTl = computed(() => {
 const {
   start: resizingStart,
   styleValue: resizingStyle,
+  styleRaw: resizingRawStyle,
   resizing,
 } = useResizing(panelNode, {
   minHeight,
   minWidth,
   container,
+  getPct: props.getPct,
+})
+
+watch(() => resizingRawStyle.width, (v) => {
+  emit('update:width', v)
+})
+watch(() => resizingRawStyle.height, (v) => {
+  emit('update:height', v)
+})
+
+const height = computed(() => {
+  return resizingRawStyle.height ?? props.height
+})
+const width = computed(() => {
+  return resizingRawStyle.width ?? props.width
 })
 </script>
 
@@ -50,8 +65,10 @@ const {
     :style="{
       '--vk-resizable-minwidth': minWidth ? `${minWidth}px` : undefined,
       '--vk-resizable-minheight': minHeight ? `${minHeight}px` : undefined,
-
-      ...resizingStyle,
+      'width': width ? `${width}px` : undefined,
+      'height': height ? `${height}px` : undefined,
+      'left': resizingStyle.left,
+      'top': resizingStyle.top,
     }"
   >
     <slot></slot>

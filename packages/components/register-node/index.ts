@@ -4,7 +4,7 @@ import VkRegisterNode from './src/index.vue'
 export * from './src/const'
 export { RegisterNodeModel } from './src/Model'
 export * as __VkRegisterNode from './src/types'
-export { useNodeModel } from './src/use'
+export { useNodeModel, useNodeProperties } from './src/use'
 
 VkRegisterNode.install = (app: App): void => {
   app.component(VkRegisterNode.name || 'VkRegisterNode', VkRegisterNode)

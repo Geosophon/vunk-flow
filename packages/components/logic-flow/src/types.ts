@@ -20,6 +20,7 @@ export interface LogicFlowEvents {
   'node:dragstart': EventArgs['node:dragstart']
   'edge:click': EventArgs['edge:click']
   'anchor:click': EventArgs['anchor:click']
+  'graph:resize': EventArgs['graph:resize']
   [key: string | symbol]: any
 }
 
