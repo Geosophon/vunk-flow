@@ -147,6 +147,30 @@ export default defineComponent({
           })
           /* 阻止 drag END */
 
+          /* 阻止滚轮事件传播 */
+          const stopWheel = (e: WheelEvent) => {
+            const path = e.composedPath()
+            for (const item of path) {
+              if (
+                item instanceof HTMLElement
+              ) {
+                for (const className of props.stopWheelClass) {
+                  if (item.classList.contains(className)) {
+                    e.stopPropagation()
+                    return
+                  }
+                }
+              }
+            }
+          }
+          onMounted(() => {
+            containerRef.value?.addEventListener('wheel', stopWheel)
+          })
+          onBeforeUnmount(() => {
+            containerRef.value?.removeEventListener('wheel', stopWheel)
+          })
+          /* 阻止滚轮事件传播   */
+
           const getContentEl = async (e) => {
             await nextTick() // 等待 DOM 更新
             const el = e.el as HTMLDivElement

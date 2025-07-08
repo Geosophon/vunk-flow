@@ -49,6 +49,13 @@ export const props = {
     type: Array<string>,
     default: () => ['vk-register-node-stop-mousedown'],
   },
+  /**
+   * @description 阻止某些元素的的 wheel 冒泡，以阻止后续滚轮事件
+   */
+  stopWheelClass: {
+    type: Array<string>,
+    default: () => ['vk-register-node-stop-wheel'],
+  },
 
   /**
    * @description 给 lf-node-content 添加额外的 class
