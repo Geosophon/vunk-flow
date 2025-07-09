@@ -1,6 +1,5 @@
-
+import type { LogicFlow } from '@logicflow/core'
 import type { StartNodeProperties } from './types'
-import { LogicFlow } from '@logicflow/core'
 
 export const name = 'start-node'
 
@@ -19,11 +18,10 @@ export const defaultNodeProperties: StartNodeProperties = {
   showNode: true,
 }
 
-
 export const node: LogicFlow.NodeConfig<StartNodeProperties> = {
   id: name,
   type: name,
-  x: 480,
-  y: 3340,
+  x: 0,
+  y: 0,
   properties: defaultNodeProperties,
 }

@@ -48,7 +48,7 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   <VkNodeDefault
     :type="name"
     :get-default-anchor="getDefaultAnchor"
-    :stop-mousedown-class="['register-loop-node__flow', 'vk-resizable__tl', 'vk-resizable__br']"
+    :stop-mousedown-class="['vk-resizable__tl', 'vk-resizable__br']"
     :stop-wheel-class="['register-loop-node__flow']"
     class="register-loop-node"
   >
@@ -60,7 +60,6 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
           :title-props="{
             prop: 'title',
             required: true,
-            readonly: true,
           }"
         >
           <template #header__leading="{ expandRender }">
@@ -68,7 +67,9 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
             <component :is="expandRender"></component>
           </template>
 
-          <Subflow />
+          <Subflow>
+            <slot name="flow"></slot>
+          </Subflow>
         </VkCollapse>
       </ElForm>
     </template>

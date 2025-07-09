@@ -7,7 +7,8 @@ import { emits, props } from './ctx'
 import { Dnd } from './Dnd'
 import Emitter from './emitter.vue'
 import TeleportContainer from './TeleportContainer.vue'
-import { provideLogicFlow } from './use'
+import TransformModel from './TransformModel'
+import { provideLogicFlow, tryLogicFlow } from './use'
 
 export default defineComponent({
   name: 'VkLogicFlow',
@@ -19,14 +20,27 @@ export default defineComponent({
   props,
   emits,
   setup (props, { emit }) {
+    const parentLogicFlow = tryLogicFlow()
     const containerRef = ref() as Ref<HTMLDivElement>
     const ready = ref(false)
     onMounted(() => {
-      const lf = new LogicFlow({
+      const options = {
         container: containerRef.value,
         // 其他配置
         ...props.defaultOptions,
-      })
+      }
+      const lf = new LogicFlow(options)
+
+      const transformModel = new TransformModel(
+        lf.graphModel.eventCenter,
+        options,
+      )
+
+      if (parentLogicFlow?.graphModel.transformModel) {
+        transformModel.setParentTransform(parentLogicFlow.graphModel.transformModel)
+      }
+
+      lf.graphModel.transformModel = transformModel
 
       lf.dnd = new Dnd({ lf }) as never
 

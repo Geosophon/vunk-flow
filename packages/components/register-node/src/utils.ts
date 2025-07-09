@@ -23,9 +23,14 @@ export function createPropertyProxy (
     get (_, key) {
       const newPath = [...path, key]
       const value = requiredHandlers.get(target, newPath)
+
       // 如果是对象，再包一层 Proxy（递归）
       if (value && typeof value === 'object') {
-        return createPropertyProxy(target, requiredHandlers, newPath)
+        const data = createPropertyProxy(target, {
+          self: value,
+          ...requiredHandlers,
+        }, newPath)
+        return data
       }
       return value
     },

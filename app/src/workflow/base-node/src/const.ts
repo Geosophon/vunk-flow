@@ -14,7 +14,7 @@ export const defaultNodeProperties: BaseNodeProperties = {
 export const node: LogicFlow.NodeConfig<BaseNodeProperties> = {
   id: name,
   type: name,
-  x: 360,
-  y: 2761.3875,
+  x: 0,
+  y: 0,
   properties: defaultNodeProperties,
 }

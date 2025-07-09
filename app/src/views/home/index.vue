@@ -5,11 +5,12 @@ import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
 import { Dagre } from '@vunk-flow/shared/plugins'
 import { nextTick } from 'vue'
-import { AiChatNodeConst, RegisterAiChatNode } from '@/workflow/ai-chat-node'
+import { AiChatNodeConst } from '@/workflow/ai-chat-node'
 import { BaseNodeConst, RegisterBaseNode } from '@/workflow/base-node'
-import { LoopNodeConst, RegisterLoopNode } from '@/workflow/loop-node'
+import { LoopNodeConst } from '@/workflow/loop-node'
 import { NodeControl } from '@/workflow/node-control'
 import { RegisterStartNode, StartNodeConst } from '@/workflow/start-node'
+import Registers from './register'
 
 const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   await nextTick()
@@ -44,8 +45,9 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
     <VkNodeSegmentRenderer>
       <RegisterBaseNode />
       <RegisterStartNode />
-      <RegisterAiChatNode />
-      <RegisterLoopNode />
+
+      <Registers></Registers>
+
       <VkEdgeMaxkb />
 
       <NodeControl />

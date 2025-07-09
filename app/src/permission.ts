@@ -1,6 +1,6 @@
-import { usePermissionStore } from '@/stores/permission'
 import { useUserStore } from '@skzz/platform/stores/user'
 import { getToken, removeToken } from '@vunk/skzz/shared/utils-auth'
+import { usePermissionStore } from '@/stores/permission'
 import router from './router'
 
 const whiteList: (RegExp | string)[] = [/^\/login/, /^\/_play/] // no redirect whitelist

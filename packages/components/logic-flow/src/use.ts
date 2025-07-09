@@ -17,6 +17,10 @@ export function useLogicFlow (): LogicFlow {
   return lf
 }
 
+export function tryLogicFlow (): LogicFlow | null {
+  return inject(symbol, null)
+}
+
 const emitterSymbol = Symbol('LogicFlowEmitter') as InjectionKey<LogicFlowEmitter>
 export function providerLogicFlowMitter (e: LogicFlowEmitter) {
   provide(emitterSymbol, e)
