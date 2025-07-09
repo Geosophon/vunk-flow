@@ -47,16 +47,6 @@ const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
     ],
   })
 }
-
-const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
-  const { x, y, width } = this
-  return [
-    {
-      x: x + width / 2,
-      y,
-    },
-  ]
-}
 </script>
 
 <template>

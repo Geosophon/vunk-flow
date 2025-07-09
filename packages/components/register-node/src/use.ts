@@ -21,6 +21,7 @@ export function initNodeProperties (properties: Record<string, any>) {
 
 export function useNodeProperties () {
   const properties = inject(nodePropertiesInjectKey, null)
+
   if (!properties) {
     console.warn('useNodeProperties must be used within a component that provides node properties')
   }

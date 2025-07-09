@@ -8,6 +8,8 @@ declare module '@vue/runtime-core' {
 
 
 }
+import 'vue/jsx'
+import 'vue/jsx-runtime'
 
 
 export {}

@@ -17,6 +17,7 @@ const dataWatcher = watchPausable(() => props.modelValue, (newValue) => {
 })
 emitterOn('graph:rendered', ({ data }) => {
   dataWatcher.stop()
+  console.log('graph:rendered', data)
   emit('update:modelValue', data)
   nextTick(dataWatcher.resume)
 })

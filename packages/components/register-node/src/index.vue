@@ -224,7 +224,7 @@ export default defineComponent({
 .vk-register-node-x:hover {
  box-shadow: 0px 6px 24px 0px rgba(31, 35, 41, 0.08);
 }
-.lf-node-selected .vk-register-node-x {
+.lf-node-selected > .lf-node-content > g > foreignObject > .custom-vue-node-content > .vk-register-node-x {
    border: 2px solid var(--el-color-primary);
 }
 
