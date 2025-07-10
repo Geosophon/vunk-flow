@@ -51,7 +51,7 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
 .vk-node-default-add-pane{
   position: absolute;
   left: 100%;
-  width: 100%;
+  width: max-content;
   margin-left: var(--gap-m);
   top: 50%;
   transform: translateY(-50%);
