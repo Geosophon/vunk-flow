@@ -7,14 +7,13 @@ import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
+import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
-import { sleep } from '@vunk/core/shared/utils-promise'
 import { noop } from '@vunk/shared/function'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
-import { createPropertyProxy } from './utils'
 
 export default defineComponent({
   name: 'VkRegisterNode',
