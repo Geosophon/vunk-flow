@@ -1,9 +1,11 @@
 <script lang="ts" setup>
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { __VkfInputCollection } from '@vunk/form/components/input-collection'
 import type { __StartNode } from '../../start-node'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkRegisterNode } from '@vunk-flow/components/register-node'
 import { useLogicFlow } from '@vunk-flow/composables'
+import { VkfDialogInputCollection } from '@vunk/form/components/dialog-input-collection'
 import { StartNodeConst } from '../../start-node'
 import Icon from './icon.vue'
 
@@ -25,6 +27,25 @@ function handlePush () {
     value: Math.random().toString(36).substring(2, 15),
   })
   startNode.setProperties(properties)
+}
+
+const columns: __VkfInputCollection.Column[] = [
+  {
+    prop: 'label',
+    label: 'Label',
+    templateType: 'VkfInput',
+
+  },
+  {
+    prop: 'value',
+    label: 'Value',
+    templateType: 'VkfInput',
+  },
+]
+
+function handleInput (properties, value) {
+  console.log('handleInput', properties, value)
+  properties.config.fields = value
 }
 </script>
 
@@ -54,6 +75,15 @@ function handlePush () {
             <ElButton @click="handlePush">
               push global
             </ElButton>
+
+            <VkfDialogInputCollection
+              :model-value="properties.config.fields"
+              :columns="columns"
+              @update:model-value="handleInput(
+                properties,
+                $event,
+              )"
+            ></VkfDialogInputCollection>
           </div>
         </VkCollapse>
       </ElForm>
