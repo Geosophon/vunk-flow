@@ -52,7 +52,12 @@ export default defineComponent({
             {
               self: nodeProps.node.properties,
               get: (target: VueNodeModel, path) => {
-                return getValue(target.getProperties(), path)
+                return getValue(
+                  target.getProperties(),
+                  path,
+                  undefined,
+                  true,
+                )
               },
               set: (target: VueNodeModel, path, value) => {
                 target.setProperty(path, value)
