@@ -35,7 +35,12 @@ export default defineComponent({
             {
               self: nodeProps.node?.properties,
               get: (target: BaseEdgeModel, path) => {
-                return getValue(target.getProperties(), path)
+                return getValue(
+                  target.getProperties(),
+                  path,
+                  undefined,
+                  true,
+                )
               },
               set: (target: BaseEdgeModel, path, value) => {
                 target.setProperty(path, value)
