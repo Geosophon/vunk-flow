@@ -2,5 +2,5 @@
   --el-font-size-base: var(--f-m);
 }
 .el-button+.el-button{
-  margin-left: var(--gap-widget-space);
+  margin-left: var(--gap-widget-space, 8px);
 }

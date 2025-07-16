@@ -46,5 +46,14 @@
         "text": "Collapse"
       }
     ]
+  },
+  "widgets": {
+    "text": "Widgets 小部件",
+    "children": [
+      {
+        "link": "/widget-more",
+        "text": "WidgetMore"
+      }
+    ]
   }
 }

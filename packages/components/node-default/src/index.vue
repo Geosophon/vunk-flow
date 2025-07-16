@@ -1,6 +1,8 @@
-<script lang="ts" setup>
+<script lang="tsx" setup>
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+
 import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
+
 import AddPane from './add-pane.vue'
 import { props as dProps, emits } from './ctx'
 
@@ -48,7 +50,8 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   >
     <template #default="slotProps">
       <slot v-bind="slotProps">
-        <div :style="{ width: '100px', height: '100px' }"></div>
+        <div :style="{ width: '300px', height: '200px' }">
+        </div>
       </slot>
 
       <AddPane :node-id="slotProps.node.id">
