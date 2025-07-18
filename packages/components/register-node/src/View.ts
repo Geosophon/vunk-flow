@@ -1,4 +1,3 @@
-import type { IDragParams } from '@logicflow/core'
 import type { AnchorConfig } from './types'
 import { h } from '@logicflow/core'
 import { VueNodeView } from '@logicflow/vue-node-registry'

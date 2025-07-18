@@ -14,8 +14,6 @@ export const defaultNodeProperties: BaseNodeProperties = {
     ],
   },
   showNode: true,
-  width: 400,
-  height: 800,
 }
 
 export const node: LogicFlow.NodeConfig<BaseNodeProperties> = {
