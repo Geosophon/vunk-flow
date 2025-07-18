@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { watchPausable } from '@vueuse/core'
 import { useLogicFlow, useLogicFlowEmitter } from '@vunk-flow/composables'
-import { nextTick, onMounted } from 'vue'
+import { nextTick } from 'vue'
 import { props as dProps, emits } from './ctx'
 
 defineOptions({
@@ -14,15 +14,12 @@ const lf = useLogicFlow()
 
 const dataWatcher = watchPausable(() => props.modelValue, (newValue) => {
   lf.render(newValue)
-})
+}, { immediate: true })
+
 emitterOn('graph:rendered', ({ data }) => {
   dataWatcher.stop()
-  console.log('graph:rendered', data)
   emit('update:modelValue', data)
   nextTick(dataWatcher.resume)
-})
-onMounted(() => {
-  lf.render(props.modelValue)
 })
 </script>
 

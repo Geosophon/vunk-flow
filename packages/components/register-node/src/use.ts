@@ -13,6 +13,11 @@ export function useNodeModel () {
   return node
 }
 
+export function tryNodeModel () {
+  const node = inject(nodeModelInjectKey, null)
+  return node
+}
+
 const nodePropertiesInjectKey = '@vunk/flow:nodeProperties' as unknown as InjectionKey<Record<string, any>>
 
 export function initNodeProperties (properties: Record<string, any>) {
