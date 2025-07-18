@@ -1,10 +1,10 @@
 import type LogicFlow from '@logicflow/core'
-import type { Model } from '@logicflow/core'
 import type { AnchorConfig } from './types'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
 import { MagnetRule } from './const'
 
 export class RegisterNodeModel extends VueNodeModel {
+  setAttributes () {}
   initNodeData (data: LogicFlow.NodeConfig): void {
     super.initNodeData(data)
 
