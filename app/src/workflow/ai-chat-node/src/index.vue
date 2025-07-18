@@ -1,10 +1,12 @@
 <script lang="ts" setup>
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { __VkfForm } from '@vunk/form'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { MagnetRule } from '@vunk-flow/components/register-node'
+import { VkfForm } from '@vunk/form'
 import { defineAsyncComponent } from 'vue'
 import Copyable from '@/components/Copyable/index.vue'
 import { defaultNodeProperties, description, name } from './const'
@@ -42,6 +44,91 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
   value: name,
   description,
 }
+
+const formItems: __VkfForm.FormItem<any>[] = [
+
+  {
+    templateType: 'VkfInput',
+    label: '系统角色',
+    prop: ['node_data', 'system'],
+    rows: 3,
+    type: 'textarea',
+  },
+
+  { // prompt
+    templateType: 'VkfInput',
+    prop: ['node_data', 'prompt'],
+    type: 'textarea',
+    rows: 5,
+    rules: [
+      {
+        required: true,
+        trigger: 'blur',
+      },
+    ],
+
+  },
+
+  {
+    templateType: 'VkfInputNumber',
+    label: 'views.application.applicationForm.form.historyRecord.label',
+    prop: ['node_data', 'dialogue_number'],
+    min: 0,
+    valueOnClear: 0,
+    step: 1,
+    stepStrictly: true,
+    class: 'mb-0',
+  },
+
+  {
+    templateType: 'VkfRadio',
+    prop: ['node_data', 'dialogue_type'],
+    options: [
+      {
+        label: 'views.applicationWorkflow.node',
+        value: 'NODE',
+      },
+      {
+        label: 'views.applicationWorkflow.workflow',
+        value: 'WORKFLOW',
+      },
+    ],
+  },
+
+  {
+    templateType: 'VkfSwitch',
+    label: 'MCP',
+    prop: ['node_data', 'mcp_enable'],
+    labelPosition: 'left',
+    class: 'w-full sk-flex-row-between',
+  },
+
+  {
+    templateType: 'VkfInput',
+    label: 'MCP 服务器',
+    prop: ['node_data', 'mcp_servers'],
+    type: 'textarea',
+    placeholder: `{
+        "math": {
+          "url": "your_server",
+          "transport": "sse"
+        }
+      }
+    `,
+    rows: 3,
+    required: true,
+    templateIf: 'return data.node_data?.mcp_enable',
+  },
+
+  {
+    templateType: 'VkfSwitch',
+    prop: ['node_data', 'is_result'],
+    label: '返回内容',
+    class: 'w-full sk-flex-row-between',
+    labelPosition: 'left',
+  },
+
+]
 </script>
 
 <template>
@@ -66,6 +153,12 @@ const nodeSegmentAttrs: __VkNodeSegment.NodeSegmentAttrs = {
             <Icon />
             <component :is="expandRender"></component>
           </template>
+
+          <VkfForm
+            :form-items="formItems"
+            label-position="top"
+          >
+          </VkfForm>
 
           <template #footer>
             <h5 class="title-decoration-1" mtb-m>
