@@ -47,8 +47,8 @@
       }
     ]
   },
-  "layout": {
-    "text": "Layout",
+  "ui": {
+    "text": "UI",
     "children": [
       {
         "link": "/collapse",
