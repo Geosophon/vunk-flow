@@ -1,5 +1,5 @@
-import type { Node } from '@vunk-flow/shared'
 import type { NodeProperties } from './types'
+import { FieldType, type Node } from '@vunk-flow/shared'
 
 export const defaultNode: Node<NodeProperties> = {
   type: 'VkAppNodeStart',
@@ -7,7 +7,11 @@ export const defaultNode: Node<NodeProperties> = {
   y: 1000,
   properties: {
     input: [],
-    output: [],
+    output: [
+      { label: '当前时间', prop: 'time', type: FieldType.String },
+      { label: '历史聊天记录', prop: 'histories', type: FieldType.Array },
+      { label: '对话 ID', prop: 'chatId', type: FieldType.String },
+    ],
     global: [],
     collapsed: false,
     label: '开始',

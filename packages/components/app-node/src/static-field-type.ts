@@ -5,6 +5,7 @@ export enum FieldType {
   Boolean = 'Boolean',
   Number = 'Number',
   Object = 'Object',
+  Array = 'Array',
 }
 
 export interface FieldTypeMedia {
