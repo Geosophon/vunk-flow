@@ -1,5 +1,7 @@
-import { App } from 'vue'
+import type { App } from 'vue'
 import VkAppNodeStart from './src/index.vue'
+
+export * as VkAppNodeStartConst from './src/const'
 export * as __VkAppNodeStart from './src/types'
 
 VkAppNodeStart.install = (app: App): void => {

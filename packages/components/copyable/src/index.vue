@@ -53,8 +53,8 @@ watch(copied, (val) => {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: var(--gap-m) var(--gap-s);
-  background-color: var(--el-color-fill-light);
+  padding: var(--gap-s) var(--gap-m);
+  background-color: var(--el-fill-color-light);
 }
 .vk-copyable__button {
   visibility: hidden;
