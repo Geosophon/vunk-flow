@@ -1,4 +1,13 @@
 {
+  "app": {
+    "text": "App",
+    "children": [
+      {
+        "link": "/app-node-start",
+        "text": "AppNodeStart"
+      }
+    ]
+  },
   "basic": {
     "text": "Basic",
     "children": [
