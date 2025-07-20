@@ -3,8 +3,8 @@ import { FieldType, type Node } from '@vunk-flow/shared'
 
 export const defaultNode: Node<NodeProperties> = {
   type: 'VkAppNodeStart',
-  x: 0,
-  y: 1000,
+  x: 100,
+  y: 200,
   properties: {
     input: [],
     output: [
