@@ -6,8 +6,16 @@ export const props = {
     type: Object as PropType<LogicFlow.GraphConfigData>,
     default: () => ({}),
   },
+
+  fitView: {
+    type: [Boolean, Object] as PropType<boolean | {
+      verticalOffset?: number
+      horizontalOffset?: number
+    }>,
+    default: true,
+  },
 }
 
 export const emits = {
-  'update:modelValue': null,
+
 }

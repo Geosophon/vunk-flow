@@ -3,11 +3,13 @@ import { VkRegisterEdge } from '@vunk-flow/components/register-edge'
 import { useLogicFlow, useLogicFlowEmitter } from '@vunk-flow/composables'
 import Core from './core.vue'
 import { createModel } from './createModel'
+import { props as dProps } from './ctx'
 import { isMouseInElement } from './utils'
 
 defineOptions({
   name: 'VkEdgeMaxkb',
 })
+defineProps(dProps)
 
 const lf = useLogicFlow()
 const { emitterOn } = useLogicFlowEmitter()
@@ -26,7 +28,7 @@ emitterOn('edge:click', ({ e, data }) => {
 
 <template>
   <VkRegisterEdge
-    type="VkEdgeMaxkb"
+    :type="type"
     :create-model="createModel"
   >
     <template #default="{ node }">
