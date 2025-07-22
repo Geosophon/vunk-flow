@@ -1,5 +1,6 @@
 import type LogicFlow from '@logicflow/core'
 import type { PropType } from 'vue'
+import { sleep } from '@vunk/core/shared/utils-promise'
 
 export const props = {
   modelValue: {
@@ -13,6 +14,11 @@ export const props = {
       horizontalOffset?: number
     }>,
     default: true,
+  },
+
+  fitViewAwait: {
+    type: Function as PropType<() => Promise<void>>,
+    default: sleep,
   },
 }
 

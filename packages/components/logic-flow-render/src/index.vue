@@ -11,7 +11,10 @@ const lf = useLogicFlow()
 
 watchEffect(() => {
   lf.clearData()
-  props.fitView && lf.once('graph:rendered', fitView)
+  props.fitView && lf.once('graph:rendered', async () => {
+    await props.fitViewAwait()
+    fitView()
+  })
   lf.render(props.modelValue)
 })
 
