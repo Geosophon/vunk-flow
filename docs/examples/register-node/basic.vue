@@ -75,6 +75,12 @@ const formItems: __VkfForm.FormItem[] = [
       } as FormItemRule,
     ],
   },
+  {
+    templateType: 'VkfInputNumber',
+    label: 'Input Number',
+    prop: 'count',
+  },
+
 ]
 </script>
 
@@ -88,10 +94,13 @@ const formItems: __VkfForm.FormItem[] = [
         type="custom-vue-node"
         :get-default-anchor="getDefaultAnchor"
       >
-        <template #default="{ properties, model }">
+        <template #default="{ properties, node }">
           <ElCard>
+            <ElButton @click="() => console.log(node.properties)">
+              Log  Node
+            </ElButton>
             <VkfForm
-              :data="model"
+              :data="properties"
               :form-items="formItems"
               @set-data="setData(properties, $event)"
             ></VkfForm>

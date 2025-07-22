@@ -7,8 +7,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
-import { noop } from '@vunk/shared/function'
-import { computed, defineComponent, onBeforeUnmount, ref } from 'vue'
+import { defineComponent, onBeforeUnmount, ref, shallowReactive } from 'vue'
 import { emits, props } from './ctx'
 import { register } from './registry'
 
@@ -28,12 +27,12 @@ export default defineComponent({
       component: {
         props: ['node', 'graph'],
         setup (nodeProps: RegisterEdgeComponentProps) {
-          const effectCount = ref(0)
-
-          const properties = createPropertyProxy(
+          // const effectCount = ref(0)
+          const properties = shallowReactive(nodeProps.node.properties)
+          const model = createPropertyProxy(
             nodeProps.node,
             {
-              self: nodeProps.node?.properties,
+              self: properties,
               get: (target: BaseEdgeModel, path) => {
                 return getValue(
                   target.getProperties(),
@@ -49,12 +48,13 @@ export default defineComponent({
           )
 
           const renderSlot = () => {
-            noop(effectCount.value)
+            // noop(effectCount.value)
             return slots.default?.({
               edge: nodeProps.node,
               node: nodeProps.node,
               graph: nodeProps.graph,
               properties,
+              model,
             })
           }
 
@@ -64,7 +64,14 @@ export default defineComponent({
             if (content && id === nodeProps.node.id) {
               const { effect } = content
               if (!effect || keys.some(key => effect.includes(key))) {
-                effectCount.value ^= 1
+                Reflect.ownKeys(properties).forEach((key) => {
+                  Reflect.deleteProperty(properties, key)
+                })
+                Object.assign(
+                  properties,
+                  nodeProps.node.properties,
+                )
+                // effectCount.value ^= 1
               }
             }
           }

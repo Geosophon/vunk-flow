@@ -9,7 +9,10 @@ register-node/basic
 :::
 
 :::warning
-在 `ElForm` - `model` 中直接使用 `properties`存在验证失效问题， 原因未知。请使用 `node.properties` 代替。
+`properties` 是 `node.properties` 的代理对象，修改 `properties` 会触发视图更新。
+
+由于 `node.properties` 是一个非响应式对象。
+如果你通过 `node.properties` 修改了数据，视图立刻不会更新。
 :::
 
 ## RegisterNode Props

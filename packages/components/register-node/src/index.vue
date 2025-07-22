@@ -10,8 +10,7 @@ import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
-import { noop } from '@vunk/shared/function'
-import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watchEffect } from 'vue'
+import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowReactive, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
 
@@ -46,13 +45,11 @@ export default defineComponent({
         setup (nodeProps: RegisterNodeComponentProps) {
           initNodeModel(nodeProps.node)
 
-          const model = shallowRef(nodeProps.node.properties)
-
-          const effectCount = ref(0)
-          const properties = createPropertyProxy(
+          const properties = shallowReactive(nodeProps.node.properties)
+          const model = createPropertyProxy(
             nodeProps.node,
             {
-              self: {},
+              self: properties,
               get: (target: VueNodeModel, path) => {
                 return getValue(
                   target.getProperties(),
@@ -73,7 +70,6 @@ export default defineComponent({
           }
 
           const renderSlot = () => {
-            noop(effectCount.value)
             return slots.default?.({
               node: nodeProps.node,
               graph: nodeProps.graph,
@@ -88,8 +84,13 @@ export default defineComponent({
             if (content && id === nodeProps.node.id) {
               const { effect } = content
               if (!effect || keys.some(key => effect.includes(key))) {
-                model.value = nodeProps.node.properties
-                effectCount.value ^= 1
+                Reflect.ownKeys(properties).forEach((key) => {
+                  Reflect.deleteProperty(properties, key)
+                })
+                Object.assign(
+                  properties,
+                  nodeProps.node.properties,
+                )
               }
             }
           }
