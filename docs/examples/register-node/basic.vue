@@ -1,8 +1,12 @@
 <script lang="ts" setup>
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { __VkfForm } from '@vunk/form/components/form'
+import type { FormItemRule } from 'element-plus'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkRegisterNode } from '@vunk-flow/components/register-node'
+import { setData } from '@vunk/core'
+import { VkfForm } from '@vunk/form/components/form'
 import { nextTick } from 'vue'
 
 const flowOptions: __VkLogicFlow.DefaultOptions = {
@@ -36,6 +40,42 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
     },
   ]
 }
+
+const formItems: __VkfForm.FormItem[] = [
+  {
+    templateType: 'VkfCascader',
+    label: 'Cascader',
+    prop: 'cascader',
+    options: [
+      {
+        label: 'Option 1',
+        value: 'option1',
+        children: [
+          {
+            label: 'Option 1-1',
+            value: 'option1-1',
+          },
+          {
+            label: 'Option 1-2',
+            value: 'option1-2',
+          },
+        ],
+      },
+      {
+        label: 'Option 2',
+        value: 'option2',
+      },
+    ],
+    clearable: true,
+    rules: [
+      {
+        required: true,
+        message: 'Please select an option',
+
+      } as FormItemRule,
+    ],
+  },
+]
 </script>
 
 <template>
@@ -48,14 +88,13 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
         type="custom-vue-node"
         :get-default-anchor="getDefaultAnchor"
       >
-        <template #default="{ node, properties }">
-          <ElCard h-200px w-400px :header="node.properties.title">
-            <p> count: {{ properties.count }}</p>
-            <ElButton
-              @click="() => properties.count++"
-            >
-              click
-            </ElButton>
+        <template #default="{ properties, model }">
+          <ElCard>
+            <VkfForm
+              :data="model"
+              :form-items="formItems"
+              @set-data="setData(properties, $event)"
+            ></VkfForm>
           </ElCard>
         </template>
       </VkRegisterNode>
