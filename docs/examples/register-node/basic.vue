@@ -41,11 +41,11 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   ]
 }
 
-const formItems: __VkfForm.FormItem[] = [
+const formItems: __VkfForm.FormItem<any>[] = [
   {
     templateType: 'VkfCascader',
     label: 'Cascader',
-    prop: 'cascader',
+    prop: ['test', 'cascader'],
     options: [
       {
         label: 'Option 1',
