@@ -11,7 +11,7 @@ import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
 import { noop } from '@vunk/shared/function'
-import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, readonly, ref, shallowRef, watchEffect } from 'vue'
+import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
 
@@ -78,7 +78,7 @@ export default defineComponent({
               node: nodeProps.node,
               graph: nodeProps.graph,
               properties,
-              model: readonly(model),
+              model,
             })
           }
 
