@@ -7,7 +7,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
-import { defineComponent, onBeforeUnmount, ref, shallowReactive } from 'vue'
+import { defineComponent, onBeforeUnmount, reactive, ref } from 'vue'
 import { emits, props } from './ctx'
 import { register } from './registry'
 
@@ -28,7 +28,7 @@ export default defineComponent({
         props: ['node', 'graph'],
         setup (nodeProps: RegisterEdgeComponentProps) {
           // const effectCount = ref(0)
-          const properties = shallowReactive(nodeProps.node.properties)
+          const properties = reactive(nodeProps.node.properties)
           const model = createPropertyProxy(
             nodeProps.node,
             {

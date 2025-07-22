@@ -10,7 +10,7 @@ import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
-import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowReactive, watchEffect } from 'vue'
+import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
 
@@ -45,7 +45,7 @@ export default defineComponent({
         setup (nodeProps: RegisterNodeComponentProps) {
           initNodeModel(nodeProps.node)
 
-          const properties = shallowReactive(nodeProps.node.properties)
+          const properties = reactive(nodeProps.node.properties)
           const model = createPropertyProxy(
             nodeProps.node,
             {
