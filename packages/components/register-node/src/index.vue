@@ -10,6 +10,7 @@ import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
 import { getValue } from '@vunk/core'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
+import { sleep } from '@vunk/shared/promise'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
@@ -101,6 +102,13 @@ export default defineComponent({
 
           const containerRef = ref<HTMLElement>()
           const setContainerRef = e => containerRef.value = e
+
+          const isInitalized = ref(false)
+          onMounted(async () => {
+            await sleep(0) // 等待 DOM 更新
+            isInitalized.value = true
+          })
+
           useResizeObserver(containerRef, (entries) => {
             const { width, height } = entries[0].contentRect
             const orginalX = nodeProps.node.x
@@ -112,6 +120,11 @@ export default defineComponent({
 
             nodeProps.node.width = width
             nodeProps.node.height = height
+
+            if (!isInitalized.value) {
+              // 如果还没有初始化完成，则不调整位置
+              return
+            }
 
             // 使用 moveTo 方法来调整节点 left 和 top 位置不变
             nodeProps.node.moveTo(
@@ -159,11 +172,16 @@ export default defineComponent({
           /* 阻止滚轮事件传播 */
           const stopWheel = (e: WheelEvent) => {
             const path = e.composedPath()
+            if (e.ctrlKey) {
+              return
+            }
             for (const item of path) {
               if (
                 item instanceof HTMLElement
               ) {
                 for (const className of props.stopWheelClass) {
+                  // 如果没有按住 ctrl 键
+
                   if (item.classList.contains(className)) {
                     e.stopPropagation()
                     return

@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { OnClickOutside } from '@vueuse/components'
 import { MagnetRule } from '@vunk-flow/components/register-node'
-import { useLogicFlowEmitter } from '@vunk-flow/composables'
-import { ref } from 'vue'
+import { useLogicFlowEmitter, useNodeModel } from '@vunk-flow/composables'
+import { useModelComputed } from '@vunk/core/composables'
+import { ref, watchEffect } from 'vue'
 
 defineOptions({
   inheritAttrs: false,
@@ -13,10 +14,26 @@ const props = defineProps({
     type: String,
     required: true,
   },
+  modelValue: {
+    type: Boolean,
+    default: undefined,
+  },
+})
+const emit = defineEmits({
+  'update:modelValue': null,
 })
 
-const show = ref(false)
+const show = useModelComputed({
+  default: false,
+  key: 'modelValue',
+}, props, emit)
+
 const { emitterOn } = useLogicFlowEmitter()
+const nodeModel = useNodeModel()
+
+watchEffect(() => {
+  show.value && (nodeModel.isSelected = true)
+})
 
 emitterOn('anchor:click', ({ data, nodeModel }) => {
   if (data.magnetRule !== MagnetRule.active) {

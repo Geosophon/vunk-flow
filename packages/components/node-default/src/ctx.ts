@@ -10,7 +10,14 @@ export const props = {
     type: Array as PropType<('left' | 'right')[]>,
     default: () => ['left', 'right'],
   },
+
+  anchorPaneVisible: {
+    type: Boolean,
+    default: undefined,
+  },
+
 }
 
 export const emits = {
+  'update:anchorPaneVisible': null,
 }

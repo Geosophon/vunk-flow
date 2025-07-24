@@ -48,7 +48,11 @@ const flowLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
       }"
       @load="flowLoad"
     >
-      <VkNodeDefault type="node-default" />
+      <VkNodeDefault type="node-default">
+        <template #anchor_pane>
+          321321
+        </template>
+      </VkNodeDefault>
     </VkLogicFlow>
   </div>
 </template>

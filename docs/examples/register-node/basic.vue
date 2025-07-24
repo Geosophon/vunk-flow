@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type LogicFlow from '@logicflow/core'
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import type { __VkfForm } from '@vunk/form/components/form'
@@ -6,29 +7,36 @@ import type { FormItemRule } from 'element-plus'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkRegisterNode } from '@vunk-flow/components/register-node'
 import { setData } from '@vunk/core'
+import { useDeferred } from '@vunk/core/composables'
 import { VkfForm } from '@vunk/form/components/form'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
 
 const flowOptions: __VkLogicFlow.DefaultOptions = {
   grid: true,
   textEdit: false,
 }
+const lfDef = useDeferred<LogicFlow>()
 const handleLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   await nextTick()
   lf.render({
     nodes: [
       {
+        id: 'f7b10a00-bb5b-4f0f-9a7d-5f9eab6e29aa',
         type: 'custom-vue-node',
-        x: 500,
-        y: 200,
+        x: 214,
+        y: 135,
         properties: {
           title: 'Click Me',
           count: 0,
+          test: {},
+          width: 378.25,
+          height: 196.15625,
         },
       },
     ],
     edges: [],
   })
+  lfDef.resolve(lf)
 }
 
 const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
@@ -46,6 +54,8 @@ const formItems: __VkfForm.FormItem<any>[] = [
     templateType: 'VkfCascader',
     label: 'Cascader',
     prop: ['test', 'cascader'],
+    teleported: false,
+
     options: [
       {
         label: 'Option 1',
@@ -82,6 +92,7 @@ const formItems: __VkfForm.FormItem<any>[] = [
   },
 
 ]
+const lines = ref(['1'])
 </script>
 
 <template>
@@ -99,14 +110,38 @@ const formItems: __VkfForm.FormItem<any>[] = [
             <ElButton @click="() => console.log(node.properties)">
               Log  Node
             </ElButton>
+            <ElButton
+              @click="() => {
+                lines.push(`${lines.length + 1} - ${node.properties.title}`)
+              }"
+            ></ElButton>
+
+            <ElButton
+              @click="() => console.log(lfDef.value.getGraphData())"
+            >
+              getGraphData
+            </ElButton>
             <VkfForm
               :data="properties"
               :form-items="formItems"
               @set-data="setData(properties, $event)"
             ></VkfForm>
+
+            <div v-for="item of lines" :key="item">
+              {{ item }}
+            </div>
           </ElCard>
         </template>
       </VkRegisterNode>
     </VkLogicFlow>
   </div>
 </template>
+
+<style>
+.el-card.el-card {
+  overflow: visible;
+}
+.vk-register-node-x.vk-register-node-x{
+  overflow: visible;
+}
+</style>
