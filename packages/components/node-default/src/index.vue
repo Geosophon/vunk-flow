@@ -54,7 +54,11 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
         </div>
       </slot>
 
-      <AddPane :node-id="slotProps.node.id">
+      <AddPane
+        :node-id="slotProps.node.id"
+        :model-value="anchorPaneVisible"
+        @update:model-value="$emit('update:anchorPaneVisible', $event)"
+      >
         <slot
           name="anchor_pane"
           v-bind="slotProps"
