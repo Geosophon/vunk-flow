@@ -121,16 +121,13 @@ export default defineComponent({
             nodeProps.node.width = width
             nodeProps.node.height = height
 
-            if (!isInitalized.value) {
-              // 如果还没有初始化完成，则不调整位置
-              return
+            if (isInitalized.value) { // 如果还没有初始化完成，则不调整位置
+              // 使用 moveTo 方法来调整节点 left 和 top 位置不变
+              nodeProps.node.moveTo(
+                orginalX - (orginalWidth - width) / 2,
+                orginalY - (orginalHeight - height) / 2,
+              )
             }
-
-            // 使用 moveTo 方法来调整节点 left 和 top 位置不变
-            nodeProps.node.moveTo(
-              orginalX - (orginalWidth - width) / 2,
-              orginalY - (orginalHeight - height) / 2,
-            )
 
             nodeProps.node.outgoing.edges.forEach((
               edge: __VkRegisterEdge.RegisterEdgeModel,
