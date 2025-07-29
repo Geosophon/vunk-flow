@@ -10,5 +10,16 @@ defineOptions({
 </script>
 
 <template>
-  <Nodes></Nodes>
+  <div class="vk-app-menu vk-register-node-stop-mousedown vk-register-node-stop-wheel">
+    <Nodes></Nodes>
+  </div>
 </template>
+
+<style>
+.vk-app-menu{
+  height: 400px;
+  width: 300px;
+  border: var(--el-border);
+  border-radius: var(--el-border-radius-base);
+}
+</style>

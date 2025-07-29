@@ -76,5 +76,6 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
   margin-left: var(--gap-m);
   top: 50%;
   transform: translateY(-50%);
+  background: var(--el-fill-color-blank);
 }
 </style>
