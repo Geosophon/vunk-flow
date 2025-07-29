@@ -36,6 +36,12 @@ export const routes: Array<RouteRecordRaw> = [
     ],
   },
 
+  {
+    path: '/flow',
+    name: 'flow',
+    component: () => import('_v/flow/index.vue'),
+  },
+
 ]
 
 const router = createRouter({
