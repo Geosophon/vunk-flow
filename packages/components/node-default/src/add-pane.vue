@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { Ref } from 'vue'
 import { OnClickOutside } from '@vueuse/components'
 import { MagnetRule } from '@vunk-flow/components/register-node'
 import { useLogicFlowEmitter, useNodeModel } from '@vunk-flow/composables'
@@ -31,6 +32,8 @@ const show = useModelComputed({
 const { emitterOn } = useLogicFlowEmitter()
 const nodeModel = useNodeModel()
 
+const addPaneRef = ref() as Ref<HTMLDivElement>
+
 watchEffect(() => {
   show.value && (nodeModel.isSelected = true)
 })
@@ -55,11 +58,12 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
     }" @trigger="show = false"
   >
     <div
-      v-if="show"
+      v-show="show"
+      ref="addPaneRef"
       class="vk-node-default-add-pane"
       v-bind="$attrs"
     >
-      <slot></slot>
+      <slot :el="addPaneRef" :visible="show"></slot>
     </div>
   </OnClickOutside>
 </template>
