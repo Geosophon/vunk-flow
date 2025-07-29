@@ -1,39 +1,50 @@
 <script lang="ts" setup>
+import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
-import { VkCopyable } from '@vunk-flow/components/copyable'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
-import { props as dProps, emits } from './ctx'
+import { props as dProps } from './ctx'
 
 defineOptions({
   name: 'VkAppNodeStart',
 })
-const props = defineProps(dProps)
-const emit = defineEmits(emits)
+defineProps(dProps)
 </script>
 
 <template>
-  <VkNodeDefault type="VkAppNodeStart" :anchors="['right']">
+  <VkNodeDefault :type="type" :anchors="['right']">
     <template #default="{ node, properties }">
       <VkCollapse
         v-model:title="properties.label"
-        v-model="properties.collapsed"
+        :model-value="!properties.collapsed"
+        class="vk-app-node-start"
         :title-props="{
           readonly: true,
         }"
+        @update:model-value="(properties.collapsed = !properties.collapsed)"
       >
+        <VkAppOutputs
+          :data="properties.global"
+          node-id="global"
+          header="全局变量"
+        ></VkAppOutputs>
+
         <template #footer>
-          <h5>输出参数</h5>
-          <div>
-            <VkCopyable
-              v-for="field in properties.output"
-              :key="field.prop"
-              :label="field.label"
-              :value="field.prop"
-              :format-copy-value="({ value }) => `{{ ${node.id}.${value} }}`"
-            ></VkCopyable>
-          </div>
+          <VkAppOutputs
+            :data="properties.output"
+            :node-id="node.id"
+          ></VkAppOutputs>
         </template>
       </VkCollapse>
     </template>
   </VkNodeDefault>
 </template>
+
+<style>
+.vk-app-node-start {
+  width: 400px;
+  padding-bottom: var(--gap-m, 8px);
+}
+.vk-app-node-start .vk-app-outputs{
+  padding: var(--gap-m, 8px) var(--gap-m, 8px) 0;
+}
+</style>

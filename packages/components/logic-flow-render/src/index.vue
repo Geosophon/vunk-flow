@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useLogicFlow } from '@vunk-flow/composables'
+import { isEmptyObject } from '@vunk/shared/object'
 import { watch, watchEffect } from 'vue'
 import { props as dProps } from './ctx'
 
@@ -10,6 +11,9 @@ const props = defineProps(dProps)
 const lf = useLogicFlow()
 
 watchEffect(() => {
+  if (!props.modelValue || isEmptyObject(props.modelValue)) {
+    return
+  }
   lf.clearData()
   props.fitView && lf.once('graph:rendered', async () => {
     await props.fitViewAwait()
