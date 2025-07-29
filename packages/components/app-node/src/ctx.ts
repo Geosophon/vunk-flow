@@ -10,6 +10,21 @@ export const props = {
     default: () => ['left', 'right'],
   },
 
+  /**
+   * @description 阻止某些元素的的 mousedown 冒泡，以阻止后续拖拽
+   */
+  stopMousedownClass: {
+    type: Array<string>,
+    default: () => ['vk-register-node-stop-mousedown'],
+  },
+  /**
+   * @description 阻止某些元素的的 wheel 冒泡，以阻止后续滚轮事件
+   */
+  stopWheelClass: {
+    type: Array<string>,
+    default: () => ['vk-register-node-stop-wheel'],
+  },
+
 }
 
 export const emits = {

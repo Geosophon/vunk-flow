@@ -1,10 +1,11 @@
 import type { __VkSegmentRenderer } from '@vunk/core/components/segment-renderer'
-import type { AnyFunc } from '@vunk/shared'
+import type { AnyFunc, NormalObject } from '@vunk/shared'
 
 export interface NodeSegmentAttrs {
   value: string
   label: string
   description?: string
+  properties: NormalObject
 }
 
 export interface NodeSegment extends __VkSegmentRenderer.Segment {
