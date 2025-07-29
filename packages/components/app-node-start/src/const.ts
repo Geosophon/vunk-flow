@@ -3,8 +3,8 @@ import { FieldType, type Node } from '@vunk-flow/shared'
 
 export const defaultNode: Node<NodeProperties> = {
   type: 'VkAppNodeStart',
-  x: 200,
-  y: 200,
+  x: 250,
+  y: 500,
   properties: {
     input: [],
     output: [
@@ -15,7 +15,7 @@ export const defaultNode: Node<NodeProperties> = {
       { label: '历史聊天记录', prop: 'histories', type: FieldType.Array },
       { label: '对话 ID', prop: 'chatId', type: FieldType.String },
     ],
-    collapsed: true,
+    collapsed: false,
     label: '开始',
   },
 }

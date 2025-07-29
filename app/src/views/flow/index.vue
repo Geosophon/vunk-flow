@@ -2,6 +2,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkAppFlow } from '@vunk-flow/components/app-flow'
+import { VkAppMenu } from '@vunk-flow/components/app-menu'
 import { VkAppNodeStartConst } from '@vunk-flow/components/app-node-start'
 import { shallowRef } from 'vue'
 import Registers from './registers'
@@ -24,5 +25,9 @@ const handleLoad: __VkLogicFlow.OnLoad = (e) => {
     @load="handleLoad"
   >
     <Registers />
+
+    <template #menu>
+      <VkAppMenu></VkAppMenu>
+    </template>
   </VkAppFlow>
 </template>

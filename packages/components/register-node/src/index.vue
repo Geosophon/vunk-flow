@@ -15,6 +15,8 @@ import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provi
 import { emits, props } from './ctx'
 import { initNodeModel, initNodeProperties } from './use'
 
+const globalRendererKey = 'vkGlobalRendererActiveVM'
+
 export default defineComponent({
   name: 'VkRegisterNode',
   inheritAttrs: false,
@@ -25,6 +27,8 @@ export default defineComponent({
     const lf = useLogicFlow()
 
     const nodeSegmentRendererContext = inject(nodeSegmentInjectKey, null)
+    const activeVM = inject(globalRendererKey, null)
+    // provide("vkGlobalRendererActiveVM", activeVM);
 
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/vue-node-registry/src/model.ts
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
@@ -68,6 +72,9 @@ export default defineComponent({
 
           if (nodeSegmentRendererContext) {
             provide(nodeSegmentInjectKey, nodeSegmentRendererContext)
+          }
+          if (activeVM) {
+            provide(globalRendererKey, activeVM)
           }
 
           const renderSlot = () => {

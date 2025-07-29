@@ -2,6 +2,7 @@
 import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
+import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
 import { props as dProps } from './ctx'
 
 defineOptions({
@@ -35,6 +36,13 @@ defineProps(dProps)
           ></VkAppOutputs>
         </template>
       </VkCollapse>
+    </template>
+
+    <template #anchor_pane="{ el, visible }">
+      <VkGlobalRendererTemplate
+        :active="visible"
+        :data="{ to: el, visible }"
+      ></VkGlobalRendererTemplate>
     </template>
   </VkNodeDefault>
 </template>

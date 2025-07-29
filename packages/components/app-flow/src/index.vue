@@ -6,6 +6,7 @@ import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
 import { Dagre } from '@vunk-flow/shared/plugins'
+import { VkGlobalRenderer } from '@vunk/core/components/global-renderer'
 import { VkfFormsProvider, VkfFormsView } from '@vunk/form/components/forms-provider'
 import { VkfTemplateInstancesProvider } from '@vunk/form/components/template-instances-provider'
 import { props as dProps } from './ctx'
@@ -40,7 +41,25 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
         <VkEdgeMaxkb></VkEdgeMaxkb>
 
         <VkNodeSegmentRenderer>
-          <slot></slot>
+          <VkGlobalRenderer>
+            <!-- 将 menu 设置为单例  -->
+            <template #preset="menuProps">
+              <div v-show="false">
+                <Teleport
+                  :disabled="!menuProps.data.to"
+                  :to="menuProps.data.to"
+                >
+                  <slot
+                    name="menu"
+                    v-bind="menuProps"
+                  >
+                  </slot>
+                </Teleport>
+              </div>
+            </template>
+
+            <slot></slot>
+          </VkGlobalRenderer>
         </VkNodeSegmentRenderer>
 
         <!-- 初始化渲染 -->
