@@ -5,7 +5,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
     redirect: {
-      name: 'home',
+      name: 'flow',
     },
     meta: {
       display: 0,

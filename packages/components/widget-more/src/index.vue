@@ -56,6 +56,7 @@ function handleCommand (command: string) {
     @command="handleCommand"
   >
     <VkAvatar
+
       :icon="More"
       class="vk-widget-more"
     />
@@ -79,3 +80,9 @@ function handleCommand (command: string) {
     </template>
   </ElDropdown>
 </template>
+
+<style>
+.vk-widget-more{
+  cursor: pointer;
+}
+</style>
