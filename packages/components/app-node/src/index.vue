@@ -2,6 +2,7 @@
 import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
+import { VkWidgetMore } from '@vunk-flow/components/widget-more'
 import { setData } from '@vunk/core'
 import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
 import { VkfForm } from '@vunk/form'
@@ -39,6 +40,10 @@ defineProps(dProps)
           }"
         >
           <slot></slot>
+
+          <template #header__trailing>
+            <VkWidgetMore></VkWidgetMore>
+          </template>
           <template v-if="properties.output.length" #footer>
             <VkAppOutputs
               class="vk-app-node-outputs"
