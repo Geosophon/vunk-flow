@@ -9,6 +9,7 @@ import { props as dProps } from './ctx'
 
 defineOptions({
   name: 'VkAppNode',
+  inheritAttrs: false,
 })
 defineProps(dProps)
 // const emit = defineEmits(emits)
@@ -24,11 +25,14 @@ defineProps(dProps)
       <VkfForm
         :data="properties"
         label-position="top"
+        class="vk-app-node-form"
+        v-bind="$attrs"
         @set-data="setData(properties, $event)"
       >
         <VkCollapse
           v-model:title="properties.label"
           v-model="properties.collapsed"
+          :class="collapseClass"
           :title-props="{
             prop: 'label',
             readonly: true,
@@ -37,6 +41,7 @@ defineProps(dProps)
           <slot></slot>
           <template v-if="properties.output.length" #footer>
             <VkAppOutputs
+              class="vk-app-node-outputs"
               :node-id="node.id"
               :data="properties.output"
             ></VkAppOutputs>
@@ -46,12 +51,24 @@ defineProps(dProps)
     </template>
 
     <template #anchor_pane="paneProps">
-      <slot v-bind="paneProps">
+      <slot name="anchor_pane" v-bind="paneProps">
         <VkGlobalRendererTemplate
           :active="paneProps.visible"
-          :data="{ el: paneProps.el, visible: paneProps.visible }"
+          :data="{ to: paneProps.el, visible: paneProps.visible }"
         ></VkGlobalRendererTemplate>
       </slot>
     </template>
   </VkNodeDefault>
 </template>
+
+<style>
+.vk-app-node-form .vk-collapse-content {
+  padding: 0 var(--gap-m, 8px);
+}
+.vk-app-node-outputs{
+  padding: 0 var(--gap-m, 8px);
+}
+.vk-app-node-form .vk-collapse{
+  padding-bottom: var(--gap-m, 8px);
+}
+</style>
