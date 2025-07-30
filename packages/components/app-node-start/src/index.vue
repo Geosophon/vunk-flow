@@ -38,10 +38,10 @@ defineProps(dProps)
       </VkCollapse>
     </template>
 
-    <template #anchor_pane="{ el, visible }">
+    <template #anchor_pane="{ el, visible, node }">
       <VkGlobalRendererTemplate
         :active="visible"
-        :data="{ to: el, visible }"
+        :data="{ to: el, visible, node }"
       ></VkGlobalRendererTemplate>
     </template>
   </VkNodeDefault>

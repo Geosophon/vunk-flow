@@ -26,8 +26,8 @@ const handleLoad: __VkLogicFlow.OnLoad = (e) => {
   >
     <Registers />
 
-    <template #menu>
-      <VkAppMenu></VkAppMenu>
+    <template #menu="{ node }">
+      <VkAppMenu :node="node"></VkAppMenu>
     </template>
   </VkAppFlow>
 </template>

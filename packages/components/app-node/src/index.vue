@@ -23,6 +23,7 @@ defineProps(dProps)
     <template #default="{ node, properties }">
       <VkfForm
         :data="properties"
+        label-position="top"
         @set-data="setData(properties, $event)"
       >
         <VkCollapse
@@ -33,6 +34,7 @@ defineProps(dProps)
             readonly: true,
           }"
         >
+          <slot></slot>
           <template v-if="properties.output.length" #footer>
             <VkAppOutputs
               :node-id="node.id"

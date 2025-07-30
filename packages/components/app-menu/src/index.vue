@@ -1,17 +1,19 @@
 <script lang="ts" setup>
-// import { props as dProps, emits } from './ctx'
+import { props as dProps } from './ctx'
 import Nodes from './nodes.vue'
 
 defineOptions({
   name: 'VkAppMenu',
 })
-// const props = defineProps(dProps)
+defineProps(dProps)
 // const emit = defineEmits(emits)
 </script>
 
 <template>
   <div class="vk-app-menu vk-register-node-stop-mousedown vk-register-node-stop-wheel">
-    <Nodes></Nodes>
+    <Nodes
+      :node="node"
+    ></Nodes>
   </div>
 </template>
 
