@@ -6,6 +6,7 @@ import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
 import { Dagre } from '@vunk-flow/shared/plugins'
+import { VkAsyncTeleport } from '@vunk/core/components/async-teleport'
 import { VkGlobalRenderer } from '@vunk/core/components/global-renderer'
 import { VkfFormsProvider, VkfFormsView } from '@vunk/form/components/forms-provider'
 import { VkfTemplateInstancesProvider } from '@vunk/form/components/template-instances-provider'
@@ -46,7 +47,7 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
             <template #preset="menuProps">
               <div v-show="false">
                 <Teleport
-                  :disabled="!menuProps.data.to"
+                  :disabled="!menuProps.data.visible"
                   :to="menuProps.data.to"
                 >
                   <slot

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { AiChatNodeProperties } from './types'
-import { VkAppNode } from '@vunk-flow/components/app-node'
+import { FieldType, VkAppNode } from '@vunk-flow/components/app-node'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 // import { props as dProps, emits } from './ctx'
 import FormItems from './form-items.vue'
@@ -15,7 +15,13 @@ const properties: AiChatNodeProperties = {
   collapsed: true,
   label: 'AI 对话',
   input: [],
-  output: [],
+  output: [
+    {
+      label: 'AI 对话结果',
+      type: FieldType.String,
+      prop: 'result',
+    },
+  ],
   modelParams: {},
   modelId: '',
   prompt: '',
@@ -25,7 +31,7 @@ const properties: AiChatNodeProperties = {
 </script>
 
 <template>
-  <VkAppNode type="VkAppNodeAiChat">
+  <VkAppNode type="VkAppNodeAiChat" collapse-class="vk-app-node-ai-chat-collapse">
     <FormItems></FormItems>
   </VkAppNode>
 
@@ -36,3 +42,9 @@ const properties: AiChatNodeProperties = {
     :properties="properties"
   ></VkNodeSegment>
 </template>
+
+<style>
+.vk-app-node-ai-chat-collapse{
+  width: 400px;
+}
+</style>

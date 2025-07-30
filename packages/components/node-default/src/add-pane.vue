@@ -35,7 +35,7 @@ const nodeModel = useNodeModel()
 const addPaneRef = ref() as Ref<HTMLDivElement>
 
 watchEffect(() => {
-  show.value && (nodeModel.isSelected = true)
+  show.value && (nodeModel.graphModel.toFront(nodeModel.id))
 })
 
 emitterOn('anchor:click', ({ data, nodeModel }) => {

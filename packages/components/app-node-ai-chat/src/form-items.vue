@@ -7,6 +7,11 @@ type FormItem = __VkAppFormTemplates.FormItem<keyof AiChatNodeProperties>
 
 const formItems: FormItem[] = [
   {
+    templateType: 'VkfSelect',
+    label: 'AI 模型',
+    prop: 'modelId',
+  },
+  {
     templateType: 'VkfInput',
     label: '系统角色',
     prop: 'system',

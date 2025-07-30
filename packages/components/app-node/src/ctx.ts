@@ -25,6 +25,8 @@ export const props = {
     default: () => ['vk-register-node-stop-wheel'],
   },
 
+  collapseClass: null,
+
 }
 
 export const emits = {

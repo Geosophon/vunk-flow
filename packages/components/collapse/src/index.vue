@@ -80,7 +80,7 @@ function expandRender () {
     </template>
     <template #two>
       <ElCollapseTransition>
-        <div v-show="model">
+        <div v-show="model" class="vk-collapse-content">
           <slot></slot>
         </div>
       </ElCollapseTransition>
