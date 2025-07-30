@@ -1,18 +1,23 @@
 <script lang="ts" setup>
+import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
-import { tryNodeModel, useLogicFlow } from '@vunk-flow/composables'
+import { useLogicFlow } from '@vunk-flow/composables'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 
-defineProps({
+const props = defineProps({
   items: {
     type: Array as PropType<__VkNodeSegment.NodeSegment[]>,
     required: true,
   },
+  node: {
+    type: Object as PropType<VueNodeModel<any>>,
+    default: null,
+  },
 })
 const lf = useLogicFlow()
-const nodeModel = tryNodeModel()
+// const nodeModel = tryNodeModel()
 
 function handleNodeMousedown (attrs: __VkNodeSegment.NodeSegmentAttrs) {
   lf.dnd.startDrag({
@@ -20,17 +25,17 @@ function handleNodeMousedown (attrs: __VkNodeSegment.NodeSegmentAttrs) {
     properties: attrs.properties,
   })
 
-  if (!nodeModel)
+  if (!props.node)
     return
 
-  if (!lf.graphModel.nodes.some(node => node.id === nodeModel.id)) {
+  if (!lf.graphModel.nodes.some(node => node.id === props.node.id)) {
     return
   }
 
   lf.once('node:dnd-add', ({ data }) => {
     // 添加连线
     lf.graphModel.addEdge({
-      sourceNodeId: nodeModel.id,
+      sourceNodeId: props.node.id,
       targetNodeId: data.id,
     })
     document.body.dispatchEvent(new MouseEvent('click', {
@@ -38,7 +43,7 @@ function handleNodeMousedown (attrs: __VkNodeSegment.NodeSegmentAttrs) {
       cancelable: true,
     }))
 
-    nodeModel.isSelected = false
+    // props.node.isSelected = false
   })
 }
 </script>

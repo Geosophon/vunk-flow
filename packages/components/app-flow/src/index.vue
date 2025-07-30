@@ -51,7 +51,7 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
                 >
                   <slot
                     name="menu"
-                    v-bind="menuProps"
+                    :node="menuProps.data.node"
                   >
                   </slot>
                 </Teleport>
