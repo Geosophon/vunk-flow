@@ -66,8 +66,8 @@ importers:
         specifier: 2.13.2
         version: 2.13.2
       '@vunk/plus':
-        specifier: ^1.5.1
-        version: 1.5.1
+        specifier: ^1.6.7
+        version: 1.6.7
       '@vunk/shared':
         specifier: ^0.8.17
         version: 0.8.17
@@ -86,9 +86,6 @@ importers:
       vue:
         specifier: ^3.5.13
         version: 3.5.13(typescript@5.8.3)
-      vue-element-plus-x:
-        specifier: ^1.3.1
-        version: 1.3.1(@element-plus/icons-vue@2.3.1(vue@3.5.13(typescript@5.8.3)))(element-plus@2.9.10(vue@3.5.13(typescript@5.8.3)))(typescript-api-pro@0.0.6)(typescript@5.8.3)
     devDependencies:
       '@antfu/eslint-config':
         specifier: ^3.9.2
@@ -216,6 +213,9 @@ importers:
       path-to-regexp:
         specifier: ^8.2.0
         version: 8.2.0
+      vue-element-plus-x:
+        specifier: ^1.3.1
+        version: 1.3.1(@element-plus/icons-vue@2.3.1(vue@3.5.18(typescript@5.8.3)))(element-plus@2.9.10(vue@3.5.18(typescript@5.8.3)))(typescript-api-pro@0.0.6)(typescript@5.8.3)
       vue-router:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.18(typescript@5.8.3))
@@ -2699,8 +2699,8 @@ packages:
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
 
-  '@vunk/plus@1.5.1':
-    resolution: {integrity: sha512-vRcG/At1B2aefKtIq2t7F/Q5mRyQLI+1utSi3OBi2q6aT5X/SjeFkGaaHQfVpEy1Gzuf9Q0mxi/cvIe24dgQwg==}
+  '@vunk/plus@1.6.7':
+    resolution: {integrity: sha512-OLoK2KrV6fY9NKTkI+8Qr4UKyOh9mjzQSJgE3FcF+kzt+QTh2SEf38RQ9GzipE+3de7yaJasWH6yemBv3i5ubA==}
 
   '@vunk/shared@0.8.17':
     resolution: {integrity: sha512-/maFPIlSkaklEg06uulpflAUf05U9KaDtMl3qkcfDoPO2SA8kqRq2LrI3uSJ72yZacdY3gyjFpwnPsFkbtiugg==}
@@ -2933,7 +2933,7 @@ packages:
     resolution: {integrity: sha512-7HhHjtERjqlNbZtqNqy2rckN/SpOOlmDliet+lP7k+eKZEjPk3DgyeU9lIXLdeLz0uBbbVp+9Qdow9wJWgwwfg==}
 
   asynckit@0.4.0:
-    resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
+    resolution: {integrity: sha1-x57Zf380y48robyXkLzDZkdLS3k=}
 
   atob@2.1.2:
     resolution: {integrity: sha512-Wm6ukoaOGJi/73p/cl2GvLjTI5JM1k/O14isD73YML8StrH/7/lRFgmg8nICZgD3bZZvjwCGxtMOD3wWNAu8cg==}
@@ -8395,6 +8395,10 @@ snapshots:
     dependencies:
       vue: 3.5.13(typescript@5.8.3)
 
+  '@element-plus/icons-vue@2.3.1(vue@3.5.18(typescript@5.8.3))':
+    dependencies:
+      vue: 3.5.18(typescript@5.8.3)
+
   '@emnapi/core@1.4.3':
     dependencies:
       '@emnapi/wasi-threads': 1.0.2
@@ -10123,6 +10127,16 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@vueuse/core@9.13.0(vue@3.5.18(typescript@5.8.3))':
+    dependencies:
+      '@types/web-bluetooth': 0.0.16
+      '@vueuse/metadata': 9.13.0
+      '@vueuse/shared': 9.13.0(vue@3.5.18(typescript@5.8.3))
+      vue-demi: 0.14.10(vue@3.5.18(typescript@5.8.3))
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - vue
+
   '@vueuse/integrations@12.8.2(async-validator@4.2.5)(axios@1.9.0)(drauu@0.4.3)(focus-trap@7.6.4)(fuse.js@7.1.0)(sortablejs@1.15.6)(typescript@5.8.3)':
     dependencies:
       '@vueuse/core': 12.8.2(typescript@5.8.3)
@@ -10180,13 +10194,20 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
+  '@vueuse/shared@9.13.0(vue@3.5.18(typescript@5.8.3))':
+    dependencies:
+      vue-demi: 0.14.10(vue@3.5.18(typescript@5.8.3))
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+      - vue
+
   '@vunk/core@1.6.5': {}
 
   '@vunk/form@2.13.2': {}
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
-  '@vunk/plus@1.5.1': {}
+  '@vunk/plus@1.6.7': {}
 
   '@vunk/shared@0.8.17': {}
 
@@ -11246,6 +11267,27 @@ snapshots:
       memoize-one: 6.0.0
       normalize-wheel-es: 1.2.0
       vue: 3.5.13(typescript@5.8.3)
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+
+  element-plus@2.9.10(vue@3.5.18(typescript@5.8.3)):
+    dependencies:
+      '@ctrl/tinycolor': 3.6.1
+      '@element-plus/icons-vue': 2.3.1(vue@3.5.18(typescript@5.8.3))
+      '@floating-ui/dom': 1.7.0
+      '@popperjs/core': '@sxzz/popperjs-es@2.11.7'
+      '@types/lodash': 4.17.16
+      '@types/lodash-es': 4.17.12
+      '@vueuse/core': 9.13.0(vue@3.5.18(typescript@5.8.3))
+      async-validator: 4.2.5
+      dayjs: 1.11.13
+      escape-html: 1.0.3
+      lodash: 4.17.21
+      lodash-es: 4.17.21
+      lodash-unified: 1.0.3(@types/lodash-es@4.17.12)(lodash-es@4.17.21)(lodash@4.17.21)
+      memoize-one: 6.0.0
+      normalize-wheel-es: 1.2.0
+      vue: 3.5.18(typescript@5.8.3)
     transitivePeerDependencies:
       - '@vue/composition-api'
 
@@ -15654,15 +15696,19 @@ snapshots:
     dependencies:
       vue: 3.5.13(typescript@5.8.3)
 
-  vue-element-plus-x@1.3.1(@element-plus/icons-vue@2.3.1(vue@3.5.13(typescript@5.8.3)))(element-plus@2.9.10(vue@3.5.13(typescript@5.8.3)))(typescript-api-pro@0.0.6)(typescript@5.8.3):
+  vue-demi@0.14.10(vue@3.5.18(typescript@5.8.3)):
     dependencies:
-      '@element-plus/icons-vue': 2.3.1(vue@3.5.13(typescript@5.8.3))
+      vue: 3.5.18(typescript@5.8.3)
+
+  vue-element-plus-x@1.3.1(@element-plus/icons-vue@2.3.1(vue@3.5.18(typescript@5.8.3)))(element-plus@2.9.10(vue@3.5.18(typescript@5.8.3)))(typescript-api-pro@0.0.6)(typescript@5.8.3):
+    dependencies:
+      '@element-plus/icons-vue': 2.3.1(vue@3.5.18(typescript@5.8.3))
       '@shikijs/transformers': 3.9.0
       '@vueuse/core': 13.5.0(vue@3.5.18(typescript@5.8.3))
       chatarea: 5.6.6
       deepmerge: 4.3.1
       dompurify: 3.2.6
-      element-plus: 2.9.10(vue@3.5.13(typescript@5.8.3))
+      element-plus: 2.9.10(vue@3.5.18(typescript@5.8.3))
       github-markdown-css: 5.8.1
       highlight.js: 11.11.1
       markdown-it-async: 2.2.0
