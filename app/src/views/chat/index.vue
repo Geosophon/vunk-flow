@@ -1,9 +1,10 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-
-const data = ref('')
+import AgentChatProvider from '@/components/AgentChatProvider.vue'
+import ChatIndependent from './ChatIndependent.vue'
 </script>
 
 <template>
-  <div>{{ data }}</div>
+  <AgentChatProvider>
+    <ChatIndependent></ChatIndependent>
+  </AgentChatProvider>
 </template>

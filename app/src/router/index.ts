@@ -44,13 +44,11 @@ export const routes: Array<RouteRecordRaw> = [
 
   {
     path: '/chat',
-    name: 'chat',
     component: () => import('_v/chat/index.vue'),
   },
 
   {
     path: '/chat/simple',
-    name: 'chat',
     component: () => import('_v/chat/simple.vue'),
   },
 
