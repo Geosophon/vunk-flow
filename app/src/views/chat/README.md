@@ -96,7 +96,7 @@ app\src\api\sstidp\index.ts
 ```package.json
 {
   "dependencies": {
-    "@vunk/plus": "^1.6.7",
+    "@vunk/plus": "^1.6.9",
     "vue-element-plus-x": "^1.3.1",
     "ant-design-x-vue": "^1.2.9"
   }
