@@ -66,8 +66,8 @@ importers:
         specifier: 2.13.2
         version: 2.13.2
       '@vunk/plus':
-        specifier: ^1.6.7
-        version: 1.6.7
+        specifier: ^1.6.9
+        version: 1.6.9
       '@vunk/shared':
         specifier: ^0.8.17
         version: 0.8.17
@@ -2699,8 +2699,8 @@ packages:
   '@vunk/gsap@0.0.0-alpha.3':
     resolution: {integrity: sha512-UTyP4VmeAoMY+eab/OhFyyXrd21W4zgQuV2px4r/5x8iox187yf3AH42zuI//ub+loVTgE74iu9MQasTJ8NdMw==}
 
-  '@vunk/plus@1.6.7':
-    resolution: {integrity: sha512-OLoK2KrV6fY9NKTkI+8Qr4UKyOh9mjzQSJgE3FcF+kzt+QTh2SEf38RQ9GzipE+3de7yaJasWH6yemBv3i5ubA==}
+  '@vunk/plus@1.6.9':
+    resolution: {integrity: sha512-MTJY3C/BXBBHS3aKxiH141Y7ax3RTzPrIz+cN35cJ3LfLEE9PZk+5wrWSLbmTQeetDEOgkJTtCQEFwbqR/WVXw==}
 
   '@vunk/shared@0.8.17':
     resolution: {integrity: sha512-/maFPIlSkaklEg06uulpflAUf05U9KaDtMl3qkcfDoPO2SA8kqRq2LrI3uSJ72yZacdY3gyjFpwnPsFkbtiugg==}
@@ -2933,7 +2933,7 @@ packages:
     resolution: {integrity: sha512-7HhHjtERjqlNbZtqNqy2rckN/SpOOlmDliet+lP7k+eKZEjPk3DgyeU9lIXLdeLz0uBbbVp+9Qdow9wJWgwwfg==}
 
   asynckit@0.4.0:
-    resolution: {integrity: sha1-x57Zf380y48robyXkLzDZkdLS3k=}
+    resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
 
   atob@2.1.2:
     resolution: {integrity: sha512-Wm6ukoaOGJi/73p/cl2GvLjTI5JM1k/O14isD73YML8StrH/7/lRFgmg8nICZgD3bZZvjwCGxtMOD3wWNAu8cg==}
@@ -3536,7 +3536,7 @@ packages:
     resolution: {integrity: sha512-mEQCMmwJu317oSz8CwdIOdwf3xMif1ttiM8LTufzc3g6kR+9Pe236twL8j3IYT1F7GfRgGcW6MWxzZjLIkuHIg==}
 
   delayed-stream@1.0.0:
-    resolution: {integrity: sha1-3zrhmayt+31ECqrgsp4icrJOxhk=}
+    resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
     engines: {node: '>=0.4.0'}
 
   depd@2.0.0:
@@ -10207,7 +10207,7 @@ snapshots:
 
   '@vunk/gsap@0.0.0-alpha.3': {}
 
-  '@vunk/plus@1.6.7': {}
+  '@vunk/plus@1.6.9': {}
 
   '@vunk/shared@0.8.17': {}
 
