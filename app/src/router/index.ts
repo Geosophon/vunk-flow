@@ -42,6 +42,18 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import('_v/flow/index.vue'),
   },
 
+  {
+    path: '/chat',
+    name: 'chat',
+    component: () => import('_v/chat/index.vue'),
+  },
+
+  {
+    path: '/chat/simple',
+    name: 'chat',
+    component: () => import('_v/chat/simple.vue'),
+  },
+
 ]
 
 const router = createRouter({
