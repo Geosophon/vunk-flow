@@ -21,6 +21,13 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: '0.0.0.0',
+      proxy: {
+        '/api': {
+          target: 'https://llm.geosophon.com/api',
+          changeOrigin: true,
+          rewrite: path => path.replace(/^\/api/, ''),
+        },
+      },
     },
     resolve: {
       alias: {
