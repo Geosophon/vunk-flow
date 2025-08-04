@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type LogicFlow from '@logicflow/core'
+import { VkAppFlow } from '@vunk-flow/components/app-flow'
 import { VkAppNodeStart, VkAppNodeStartConst } from '@vunk-flow/components/app-node-start'
-import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 
 const defaultData: LogicFlow.GraphConfigData = {
@@ -14,12 +14,12 @@ const defaultData: LogicFlow.GraphConfigData = {
 
 <template>
   <div h-500px>
-    <VkLogicFlow>
+    <VkAppFlow>
       <VkAppNodeStart />
 
       <VkLogicFlowRender
         :model-value="defaultData"
       ></VkLogicFlowRender>
-    </VkLogicFlow>
+    </VkAppFlow>
   </div>
 </template>
