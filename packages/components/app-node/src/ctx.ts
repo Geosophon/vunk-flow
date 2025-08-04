@@ -15,14 +15,21 @@ export const props = {
    */
   stopMousedownClass: {
     type: Array<string>,
-    default: () => ['vk-register-node-stop-mousedown'],
+    default: () => [
+      'vk-register-node-stop-mousedown',
+      'el-textarea',
+      'el-input',
+    ],
   },
   /**
    * @description 阻止某些元素的的 wheel 冒泡，以阻止后续滚轮事件
    */
   stopWheelClass: {
     type: Array<string>,
-    default: () => ['vk-register-node-stop-wheel'],
+    default: () => [
+      'vk-register-node-stop-wheel',
+      'el-textarea',
+    ],
   },
 
   collapseClass: null,
