@@ -59,7 +59,11 @@ defineProps(dProps)
       <slot name="anchor_pane" v-bind="paneProps">
         <VkGlobalRendererTemplate
           :active="paneProps.visible"
-          :data="{ to: paneProps.el, visible: paneProps.visible }"
+          :data="{
+            to: paneProps.el,
+            visible: paneProps.visible,
+            node: paneProps.node,
+          }"
         ></VkGlobalRendererTemplate>
       </slot>
     </template>
