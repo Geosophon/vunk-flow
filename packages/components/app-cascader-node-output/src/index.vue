@@ -1,0 +1,72 @@
+<script lang="ts" setup>
+import type { NormalObject } from '@vunk/shared'
+import { useLogicFlow, useLogicFlowEmitter, useNodeModel } from '@vunk-flow/composables'
+import { type Field, FieldType, type NodeProperties } from '@vunk-flow/shared'
+import { VkfCascader } from '@vunk/form/components/cascader'
+import { onMounted, ref } from 'vue'
+import { props as dProps, emits } from './ctx'
+
+defineOptions({
+  name: 'VkAppCascaderNodeOutput',
+})
+const props = defineProps(dProps)
+const emit = defineEmits(emits)
+
+const lf = useLogicFlow()
+const { emitterOn } = useLogicFlowEmitter()
+const node = useNodeModel()
+const options = ref<NormalObject[]>()
+
+onMounted(read)
+emitterOn('edge:add', read)
+emitterOn('edge:delete', read)
+
+function read () {
+  options.value = getIncomingOptions()
+  // 如果 props.modelValue 失效，则清除 modelValue
+  if (props.modelValue.at(0)) {
+    const nodeId = props.modelValue[0]
+    const hasNode = options.value.some((option) => {
+      return option.prop === nodeId
+    })
+    if (!hasNode) {
+      emit('update:modelValue', [])
+    }
+  }
+}
+function getIncomingOptions () {
+  const incomingList = [...lf.getNodeIncomingNode(node.id)]
+  let index = 0
+  while (incomingList[index]) {
+    const current = incomingList[index]
+    const parents = lf.getNodeIncomingNode(current.id)
+    if (parents.length) {
+      incomingList.push(...parents)
+    }
+    index++
+  }
+
+  const incoming = incomingList.map((n) => {
+    const props = n.properties as NodeProperties
+    return {
+      label: props.label,
+      prop: n.id,
+      type: FieldType.Object,
+      children: props.output,
+    } as Field
+  })
+  return incoming
+}
+</script>
+
+<template>
+  <VkfCascader
+    :teleported="teleported"
+    :model-value="modelValue"
+    :props="{
+      value: 'prop',
+    }"
+    :options="options"
+    @update:model-value="$emit('update:modelValue', $event)"
+  ></VkfCascader>
+</template>

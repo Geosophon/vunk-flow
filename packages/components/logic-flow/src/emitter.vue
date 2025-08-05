@@ -19,6 +19,12 @@ lf.on('anchor:click', (args) => {
 lf.on('edge:click', (args) => {
   emitter.emit('edge:click', args)
 })
+lf.on('edge:add', (args) => {
+  emitter.emit('edge:add', args)
+})
+lf.on('edge:delete', (args) => {
+  emitter.emit('edge:delete', args)
+})
 lf.on('node:dragstart', (args) => {
   emitter.emit('node:dragstart', args)
 })
