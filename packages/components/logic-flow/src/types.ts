@@ -19,6 +19,8 @@ export interface LogicFlowEvents {
   'node:mousemove': EventArgs['node:mousemove']
   'node:dragstart': EventArgs['node:dragstart']
   'edge:click': EventArgs['edge:click']
+  'edge:delete': EventArgs['edge:delete']
+  'edge:add': EventArgs['edge:add']
   'anchor:click': EventArgs['anchor:click']
   'graph:resize': EventArgs['graph:resize']
   [key: string | symbol]: any

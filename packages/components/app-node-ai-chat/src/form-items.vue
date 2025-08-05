@@ -6,11 +6,19 @@ import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 type FormItem = __VkAppFormTemplates.FormItem<keyof AiChatNodeProperties>
 
 const formItems: FormItem[] = [
+
+  {
+    templateType: 'VkAppCascaderNodeOutput',
+    prop: 'input',
+    label: '输入',
+  },
+
   {
     templateType: 'VkfSelect',
     label: 'AI 模型',
     prop: 'modelId',
   },
+
   {
     templateType: 'VkfInput',
     label: '系统角色',
