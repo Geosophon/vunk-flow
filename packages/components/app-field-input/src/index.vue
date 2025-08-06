@@ -21,7 +21,7 @@ const inputCols: InputCol[] = [
     templateType: 'VkfInput',
     prop: 'prop',
     label: '变量名',
-    width: 120,
+    width: 100,
     templateProps: {
       required: true,
     },
@@ -31,7 +31,7 @@ const inputCols: InputCol[] = [
     templateType: 'VkfSelect',
     prop: 'type',
     label: '类型',
-    width: 120,
+    width: 100,
     templateProps: {
       options: fieldTypeOptions,
 
@@ -116,28 +116,6 @@ const inputCols: InputCol[] = [
   },
 
   {
-    prop: 'children',
-    label: '字段',
-    templateType: 'VkfInputCollection',
-    expandVisible: true,
-    hidden: true,
-
-    createTemplateProps ({ row }) {
-      return {
-        templateType: 'VkfInputCollection',
-        columns: inputCols,
-        label: `${row.prop ?? ''} 字段`,
-        labelActions: true,
-        labelPosition: 'top',
-        class: 'vk-app-field-input-children',
-        templateIf: () => {
-          return row.type === FieldType.Object
-        },
-      }
-    },
-  },
-
-  {
     expandVisible: true,
     hidden: true,
     prop: 'description',
@@ -158,6 +136,28 @@ const inputCols: InputCol[] = [
     hidden: true,
 
   },
+
+  {
+    prop: 'children',
+    label: '字段',
+    templateType: 'VkfInputCollection',
+    expandVisible: true,
+    hidden: true,
+
+    createTemplateProps ({ row }) {
+      return {
+        templateType: 'VkfInputCollection',
+        columns: inputCols,
+        label: `${row.prop ?? ''} 字段`,
+        labelActions: true,
+        labelPosition: 'top',
+        class: 'vk-app-field-input-children',
+        templateIf: () => {
+          return row.type === FieldType.Object
+        },
+      }
+    },
+  },
 ]
 
 const formItems: __VkAppFormTemplates.FormItem[] = [
@@ -166,6 +166,7 @@ const formItems: __VkAppFormTemplates.FormItem[] = [
     label: '输入',
     prop: props.prop,
     columns: inputCols,
+    class: 'vk-app-field-input',
     labelActions: true,
   },
 ]
@@ -187,6 +188,9 @@ const formItems: __VkAppFormTemplates.FormItem[] = [
 
 .vk-app-field-input-children .vkf-input-collection-table .el-table__header-wrapper{
   display: none;
+}
 
+.vk-app-field-input .el-table .cell{
+  padding: 0 4px;
 }
 </style>

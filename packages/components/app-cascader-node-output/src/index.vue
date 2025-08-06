@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import type { NormalObject } from '@vunk/shared'
+import type { ElCascader } from 'element-plus'
 import { useLogicFlow, useLogicFlowEmitter, useNodeModel } from '@vunk-flow/composables'
 import { type Field, FieldType, type NodeProperties } from '@vunk-flow/shared'
+import { useDeferred } from '@vunk/core/composables'
 import { VkfCascader } from '@vunk/form/components/cascader'
 import { onMounted, ref } from 'vue'
 import { props as dProps, emits } from './ctx'
@@ -16,6 +18,7 @@ const lf = useLogicFlow()
 const { emitterOn } = useLogicFlowEmitter()
 const node = useNodeModel()
 const options = ref<NormalObject[]>()
+const cascaderDef = useDeferred<InstanceType<typeof ElCascader>>()
 
 onMounted(read)
 emitterOn('edge:add', read)
@@ -61,12 +64,14 @@ function getIncomingOptions () {
 
 <template>
   <VkfCascader
+    class="vk-app-cascader-node-output"
     :teleported="teleported"
     :model-value="modelValue"
     :props="{
       value: 'prop',
     }"
     :options="options"
+    :cascader-ref="cascaderDef.resolve"
     @update:model-value="$emit('update:modelValue', $event)"
   ></VkfCascader>
 </template>
