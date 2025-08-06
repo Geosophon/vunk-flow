@@ -5,6 +5,7 @@ import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { VkAvatar } from '@vunk/plus/components/avatar'
+import { dndAddStart } from './utils'
 
 const props = defineProps({
   items: {
@@ -17,34 +18,20 @@ const props = defineProps({
   },
 })
 const lf = useLogicFlow()
-// const nodeModel = tryNodeModel()
 
-function handleNodeMousedown (attrs: __VkNodeSegment.NodeSegmentAttrs) {
-  lf.dnd.startDrag({
-    type: attrs.value,
-    properties: attrs.properties,
-  })
-
-  if (!props.node)
-    return
-
-  if (!lf.graphModel.nodes.some(node => node.id === props.node.id)) {
-    return
-  }
-
-  lf.once('node:dnd-add', ({ data }) => {
-    // 添加连线
-    lf.graphModel.addEdge({
-      sourceNodeId: props.node.id,
-      targetNodeId: data.id,
-    })
-    document.body.dispatchEvent(new MouseEvent('click', {
-      bubbles: true,
-      cancelable: true,
-    }))
-
-    // props.node.isSelected = false
-  })
+function handleNodeMousedown (
+  attrs: __VkNodeSegment.NodeSegmentAttrs,
+  event: MouseEvent,
+) {
+  dndAddStart(
+    lf,
+    {
+      type: attrs.value,
+      properties: attrs.properties,
+    },
+    props.node?.id,
+    event,
+  )
 }
 </script>
 
@@ -53,7 +40,7 @@ function handleNodeMousedown (attrs: __VkNodeSegment.NodeSegmentAttrs) {
     v-for="({ attrs, slots }) in items"
     :key="attrs.value"
     class="vk-menu-node-item"
-    @mousedown.stop="handleNodeMousedown(attrs)"
+    @mousedown.stop="handleNodeMousedown(attrs, $event)"
   >
     <component :is="slots.icon" v-if="slots.icon"></component>
     <VkAvatar

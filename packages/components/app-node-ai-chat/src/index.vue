@@ -31,7 +31,9 @@ const properties: AiChatNodeProperties = {
 </script>
 
 <template>
-  <VkAppNode type="VkAppNodeAiChat" collapse-class="vk-app-node-ai-chat-collapse">
+  <VkAppNode
+    type="VkAppNodeAiChat" collapse-class="vk-app-node-ai-chat-collapse"
+  >
     <FormItems></FormItems>
   </VkAppNode>
 
@@ -45,6 +47,6 @@ const properties: AiChatNodeProperties = {
 
 <style>
 .vk-app-node-ai-chat-collapse{
-  width: 400px;
+  width: 550px;
 }
 </style>

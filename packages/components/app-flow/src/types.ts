@@ -1,2 +1,3 @@
+import type { __VkfFormsProvider } from '@vunk/form/components/forms-provider'
 
-export {}
+export type FormsRef = __VkfFormsProvider.ViewRef
