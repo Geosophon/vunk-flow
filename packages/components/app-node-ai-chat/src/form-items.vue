@@ -8,7 +8,7 @@ type FormItem = __VkAppFormTemplates.FormItem<keyof AiChatNodeProperties>
 const formItems: FormItem[] = [
 
   {
-    templateType: 'VkAppCascaderNodeOutput',
+    templateType: 'VkAppFieldInput',
     prop: 'input',
     label: '输入',
   },

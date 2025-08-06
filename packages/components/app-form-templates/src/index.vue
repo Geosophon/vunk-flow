@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { VkAppCascaderNodeOutputTemplate } from '@vunk-flow/components/app-cascader-node-output'
+import { VkAppFieldInputTemplate } from '@vunk-flow/components/app-field-input'
 import { VkfFormItemRendererTemplate, VkfTemplatesDefault } from '@vunk/form'
 import { VkfInputCollection } from '@vunk/form/components/input-collection'
 
@@ -24,4 +25,6 @@ defineOptions({
       />
     </template>
   </VkfFormItemRendererTemplate>
+
+  <VkAppFieldInputTemplate></VkAppFieldInputTemplate>
 </template>
