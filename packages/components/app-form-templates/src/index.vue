@@ -2,6 +2,7 @@
 import { VkAppCascaderNodeOutputTemplate } from '@vunk-flow/components/app-cascader-node-output'
 import { VkAppFieldInputTemplate } from '@vunk-flow/components/app-field-input'
 import { VkAppInputTemplate } from '@vunk-flow/components/app-input'
+import { VkAppSelectTemplate } from '@vunk-flow/components/app-select'
 import { VkfFormItemRendererTemplate, VkfTemplatesDefault } from '@vunk/form'
 import { VkfInputCollection } from '@vunk/form/components/input-collection'
 
@@ -29,4 +30,5 @@ defineOptions({
 
   <VkAppFieldInputTemplate></VkAppFieldInputTemplate>
   <VkAppInputTemplate type="VkfInput"></VkAppInputTemplate>
+  <VkAppSelectTemplate type="VkfSelect"></VkAppSelectTemplate>
 </template>
