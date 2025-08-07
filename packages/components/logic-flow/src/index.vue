@@ -3,8 +3,7 @@ import type { Ref } from 'vue'
 import { LogicFlow } from '@logicflow/core'
 import { defineComponent, onMounted, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
-
-import { Dnd } from './Dnd'
+// import { Dnd } from './Dnd'
 import Emitter from './emitter.vue'
 import TeleportContainer from './TeleportContainer.vue'
 import TransformModel from './TransformModel'
@@ -42,7 +41,7 @@ export default defineComponent({
 
       lf.graphModel.transformModel = transformModel
 
-      lf.dnd = new Dnd({ lf }) as never
+      // lf.dnd = new Dnd({ lf }) as never
 
       watchEffect(() => {
         props.defaultEdgeType && lf.setDefaultEdgeType(props.defaultEdgeType)

@@ -10,6 +10,9 @@ const emitter = mitt() as LogicFlowEmitter
 lf.on('node:click', (args) => {
   emitter.emit('node:click', args)
 })
+lf.on('graph:transform', (args) => {
+  emitter.emit('graph:transform', args)
+})
 lf.on('graph:resize', (args) => {
   emitter.emit('graph:resize', args)
 })

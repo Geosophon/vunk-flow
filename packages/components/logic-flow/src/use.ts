@@ -1,6 +1,7 @@
 import type { LogicFlow } from '@logicflow/core'
+import type { Keyof } from '@vunk/shared'
 import type { InjectionKey } from 'vue'
-import type { LogicFlowEmitter } from './types'
+import type { LogicFlowEmitter, LogicFlowEvents } from './types'
 import { inject, onActivated, onDeactivated, onUnmounted, provide } from 'vue'
 
 const symbol = Symbol('LogicFlow') as InjectionKey<LogicFlow>
@@ -37,7 +38,10 @@ export function useLogicFlowEmitter () {
    * @param event
    * @param callback
    */
-  const emitterOn: typeof emitter.on = (event, callback) => {
+  const emitterOn = <T extends Keyof<LogicFlowEvents>>(
+    event: T,
+    callback: (e: LogicFlowEvents[T]) => void,
+  ) => {
     emitter.on(event, callback)
     onActivated(() => {
       emitter.on(event, callback)
@@ -48,6 +52,20 @@ export function useLogicFlowEmitter () {
     onUnmounted(() => {
       emitter.off(event, callback)
     })
+
+    // 暂停
+    const pause = () => {
+      emitter.off(event, callback)
+    }
+    // 恢复
+    const resume = () => {
+      emitter.on(event, callback)
+    }
+
+    return {
+      pause,
+      resume,
+    }
   }
 
   return {
