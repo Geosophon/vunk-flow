@@ -23,7 +23,9 @@ export interface LogicFlowEvents {
   'edge:add': EventArgs['edge:add']
   'anchor:click': EventArgs['anchor:click']
   'graph:resize': EventArgs['graph:resize']
-  [key: string | symbol]: any
+  'graph:transform': EventArgs['graph:transform']
 }
 
-export type LogicFlowEmitter = Emitter<LogicFlowEvents>
+export type LogicFlowEmitter = Emitter<LogicFlowEvents & {
+  [key: string | symbol]: any
+}>

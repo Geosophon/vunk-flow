@@ -19,6 +19,13 @@ const { emitterOn } = useLogicFlowEmitter()
 const node = useNodeModel()
 const options = ref<NormalObject[]>()
 const cascaderDef = useDeferred<InstanceType<typeof ElCascader>>()
+const popperAutoClose = emitterOn('graph:transform', () => {
+  if (props.teleported)
+    cascaderDef.value?.togglePopperVisible(false)
+})
+function handleVisibleChange (v: boolean) {
+  v ? popperAutoClose.resume() : popperAutoClose.pause()
+}
 
 onMounted(read)
 emitterOn('edge:add', read)
@@ -73,5 +80,6 @@ function getIncomingOptions () {
     :options="options"
     :cascader-ref="cascaderDef.resolve"
     @update:model-value="$emit('update:modelValue', $event)"
+    @visible-change="handleVisibleChange"
   ></VkfCascader>
 </template>
