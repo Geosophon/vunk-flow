@@ -24,6 +24,7 @@ export interface LogicFlowEvents {
   'anchor:click': EventArgs['anchor:click']
   'graph:resize': EventArgs['graph:resize']
   'graph:transform': EventArgs['graph:transform']
+  'graph:rendered': EventArgs['graph:rendered']
 }
 
 export type LogicFlowEmitter = Emitter<LogicFlowEvents & {

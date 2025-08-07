@@ -7,7 +7,7 @@ const flowId = ref('')
 const TeleportContainer = getTeleport()
 const { emitterOn } = useLogicFlowEmitter()
 emitterOn('graph:rendered', ({ graphModel }) => {
-  flowId.value = graphModel.flowId
+  flowId.value = graphModel.flowId ?? ''
 })
 </script>
 
