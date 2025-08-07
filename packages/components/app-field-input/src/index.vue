@@ -168,6 +168,9 @@ const formItems: __VkAppFormTemplates.FormItem[] = [
     columns: inputCols,
     class: 'vk-app-field-input',
     labelActions: true,
+    defaultItemValue: {
+      type: FieldType.Refenrence,
+    },
   },
 ]
 </script>
