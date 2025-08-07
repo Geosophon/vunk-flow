@@ -8,6 +8,7 @@ export const libExternal = [
   /^@logicflow\/core/,
   'element-plus',
   'mobx',
+  'monaco-editor',
   /^@logicflow\/vue-node-registry/,
   new RegExp(`^${LIB_NAME}`),
   new RegExp(`^${LIB_ALIAS}`),
