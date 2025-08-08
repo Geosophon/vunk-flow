@@ -7,7 +7,11 @@ import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 const defaultData: LogicFlow.GraphConfigData = {
   edges: [],
   nodes: [
-    VkAppNodeStartConst.defaultNode,
+    {
+      ...VkAppNodeStartConst.defaultNode,
+      x: 200,
+      y: 200,
+    },
   ],
 }
 </script>
@@ -19,6 +23,7 @@ const defaultData: LogicFlow.GraphConfigData = {
 
       <VkLogicFlowRender
         :model-value="defaultData"
+        :fit-view="false"
       ></VkLogicFlowRender>
     </VkAppFlow>
   </div>
