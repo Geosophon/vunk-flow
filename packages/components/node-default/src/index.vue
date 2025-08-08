@@ -12,10 +12,12 @@ defineOptions({
 const props = defineProps(dProps)
 defineEmits(emits)
 
-const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
-  const { x, y, width, id } = this
-
+const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const anchors: __VkRegisterNode.AnchorConfig[] = []
+  const x = this.x
+  const y = this.y
+  const width = this.width
+  const id = this.id
 
   if (props.anchors.includes('left')) {
     anchors.push({
@@ -43,7 +45,7 @@ const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
 <template>
   <VkRegisterNode
     :type="props.type"
-    :get-default-anchor="getDefaultAnchor"
+    :get-default-anchor="getDefaultAnchor ?? getAnchor"
     :content-class="{
       'vk-node-default': true,
     }"

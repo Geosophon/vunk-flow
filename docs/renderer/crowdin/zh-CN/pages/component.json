@@ -5,6 +5,10 @@
       {
         "link": "/app-node-start",
         "text": "AppNodeStart"
+      },
+      {
+        "link": "/app-node-if-else",
+        "text": "AppNodeIfElse"
       }
     ]
   },
