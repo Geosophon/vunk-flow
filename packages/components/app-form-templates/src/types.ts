@@ -2,6 +2,7 @@ import type { __VkAppCascaderNodeOutput } from '@vunk-flow/components/app-cascad
 import type { __VkAppFieldInput } from '@vunk-flow/components/app-field-input'
 import type { __VkAppInput } from '@vunk-flow/components/app-input'
 import type { __VkfTemplatesDefault } from '@vunk/form'
+import type { __VkfCardInputCollection } from '@vunk/form/components/card-input-collection'
 import type { __VkfInputCollection } from '@vunk/form/components/input-collection'
 
 export type FormItem<P = string> =
@@ -10,3 +11,4 @@ export type FormItem<P = string> =
   | __VkAppCascaderNodeOutput.Source<P>
   | __VkAppFieldInput.Source<P>
   | __VkAppInput.OverrideSource<P>
+  | __VkfCardInputCollection.Source<P>

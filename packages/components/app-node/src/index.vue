@@ -10,7 +10,6 @@ import { props as dProps } from './ctx'
 
 defineOptions({
   name: 'VkAppNode',
-  inheritAttrs: false,
 })
 defineProps(dProps)
 // const emit = defineEmits(emits)
@@ -21,6 +20,7 @@ defineProps(dProps)
     :type="type" :anchors="anchors"
     :stop-mousedown-class="stopMousedownClass"
     :stop-wheel-class="stopWheelClass"
+    :get-default-anchor="getDefaultAnchor"
   >
     <template #default="{ node, properties }">
       <VkfForm
@@ -32,12 +32,13 @@ defineProps(dProps)
       >
         <VkCollapse
           v-model:title="properties.label"
-          v-model="properties.collapsed"
+          :model-value="!properties.collapsed"
           :class="collapseClass"
           :title-props="{
             prop: 'label',
             readonly: true,
           }"
+          @update:model-value="properties.collapsed = !$event"
         >
           <slot></slot>
 

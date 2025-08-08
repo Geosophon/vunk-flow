@@ -1,3 +1,4 @@
+import type { AnyFunc } from '@vunk/shared'
 import type { PropType } from 'vue'
 
 export const props = {
@@ -13,6 +14,11 @@ export const props = {
 
   anchorPaneVisible: {
     type: Boolean,
+    default: undefined,
+  },
+
+  getDefaultAnchor: {
+    type: Function as PropType<AnyFunc>,
     default: undefined,
   },
 

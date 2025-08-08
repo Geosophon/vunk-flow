@@ -34,6 +34,8 @@ export const props = {
 
   collapseClass: null,
 
+  getDefaultAnchor: null,
+
 }
 
 export const emits = {
