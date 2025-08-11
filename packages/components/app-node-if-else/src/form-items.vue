@@ -1,53 +1,134 @@
 <script lang="tsx" setup>
 import type { __VkAppFormTemplates } from '@vunk-flow/components/app-form-templates'
 import type { __VkfCardInputCollection } from '@vunk/form/components/card-input-collection'
-import type { Condition, NodeProperties } from './types'
+import type { __VkfInputCollection } from '@vunk/form/components/input-collection'
+import type { CardProps } from 'element-plus'
+import type { Operator } from './static-operator'
+import type { Condition, ConditionItem, NodeProperties } from './types'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
+import { Logical, logicalOptions } from './static-logical'
+import { operatorMap, operatorOptions } from './static-operator'
 
 type FormItem = __VkAppFormTemplates.FormItem<keyof NodeProperties>
-type InputCol = __VkfCardInputCollection.Column<
+
+type ConditionCol = __VkfCardInputCollection.Column<
   Condition,
   __VkAppFormTemplates.FormItem<keyof Condition>
 >
+type ConditionItemCol = __VkfInputCollection.Column<
+  ConditionItem,
+  __VkAppFormTemplates.FormItem<keyof ConditionItem>
+>
 
-const columns: InputCol[] = [
+const logicalItem: __VkAppFormTemplates.FormItem = {
+  templateType: 'VkfSelect',
+  class: 'vk-app-node-if-else-logical',
+  size: 'small',
+  options: logicalOptions,
+  prop: '',
+}
+
+const conditionItemCols: ConditionItemCol[] = [
   {
-    templateType: 'VkfInput',
-    prop: 'label',
-    createTemplateProps ({ $index }) {
-      return {
-        placeholder: '(可选) 描述',
-        inputSlots: {
-          prepend: () => (
-            <span>
-              { $index === 0 ? 'IF' : 'ELSE IF' }
-            </span>
-          ),
-        },
-      }
+    templateType: 'VkAppCascaderNodeOutput',
+    prop: 'reference',
+    label: '变量',
+    templateProps: {
+      teleported: true,
     },
   },
+  {
+    templateType: 'VkfSelect',
+    prop: 'operator',
+    label: '操作符',
+    width: 80,
+    templateProps: {
+      options: operatorOptions,
+      selectSlots: {
+        label: ({ value }: { value: Operator }) => {
+          return (
+            <span
+              class="vk-app-node-if-else-operator__label"
+            >
+              { operatorMap[value].symbol }
+            </span>
+          )
+        },
+      } as never,
+    },
+  },
+
+  {
+    templateType: 'VkfInput',
+    prop: 'value',
+    label: '值',
+
+  },
+]
+
+const conditionCols: ConditionCol[] = [
+
   {
     templateType: 'VkfInputCollection',
     label: '条件列表',
     prop: 'value',
 
     templateProps: {
+      templateType: 'VkfInputCollection',
       labelActions: true,
+      columns: conditionItemCols,
+      keepLast: true,
     } as FormItem,
+
+    createTemplateProps ({ $index }) {
+      return {
+        label: $index === 0 ? 'IF' : `ELSE IF ${$index}`,
+        slots: {
+          labelActions: () => (
+            <VkfFormItemRenderer
+              source={[
+                {
+                  ...logicalItem,
+                  prop: ['conditions', $index, 'logical'],
+                },
+              ]}
+            >
+            </VkfFormItemRenderer>
+          ),
+        },
+      }
+    },
 
   },
 ]
 
 const formItems: FormItem[] = [
-
   {
     templateType: 'VkfCardInputCollection',
-    label: 'label',
     labelActions: true,
     prop: 'conditions',
     labelPosition: 'top',
-    columns,
+    topSplicable: false,
+    keepLast: true,
+    class: 'vk-app-node-if-else-conditions',
+    columns: conditionCols,
+    defaultItemValue: {
+      logical: Logical.AND,
+      value: [{} as ConditionItem],
+    },
+    cardProps: {
+      shadow: 'never',
+    } as unknown as CardProps,
+  },
+
+  {
+    templateType: 'Component',
+
+    is: () => (
+      <div class="vk-app-node-if-else-conditions__else">
+        ElSE
+      </div>
+    ),
   },
 
 ]
@@ -58,3 +139,37 @@ const formItems: FormItem[] = [
     :source="formItems"
   ></VkfFormItemRenderer>
 </template>
+
+<style>
+.vk-app-node-if-else-conditions__else{
+  padding: var(--gap-m, 8px);
+  background: var(--el-fill-color);
+  font-weight: bold;
+  color: var(--el-color-warning);
+}
+
+.vk-app-node-if-else-operator__label{
+  color: var(--el-color-primary);
+  font-weight: bold;
+}
+
+.vk-app-node-if-else-conditions .vkf-card-input-collection-card{
+  --el-card-border-color: transparent;
+  --el-card-padding: var(--gap-m, 8px);
+  background: var(--el-fill-color);
+}
+.vk-app-node-if-else-conditions .el-card__footer{
+  padding: 0 var(--gap-m, 8px) var(--gap-m, 8px);
+}
+
+.vk-app-node-if-else-label-prepend{
+  color: var(--el-color-warning);
+  font-weight: bold;
+}
+
+.vk-app-node-if-else-logical.vkf-form-item.el-form-item{
+  margin-bottom: 0;
+  margin-right: var(--gap-s, 4px);
+  width: 80px;
+}
+</style>

@@ -53,6 +53,7 @@ defineProps(dProps)
   padding-bottom: var(--gap-m, 8px);
 }
 .vk-app-node-start .vk-app-outputs{
-  padding: var(--gap-m, 8px) var(--gap-m, 8px) 0;
+  margin-top: var(--gap-m, 8px);
+  padding:  0 var(--gap-m, 8px);
 }
 </style>

@@ -80,9 +80,13 @@ defineProps(dProps)
   padding: 0 var(--gap-m, 8px);
 }
 .vk-app-node-outputs{
+  margin-top: var(--gap-m, 8px);
   padding: 0 var(--gap-m, 8px);
 }
 .vk-app-node-form .vk-collapse{
   padding-bottom: var(--gap-m, 8px);
+}
+.vk-app-node-form .vkf-input-collection-table .cell{
+  padding: 0 4px;
 }
 </style>

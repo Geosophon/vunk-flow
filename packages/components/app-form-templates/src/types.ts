@@ -7,6 +7,7 @@ import type { __VkfInputCollection } from '@vunk/form/components/input-collectio
 
 export type FormItem<P = string> =
   __VkfTemplatesDefault.CoreSource<P>
+  | __VkfTemplatesDefault.ComponentSource
   | __VkfInputCollection.Source<P>
   | __VkAppCascaderNodeOutput.Source<P>
   | __VkAppFieldInput.Source<P>
