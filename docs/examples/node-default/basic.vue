@@ -1,7 +1,11 @@
 <script lang="ts" setup>
-import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import type { VueNodeModel } from '@logicflow/vue-node-registry'
 
+import type { __VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
+import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
+import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
+
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { nextTick } from 'vue'
 
@@ -38,6 +42,18 @@ const flowLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
   await nextTick()
   lf.render(renderData)
 }
+
+function getAnchor (
+  this: VueNodeModel,
+  e: __VkAnchorSegment.GetAnchorEvent,
+): __VkAnchorSegment.AnchorSegmentAttrs {
+  const { relative } = e
+  return {
+    x: this.x + this.width / 2,
+    y: this.y - this.height / 2 + relative.y,
+    id: `${this.id}_bottom`,
+  }
+}
 </script>
 
 <template>
@@ -48,7 +64,21 @@ const flowLoad: __VkLogicFlow.OnLoad = async ({ lf }) => {
       }"
       @load="flowLoad"
     >
-      <VkNodeDefault type="node-default">
+      <VkNodeDefault type="node-default" :anchors="['left', 'segment']">
+        <div>
+          <h3>Node Default</h3>
+          <p>这是一个默认节点的示例。</p>
+          <VkAnchorSegment
+            :get-anchor="getAnchor"
+          ></VkAnchorSegment>
+
+          32132131
+
+          <h3>Node Default</h3>
+          <p>这是一个默认节点的示例。</p>
+          <h3>Node Default</h3>
+          <p>这是一个默认节点的示例。</p>
+        </div>
         <template #anchor_pane>
           321321
         </template>

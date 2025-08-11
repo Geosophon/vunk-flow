@@ -8,8 +8,8 @@ export const props = {
   },
 
   anchors: {
-    type: Array as PropType<('left' | 'right')[]>,
-    default: () => ['left', 'right'],
+    type: Array as PropType<('left' | 'right' | 'segment')[]>,
+    default: () => ['segment'],
   },
 
   anchorPaneVisible: {

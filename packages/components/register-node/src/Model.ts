@@ -1,10 +1,14 @@
 import type LogicFlow from '@logicflow/core'
+import type { __VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import type { AnchorConfig } from './types'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
 import { MagnetRule } from './const'
 
 export class RegisterNodeModel extends VueNodeModel {
+  anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
+
   setAttributes () {}
+
   initNodeData (data: LogicFlow.NodeConfig): void {
     super.initNodeData(data)
 
