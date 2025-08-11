@@ -13,7 +13,7 @@ export const defaultNode: Node<NodeProperties> = {
     ],
     conditions: [
       {
-        label: '',
+        id: '',
         logical: Logical.AND,
         value: [
           {} as ConditionItem,

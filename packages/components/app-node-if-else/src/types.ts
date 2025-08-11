@@ -19,7 +19,7 @@ export interface ConditionItem {
 }
 
 export interface Condition {
-  label?: string
+  id: string
   logical: Logical
   value: ConditionItem[]
 }

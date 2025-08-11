@@ -119,7 +119,7 @@ export const operatorOptions: OperatorMedia[] = [
   {
     value: Operator.CONTAINS,
     label: '包含',
-    symbol: '⊂',
+    symbol: '⊃',
     fieldType: [
       FieldType.String,
       FieldType.Array,
@@ -128,7 +128,7 @@ export const operatorOptions: OperatorMedia[] = [
   {
     value: Operator.NOT_CONTAINS,
     label: '不包含',
-    symbol: '⊄',
+    symbol: '⊅',
     fieldType: [
       FieldType.String,
       FieldType.Array,

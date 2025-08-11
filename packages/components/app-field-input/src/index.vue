@@ -182,18 +182,11 @@ const formItems: __VkAppFormTemplates.FormItem[] = [
 </template>
 
 <style>
-.vkf-form-item.is-empty-label .el-form-item__label{
-  display: none;
-}
 .vkf-input-collection-table{
   margin-top: 0;
 }
 
 .vk-app-field-input-children .vkf-input-collection-table .el-table__header-wrapper{
   display: none;
-}
-
-.vk-app-field-input .el-table .cell{
-  padding: 0 4px;
 }
 </style>
