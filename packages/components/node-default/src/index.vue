@@ -38,6 +38,14 @@ const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
     })
   }
 
+  if (props.anchors.includes('segment')) {
+    const { items } = this.anchorsContext
+    const configList = items
+      .map(item => ({ ...item.attrs }))
+      .filter(item => item.id)
+    anchors.push(...configList)
+  }
+
   return anchors
 }
 </script>

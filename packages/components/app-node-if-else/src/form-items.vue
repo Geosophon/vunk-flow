@@ -1,10 +1,12 @@
 <script lang="tsx" setup>
+import type { __VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import type { __VkAppFormTemplates } from '@vunk-flow/components/app-form-templates'
 import type { __VkfCardInputCollection } from '@vunk/form/components/card-input-collection'
 import type { __VkfInputCollection } from '@vunk/form/components/input-collection'
 import type { CardProps } from 'element-plus'
 import type { Operator } from './static-operator'
 import type { Condition, ConditionItem, NodeProperties } from './types'
+import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 import { Logical, logicalOptions } from './static-logical'
 import { operatorMap, operatorOptions } from './static-operator'
@@ -100,6 +102,16 @@ const conditionCols: ConditionCol[] = [
     },
 
   },
+
+  {
+    templateType: 'Component',
+    is: () => (
+      <VkAnchorSegment
+        getAnchor={getAnchor}
+      >
+      </VkAnchorSegment>
+    ),
+  },
 ]
 
 const formItems: FormItem[] = [
@@ -132,6 +144,15 @@ const formItems: FormItem[] = [
   },
 
 ]
+
+const getAnchor: __VkAnchorSegment.GetAnchor = function ({
+  relative,
+}) {
+  return {
+    x: this.x + this.width / 2,
+    y: this.y - this.height / 2 + relative.y,
+  }
+}
 </script>
 
 <template>

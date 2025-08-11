@@ -1,6 +1,7 @@
 import type { GraphModel, Model } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { MagnetRule } from './const'
+import type { RegisterNodeModel } from './Model'
 
 export interface RegisterNodeComponentProps {
   graph: GraphModel
@@ -18,5 +19,5 @@ export interface AnchorConfig extends Model.AnchorConfig {
   edgeAddable?: boolean
 }
 
-export type GetDefaultAnchor = (this: VueNodeModel) => AnchorConfig[]
+export type GetDefaultAnchor = (this: RegisterNodeModel) => AnchorConfig[]
 export type CreateModel = (props, ctx) => VueNodeModel
