@@ -12,7 +12,7 @@ defineOptions({
 // const emit = defineEmits(emits)
 
 const properties: AiChatNodeProperties = {
-  collapsed: true,
+  collapsed: false,
   label: 'AI 对话',
   input: [],
   output: [
@@ -33,6 +33,7 @@ const properties: AiChatNodeProperties = {
 <template>
   <VkAppNode
     type="VkAppNodeAiChat" collapse-class="vk-app-node-ai-chat-collapse"
+    :anchors="['left', 'right']"
   >
     <FormItems></FormItems>
   </VkAppNode>
