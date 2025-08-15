@@ -4,6 +4,7 @@ import type { __VkAppFlow } from '@vunk-flow/components/app-flow'
 import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkAppFlow } from '@vunk-flow/components/app-flow'
 import { VkAppMenu } from '@vunk-flow/components/app-menu'
+import { VkAppNodeIfElseConst } from '@vunk-flow/components/app-node-if-else'
 import { VkAppNodeStartConst } from '@vunk-flow/components/app-node-start'
 import { VkDuplexCalc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
@@ -15,6 +16,7 @@ const defaultData: LogicFlow.GraphConfigData = {
   edges: [],
   nodes: [
     VkAppNodeStartConst.defaultNode,
+    VkAppNodeIfElseConst.defaultNode,
   ],
 }
 const lf = shallowRef<LogicFlow>()
