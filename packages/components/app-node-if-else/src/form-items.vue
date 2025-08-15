@@ -6,7 +6,9 @@ import type { __VkfInputCollection } from '@vunk/form/components/input-collectio
 import type { CardProps } from 'element-plus'
 import type { Operator } from './static-operator'
 import type { Condition, ConditionItem, NodeProperties } from './types'
+import { createUuid } from '@logicflow/core'
 import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
+import { useNodeModel } from '@vunk-flow/composables'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 import { Logical, logicalOptions } from './static-logical'
 import { operatorMap, operatorOptions } from './static-operator'
@@ -21,6 +23,16 @@ type ConditionItemCol = __VkfInputCollection.Column<
   ConditionItem,
   __VkAppFormTemplates.FormItem<keyof ConditionItem>
 >
+const getAnchor: __VkAnchorSegment.GetAnchor = function ({
+  relative,
+}) {
+  return {
+    x: this.x + this.width / 2,
+    y: this.y - this.height / 2 + relative.y,
+  }
+}
+
+const node = useNodeModel()
 
 const logicalItem: __VkAppFormTemplates.FormItem = {
   templateType: 'VkfSelect',
@@ -69,6 +81,22 @@ const conditionItemCols: ConditionItemCol[] = [
 ]
 
 const conditionCols: ConditionCol[] = [
+  {
+    templateType: 'Component',
+    is: undefined,
+    createTemplateProps ({ $index }) {
+      return {
+        is: () => (
+          <VkAnchorSegment
+            class="vk-app-node-if-else-conditions__anchor"
+            id={`${node.id}_anchor_${$index}`}
+            getAnchor={getAnchor}
+          >
+          </VkAnchorSegment>
+        ),
+      }
+    },
+  },
 
   {
     templateType: 'VkfInputCollection',
@@ -103,15 +131,6 @@ const conditionCols: ConditionCol[] = [
 
   },
 
-  {
-    templateType: 'Component',
-    is: () => (
-      <VkAnchorSegment
-        getAnchor={getAnchor}
-      >
-      </VkAnchorSegment>
-    ),
-  },
 ]
 
 const formItems: FormItem[] = [
@@ -144,15 +163,6 @@ const formItems: FormItem[] = [
   },
 
 ]
-
-const getAnchor: __VkAnchorSegment.GetAnchor = function ({
-  relative,
-}) {
-  return {
-    x: this.x + this.width / 2,
-    y: this.y - this.height / 2 + relative.y,
-  }
-}
 </script>
 
 <template>
@@ -193,4 +203,16 @@ const getAnchor: __VkAnchorSegment.GetAnchor = function ({
   margin-right: var(--gap-s, 4px);
   width: 80px;
 }
+
+/* 调整锚点参考位置 */
+.vkf-card-input-collection-card{
+  position: relative;
+}
+.vk-app-node-if-else-conditions__anchor{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+}
+/* 调整锚点参考位置 END */
 </style>

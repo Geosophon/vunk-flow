@@ -47,6 +47,11 @@ function read () {
     relative: getRelativePosition(),
   })
   bindProps.value = data
+
+  nextTick(() => {
+    // 触发锚点位置更新
+    node.moveTo(node.x, node.y)
+  })
 }
 
 function getPct () {
@@ -77,6 +82,7 @@ function getRelativePosition () {
   <div
     ref="segmentRef"
     class="vk-anchor-segment"
+    v-bind="$attrs"
   >
   </div>
   <Segment
