@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import type { PropType } from 'vue'
 import type { AnchorSegmentAttrs, GetAnchor } from './types'
-import { useMobxRef, useNodeModel } from '@vunk-flow/composables'
+import { useLogicFlow, useMobxRef, useNodeModel } from '@vunk-flow/composables'
+import { updateEdgesByAnchor } from '@vunk-flow/shared/lf'
 import { noop } from '@vunk/shared/function'
 import { nextTick, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { Segment } from './core'
@@ -11,7 +12,7 @@ defineOptions({
   inheritAttrs: false,
 })
 const props = defineProps({
-  id: {
+  id: { // anchor id
     type: String,
     required: false,
   },
@@ -22,6 +23,7 @@ const props = defineProps({
 })
 
 const node = useNodeModel()
+const lf = useLogicFlow()
 const segmentRef = ref<HTMLSpanElement | null>(null)
 const nodeViewRef = ref<HTMLDivElement | null>(null)
 watchEffect(() => {
@@ -52,6 +54,11 @@ function read () {
   nextTick(() => {
     // 触发锚点位置更新
     node.moveTo(node.x, node.y)
+
+    if (props.id) {
+      node.graphModel.getAnchorOutgoingEdge(props.id)
+      updateEdgesByAnchor(lf, props.id)
+    }
   })
 }
 
