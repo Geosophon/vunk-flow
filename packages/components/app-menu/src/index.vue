@@ -13,6 +13,7 @@ defineProps(dProps)
   <div class="vk-app-menu vk-register-node-stop-mousedown vk-register-node-stop-wheel">
     <Nodes
       :node="node"
+      :anchor="anchor"
     ></Nodes>
   </div>
 </template>

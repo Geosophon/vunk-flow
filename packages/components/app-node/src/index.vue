@@ -68,6 +68,7 @@ defineProps(dProps)
             to: paneProps.el,
             visible: paneProps.visible,
             node: paneProps.node,
+            anchor: paneProps.anchor,
           }"
         ></VkGlobalRendererTemplate>
       </slot>

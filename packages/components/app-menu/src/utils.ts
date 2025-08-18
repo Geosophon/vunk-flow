@@ -5,6 +5,7 @@ export function dndAddStart (
   lf: LogicFlow,
   nodeConfig: LogicFlow.OnDragNodeConfig,
   fromNodeId?: string,
+  anchorId?: string,
   mousedownEvent?: MouseEvent,
 ) {
   lf.dnd.startDrag(nodeConfig)
@@ -24,6 +25,7 @@ export function dndAddStart (
     lf.graphModel.addEdge({ // 添加连线
       sourceNodeId: fromNode.id,
       targetNodeId: data.id,
+      sourceAnchorId: anchorId,
     })
 
     // 如果 downEvent 和 upEvent 的位置太近，则视为点击事件, 将节点向右偏移一段距离

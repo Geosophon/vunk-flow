@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
+import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
@@ -14,6 +15,10 @@ const props = defineProps({
   },
   node: {
     type: Object as PropType<VueNodeModel<any>>,
+    default: null,
+  },
+  anchor: {
+    type: Object as PropType<__VkRegisterNode.AnchorConfig>,
     default: null,
   },
 })
@@ -30,6 +35,7 @@ function handleNodeMousedown (
       properties: attrs.properties,
     },
     props.node?.id,
+    props.anchor?.id,
     event,
   )
 }

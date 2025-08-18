@@ -84,7 +84,10 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
       }"
       v-bind="$attrs"
     >
-      <slot :el="addPaneRef" :visible="show"></slot>
+      <slot
+        :el="addPaneRef" :visible="show"
+        :anchor="currentAnchor"
+      ></slot>
     </div>
   </OnClickOutside>
 </template>

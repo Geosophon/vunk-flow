@@ -52,6 +52,7 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
                   <slot
                     name="menu"
                     :node="menuProps.data.node"
+                    :anchor="menuProps.data.anchor"
                   >
                   </slot>
                 </Teleport>
