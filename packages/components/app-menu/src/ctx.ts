@@ -1,4 +1,5 @@
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
+import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import type { PropType } from 'vue'
 
 export const props = {
@@ -8,6 +9,11 @@ export const props = {
    */
   node: {
     type: Object as PropType<VueNodeModel<any>>,
+    default: undefined,
+  },
+
+  anchor: {
+    type: Object as PropType<__VkRegisterNode.AnchorConfig>,
     default: undefined,
   },
 }

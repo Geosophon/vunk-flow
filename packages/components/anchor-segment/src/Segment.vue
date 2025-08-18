@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { PropType } from 'vue'
 import type { AnchorSegmentAttrs, GetAnchor } from './types'
-import { useMobxRef, useNodeModel, useNodeProperties } from '@vunk-flow/composables'
+import { useMobxRef, useNodeModel } from '@vunk-flow/composables'
 import { noop } from '@vunk/shared/function'
-import { nextTick, onBeforeUnmount, ref, shallowRef, watch, watchEffect } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import { Segment } from './core'
 
 defineOptions({

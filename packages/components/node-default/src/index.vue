@@ -1,6 +1,4 @@
 <script lang="tsx" setup>
-import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
-
 import type { AnchorConfig, GetDefaultAnchor } from './types'
 
 import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
@@ -76,13 +74,14 @@ const getAnchor: GetDefaultAnchor = function () {
         :model-value="anchorPaneVisible"
         @update:model-value="$emit('update:anchorPaneVisible', $event)"
       >
-        <template #default="{ el, visible }">
+        <template #default="{ el, visible, anchor }">
           <slot
             name="anchor_pane"
             v-bind="{
               ...slotProps,
               el,
               visible,
+              anchor,
             }"
           ></slot>
         </template>

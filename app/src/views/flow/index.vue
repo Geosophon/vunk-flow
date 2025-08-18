@@ -55,8 +55,8 @@ function handleSave () {
       >
         <Registers />
 
-        <template #menu="{ node }">
-          <VkAppMenu :node="node"></VkAppMenu>
+        <template #menu="{ node, anchor }">
+          <VkAppMenu :node="node" :anchor="anchor"></VkAppMenu>
         </template>
       </VkAppFlow>
     </template>
