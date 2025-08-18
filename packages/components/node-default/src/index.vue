@@ -1,8 +1,9 @@
 <script lang="tsx" setup>
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 
-import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { AnchorConfig, GetDefaultAnchor } from './types'
 
+import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
 import AddPane from './add-pane.vue'
 import { props as dProps, emits } from './ctx'
 
@@ -12,8 +13,8 @@ defineOptions({
 const props = defineProps(dProps)
 defineEmits(emits)
 
-const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
-  const anchors: __VkRegisterNode.AnchorConfig[] = []
+const getAnchor: GetDefaultAnchor = function () {
+  const anchors: AnchorConfig[] = []
   const x = this.x
   const y = this.y
   const width = this.width
@@ -21,6 +22,7 @@ const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
 
   if (props.anchors.includes('left')) {
     anchors.push({
+      group: 'left',
       id: `${id}-left`,
       x: x - width / 2,
       y,
@@ -31,6 +33,7 @@ const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
 
   if (props.anchors.includes('right')) {
     anchors.push({
+      group: 'right',
       id: `${id}-right`,
       x: x + width / 2,
       y,
@@ -41,8 +44,12 @@ const getAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   if (props.anchors.includes('segment')) {
     const { items } = this.anchorsContext
     const configList = items
-      .map(item => ({ ...item.attrs }))
+      .map(item => ({
+        group: 'segment' as const,
+        ...item.attrs,
+      }))
       .filter(item => item.id)
+
     anchors.push(...configList)
   }
 
