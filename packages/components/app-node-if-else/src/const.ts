@@ -1,4 +1,5 @@
 import type { ConditionItem, NodeProperties } from './types'
+import { createUuid } from '@logicflow/core'
 import { FieldType, type Node } from '@vunk-flow/shared'
 import { Logical } from './static-logical'
 
@@ -13,7 +14,7 @@ export const defaultNode: Node<NodeProperties> = {
     ],
     conditions: [
       {
-        id: '',
+        id: createUuid(),
         logical: Logical.AND,
         value: [
           {} as ConditionItem,
