@@ -3,7 +3,7 @@ import type { PropType } from 'vue'
 import type { AnchorSegmentAttrs, GetAnchor } from './types'
 import { useMobxRef, useNodeModel, useNodeProperties } from '@vunk-flow/composables'
 import { noop } from '@vunk/shared/function'
-import { nextTick, ref, shallowRef, watch, watchEffect } from 'vue'
+import { nextTick, onBeforeUnmount, ref, shallowRef, watch, watchEffect } from 'vue'
 import { Segment } from './core'
 
 defineOptions({
@@ -44,6 +44,7 @@ watch(nodePosition, read, { deep: true })
 
 function read () {
   const data = props.getAnchor!.call(node, {
+    id: props.id,
     relative: getRelativePosition(),
   })
   bindProps.value = data
@@ -75,6 +76,21 @@ function getRelativePosition () {
     height: elRect.height,
 
   }
+}
+
+onBeforeUnmount(del)
+
+function del () {
+  // 使用 graphModel 直接删除
+  const gm = node.graphModel
+  if (!props.id)
+    return
+
+  const toDelete = [
+    ...gm.getAnchorIncomingEdge(props.id),
+    ...gm.getAnchorOutgoingEdge(props.id),
+  ].map(e => e.id).filter(Boolean)
+  toDelete.forEach(id => gm.deleteEdgeById(id))
 }
 </script>
 

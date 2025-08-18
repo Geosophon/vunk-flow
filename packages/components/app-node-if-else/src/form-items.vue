@@ -8,6 +8,7 @@ import type { Operator } from './static-operator'
 import type { Condition, ConditionItem, NodeProperties } from './types'
 import { createUuid } from '@logicflow/core'
 import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
+import { MagnetRule } from '@vunk-flow/components/register-node'
 import { useNodeModel } from '@vunk-flow/composables'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 import { Logical, logicalOptions } from './static-logical'
@@ -23,16 +24,28 @@ type ConditionItemCol = __VkfInputCollection.Column<
   ConditionItem,
   __VkAppFormTemplates.FormItem<keyof ConditionItem>
 >
+
+const node = useNodeModel()
+
 const getAnchor: __VkAnchorSegment.GetAnchor = function ({
   relative,
 }) {
+  const properties = this.properties as unknown as NodeProperties
+
+  if (properties.collapsed) {
+    return {
+      x: this.x + this.width / 2,
+      y: this.y,
+      magnetRule: MagnetRule.active,
+    }
+  }
+
   return {
     x: this.x + this.width / 2,
     y: this.y - this.height / 2 + relative.y,
+    magnetRule: MagnetRule.active,
   }
 }
-
-const node = useNodeModel()
 
 const logicalItem: __VkAppFormTemplates.FormItem = {
   templateType: 'VkfSelect',
@@ -108,6 +121,7 @@ const conditionCols: ConditionCol[] = [
       labelActions: true,
       columns: conditionItemCols,
       keepLast: true,
+
     } as FormItem,
 
     createTemplateProps ({ $index }) {
@@ -143,9 +157,12 @@ const formItems: FormItem[] = [
     keepLast: true,
     class: 'vk-app-node-if-else-conditions',
     columns: conditionCols,
-    defaultItemValue: {
-      logical: Logical.AND,
-      value: [{} as ConditionItem],
+    defaultItemValue () {
+      return {
+        id: createUuid(),
+        logical: Logical.AND,
+        value: [{} as ConditionItem],
+      } as Condition
     },
     cardProps: {
       shadow: 'never',

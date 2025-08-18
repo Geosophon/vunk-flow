@@ -3,6 +3,7 @@ import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
 import type { __VkSegmentRenderer } from '@vunk/core/components/segment-renderer'
 
 export interface GetAnchorEvent {
+  id?: string
   relative: {
     x: number
     y: number
