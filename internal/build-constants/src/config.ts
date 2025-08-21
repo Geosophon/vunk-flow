@@ -3,7 +3,7 @@ import { LIB_ALIAS, LIB_NAME } from './name'
 export const libExternal = [
   'vue',
   // /^@vunk\/core/,
-  /^@vunk\/form/,
+  // /^@vunk\/form/,
   /^@vueuse\/core/,
   /^@logicflow\/core/,
   // 'element-plus',
