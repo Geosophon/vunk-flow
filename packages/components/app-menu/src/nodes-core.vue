@@ -6,6 +6,7 @@ import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { VkAvatar } from '@vunk/plus/components/avatar'
+import { ElText } from 'element-plus'
 import { dndAddStart } from './utils'
 
 const props = defineProps({
@@ -70,9 +71,9 @@ function handleNodeMousedown (
   <div
     v-if="items.length === 0"
   >
-    <el-text type="info">
+    <ElText type="info">
       暂无组件
-    </el-text>
+    </ElText>
   </div>
 </template>
 

@@ -44,6 +44,9 @@ export default series(
     jsonObj.module = 'index.esm.js'
     jsonObj.main = 'index.esm.js'
     jsonObj.exports = {
+      './lib.css': {
+        import: './lib.css',
+      },
       '.': {
         import: './index.esm.js',
         types: './index.d.ts',

@@ -2,7 +2,7 @@
 import { CopyDocument } from '@element-plus/icons-vue'
 import { useClipboard } from '@vueuse/core'
 import VkAvatar from '@vunk/plus/components/avatar'
-import { ElMessage } from 'element-plus'
+import { ElButton, ElMessage, ElTooltip } from 'element-plus'
 import { watch } from 'vue'
 import { props as dProps } from './ctx'
 
@@ -26,12 +26,12 @@ watch(copied, (val) => {
   >
     <span>{{ label }} {{ wrapperValue(value) }}</span>
 
-    <el-tooltip
+    <ElTooltip
       effect="dark"
       content="复制参数"
       placement="top"
     >
-      <el-button
+      <ElButton
         class="vk-copyable__button"
         link
         @click="copy(
@@ -42,8 +42,8 @@ watch(copied, (val) => {
           :size="24"
           :icon="CopyDocument"
         ></VkAvatar>
-      </el-button>
-    </el-tooltip>
+      </ElButton>
+    </ElTooltip>
   </div>
 </template>
 
