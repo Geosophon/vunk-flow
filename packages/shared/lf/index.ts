@@ -21,21 +21,8 @@ export function updateEdgesByAnchor (
     // 优先通过节点模型拿到 anchor info（坐标）
     const anchorInfo = targetNode?.getAnchorInfo(edge.targetAnchorId) || { x: edge.endPoint?.x, y: edge.endPoint?.y }
     if (anchorInfo && (anchorInfo.x !== undefined && anchorInfo.y !== undefined)) {
-      // 更新边的终点
-      if (typeof edge.updateEndPoint === 'function') {
-        edge.updateEndPoint({ x: anchorInfo.x, y: anchorInfo.y })
-      }
-      else {
-        // 回退：直接设置 endPoint 然后尝试触发 path 更新（按具体实现调整）
-        edge.endPoint = { x: anchorInfo.x, y: anchorInfo.y }
-        if (typeof edge.updatePath === 'function') {
-          // 注意 updatePath 签名因 edge 类型而异：Polyline 接收点数组，Bezier 接收两个控制点等
-          try { edge.updatePath(edge.pointsList || [edge.startPoint, edge.endPoint]) }
-          catch (_) {}
-        }
-      }
-      if (edge.id)
-        updatedEdgeIds.push(edge.id)
+      edge.updateEndPoint({ x: anchorInfo.x, y: anchorInfo.y })
+      edge.id && updatedEdgeIds.push(edge.id)
     }
   })
 
@@ -44,20 +31,8 @@ export function updateEdgesByAnchor (
     const sourceNode = graphModel.getNodeModelById(edge.sourceNodeId)
     const anchorInfo = sourceNode?.getAnchorInfo(edge.sourceAnchorId) || { x: edge.startPoint?.x, y: edge.startPoint?.y }
     if (anchorInfo && (anchorInfo.x !== undefined && anchorInfo.y !== undefined)) {
-      if (typeof edge.updateStartPoint === 'function') {
-        edge.updateStartPoint({ x: anchorInfo.x, y: anchorInfo.y })
-      }
-      else {
-        edge.startPoint = { x: anchorInfo.x, y: anchorInfo.y }
-        if (typeof edge.updatePath === 'function') {
-          try { edge.updatePath(edge.pointsList || [edge.startPoint, edge.endPoint]) }
-          catch (err) {
-            console.warn('Failed to update edge path:', err)
-          }
-        }
-      }
-      if (edge.id)
-        updatedEdgeIds.push(edge.id)
+      edge.updateStartPoint({ x: anchorInfo.x, y: anchorInfo.y })
+      edge.id && updatedEdgeIds.push(edge.id)
     }
   })
 

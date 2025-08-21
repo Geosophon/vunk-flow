@@ -36,17 +36,12 @@ defineProps(dProps)
           :class="collapseClass"
           :title-props="{
             prop: 'label',
-            readonly: true,
           }"
           @update:model-value="properties.collapsed = !$event"
         >
           <slot></slot>
 
           <template #header__trailing>
-            <ElButton @click="() => console.log(properties)">
-              log
-            </ElButton>
-
             <VkWidgetMore></VkWidgetMore>
           </template>
           <template v-if="properties.output.length" #footer>
@@ -89,5 +84,9 @@ defineProps(dProps)
 }
 .vk-app-node-form .vkf-input-collection-table .cell{
   padding: 0 4px;
+}
+
+.vk-collapse-header .vk-collapse-header__title{
+  width: 100%;
 }
 </style>
