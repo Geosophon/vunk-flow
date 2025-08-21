@@ -146,7 +146,6 @@ const formItems: __VkfForm.FormItem<any>[] = [
           :title-props="{
             prop: 'title',
             required: true,
-            readonly: true,
           }"
         >
           <template #header__leading="{ expandRender }">
