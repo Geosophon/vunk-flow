@@ -37,6 +37,10 @@ export const props = {
 
   getDefaultAnchor: null,
 
+  bodyGap: {
+    type: String,
+  },
+
 }
 
 export const emits = {

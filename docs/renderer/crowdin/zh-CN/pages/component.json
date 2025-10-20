@@ -9,6 +9,10 @@
       {
         "link": "/app-node-if-else",
         "text": "AppNodeIfElse"
+      },
+      {
+        "link": "/app-node-user-upload",
+        "text": "AppNodeUserUpload"
       }
     ]
   },
