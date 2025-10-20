@@ -10,7 +10,11 @@ export const defaultNode: Node<NodeProperties> = {
   properties: {
     input: [],
     output: [
-      { label: '用户输入', prop: 'question', type: FieldType.String },
+      {
+        label: '分支名称',
+        prop: 'branch_name',
+        type: FieldType.String,
+      },
     ],
     conditions: [
       {

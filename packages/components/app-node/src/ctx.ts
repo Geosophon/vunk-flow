@@ -19,6 +19,7 @@ export const props = {
       'vk-register-node-stop-mousedown',
       'el-textarea',
       'el-input',
+      'el-select',
     ],
   },
   /**
