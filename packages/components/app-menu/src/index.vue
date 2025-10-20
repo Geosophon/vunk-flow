@@ -14,6 +14,7 @@ defineProps(dProps)
     <Nodes
       :node="node"
       :anchor="anchor"
+      :properties-parser="propertiesParser"
     ></Nodes>
   </div>
 </template>

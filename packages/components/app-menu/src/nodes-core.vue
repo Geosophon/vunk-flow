@@ -2,10 +2,12 @@
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import type { __VkRegisterNode } from '@vunk-flow/components/register-node'
+import type { AnyFunc, NormalObject } from '@vunk/shared'
 import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { VkAvatar } from '@vunk/plus/components/avatar'
+import { isCallable } from '@vunk/shared/function'
 import { ElText } from 'element-plus'
 import { dndAddStart } from './utils'
 
@@ -22,6 +24,8 @@ const props = defineProps({
     type: Object as PropType<__VkRegisterNode.AnchorConfig>,
     default: null,
   },
+
+  propertiesParser: null,
 })
 const lf = useLogicFlow()
 
@@ -33,7 +37,9 @@ function handleNodeMousedown (
     lf,
     {
       type: attrs.value,
-      properties: attrs.properties,
+      properties: isCallable(props.propertiesParser)
+        ? props.propertiesParser(props.node, props.anchor) as NormalObject
+        : attrs.properties,
     },
     props.node?.id,
     props.anchor?.id,
