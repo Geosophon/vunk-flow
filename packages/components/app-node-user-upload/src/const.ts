@@ -9,12 +9,18 @@ export const defaultNode: Node<NodeProperties> = {
     input: [],
 
     output: [ // 文件上传结果
-      { label: '文件名称', type: FieldType.String, prop: 'fileName' },
-      { label: '文件大小', type: FieldType.Number, prop: 'fileSize' },
-      { label: '文件地址', type: FieldType.String, prop: 'fileUrl' },
+      {
+        label: '资源类型',
+        type: FieldType.String,
+        prop: 'source_type',
+        description: '111',
+      },
+      { label: '文件名称', type: FieldType.String, prop: 'file_name' },
+      { label: '文件大小', type: FieldType.Number, prop: 'file_size' },
+      { label: '文件地址', type: FieldType.String, prop: 'file_url' },
     ],
     accept: [],
     collapsed: false,
-    label: '用户上传文件',
+    label: '开始解析',
   },
 }

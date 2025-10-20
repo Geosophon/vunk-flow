@@ -1,44 +1,47 @@
 {
   "nodes": [
     {
-      "id": "3638800f-39e3-4136-9b64-e3ffeac4908e",
+      "id": "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
       "type": "VkAppNodeUserUpload",
-      "x": 49.027777777777715,
-      "y": 316.2499999999999,
+      "x": -1016.7490101003773,
+      "y": 427.06204507418306,
       "properties": {
         "input": [],
         "output": [
           {
+            "label": "资源类型",
+            "type": "String",
+            "prop": "source_type",
+            "description": "111"
+          },
+          {
             "label": "文件名称",
             "type": "String",
-            "prop": "fileName"
+            "prop": "file_name"
           },
           {
             "label": "文件大小",
             "type": "Number",
-            "prop": "fileSize"
+            "prop": "file_size"
           },
           {
             "label": "文件地址",
             "type": "String",
-            "prop": "fileUrl"
+            "prop": "file_url"
           }
         ],
-        "accept": [
-          "jpg",
-          "png"
-        ],
+        "accept": [],
         "collapsed": false,
-        "label": "用户上传文件",
+        "label": "开始解析",
         "width": 500,
-        "height": 423.96875
+        "height": 468.328125
       }
     },
     {
-      "id": "02b83310-154a-41f9-87fb-d070a6dfd1da",
+      "id": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
       "type": "VkAppNodeIfElse",
-      "x": 773.94764957265,
-      "y": 201.99192040598274,
+      "x": -246.55265253935823,
+      "y": -111.73134684018001,
       "properties": {
         "input": [],
         "output": [
@@ -50,24 +53,16 @@
         ],
         "conditions": [
           {
-            "id": "edb0e814-9965-4130-b5aa-dcbf0710d584",
-            "logical": "OR",
+            "id": "1f339bdc-b030-4a21-aaff-b3e21fc7710e",
+            "logical": "AND",
             "value": [
               {
                 "reference": [
-                  "3638800f-39e3-4136-9b64-e3ffeac4908e",
-                  "fileName"
+                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
+                  "source_type"
                 ],
-                "operator": "ENDS_WITH",
-                "value": "jpg"
-              },
-              {
-                "reference": [
-                  "3638800f-39e3-4136-9b64-e3ffeac4908e",
-                  "fileName"
-                ],
-                "operator": "ENDS_WITH",
-                "value": "png"
+                "operator": "EQUAL",
+                "value": "document"
               }
             ]
           }
@@ -75,43 +70,122 @@
         "collapsed": false,
         "label": "判断器",
         "width": 650,
-        "height": 468.34375
+        "height": 419.953125
+      }
+    },
+    {
+      "id": "20ede6e4-711b-494c-80b4-4a21a805ae3f",
+      "type": "VkAppNodeIfElse",
+      "x": 621.0373279932468,
+      "y": -198.2551340781576,
+      "properties": {
+        "input": [],
+        "output": [
+          {
+            "label": "分支名称",
+            "prop": "branch_name",
+            "type": "String"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "1f339bdc-b030-4a21-aaff-b3e21fc7710e",
+            "logical": "AND",
+            "value": [
+              {
+                "reference": [
+                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
+                  "file_name"
+                ],
+                "operator": "ENDS_WITH",
+                "value": "png"
+              },
+              {
+                "reference": [
+                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
+                  "file_name"
+                ],
+                "operator": "ENDS_WITH",
+                "value": "jpg"
+              }
+            ]
+          }
+        ],
+        "collapsed": false,
+        "label": "判断器",
+        "width": 650,
+        "height": 468.84375
       }
     }
   ],
   "edges": [
     {
-      "id": "cedd322f-c8d6-41dc-ba48-7a4605000767",
+      "id": "219f6128-e61d-4e5d-bdfe-6233671aadba",
       "type": "VkEdgeMaxkb",
       "properties": {},
-      "sourceNodeId": "3638800f-39e3-4136-9b64-e3ffeac4908e",
-      "targetNodeId": "02b83310-154a-41f9-87fb-d070a6dfd1da",
-      "sourceAnchorId": "3638800f-39e3-4136-9b64-e3ffeac4908e-right",
-      "targetAnchorId": "02b83310-154a-41f9-87fb-d070a6dfd1da-left",
+      "sourceNodeId": "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
+      "targetNodeId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
+      "sourceAnchorId": "1cc3092f-d840-45d4-a71a-7db8d0c261b2-right",
+      "targetAnchorId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe-left",
       "startPoint": {
-        "x": 299.02777777777703,
-        "y": 316.2499999999999
+        "x": -766.7490101003773,
+        "y": 427.06204507418306
       },
       "endPoint": {
-        "x": 448.94764957265,
-        "y": 201.99192040598274
+        "x": -571.5526525393584,
+        "y": -111.73134684018001
       },
       "pointsList": [
         {
-          "x": 299.02777777777703,
-          "y": 316.2499999999999
+          "x": -766.7490101003773,
+          "y": 427.06204507418306
         },
         {
-          "x": 399.0277777777767,
-          "y": 316.2499999999999
+          "x": -666.7490101003773,
+          "y": 427.06204507418306
         },
         {
-          "x": 348.94764957265,
-          "y": 201.99192040598274
+          "x": -671.5526525393589,
+          "y": -111.73134684018001
         },
         {
-          "x": 448.94764957265,
-          "y": 201.99192040598274
+          "x": -571.5526525393584,
+          "y": -111.73134684018001
+        }
+      ]
+    },
+    {
+      "id": "1d418eea-e301-4b3f-b39b-624124bfb606",
+      "type": "VkEdgeMaxkb",
+      "properties": {},
+      "sourceNodeId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
+      "targetNodeId": "20ede6e4-711b-494c-80b4-4a21a805ae3f",
+      "sourceAnchorId": "1f339bdc-b030-4a21-aaff-b3e21fc7710e",
+      "targetAnchorId": "20ede6e4-711b-494c-80b4-4a21a805ae3f-left",
+      "startPoint": {
+        "x": 78.44734746064177,
+        "y": -167.3755490051893
+      },
+      "endPoint": {
+        "x": 296.0373279932467,
+        "y": -198.2551340781576
+      },
+      "pointsList": [
+        {
+          "x": 78.44734746064177,
+          "y": -167.3755490051893
+        },
+        {
+          "x": 178.44734746064177,
+          "y": -167.3755490051893
+        },
+        {
+          "x": 196.03732799324678,
+          "y": -198.2551340781576
+        },
+        {
+          "x": 296.0373279932467,
+          "y": -198.2551340781576
         }
       ]
     }
