@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { CopyDocument } from '@element-plus/icons-vue'
+import { CopyDocument, QuestionFilled } from '@element-plus/icons-vue'
 import { useClipboard } from '@vueuse/core'
 import VkAvatar from '@vunk/plus/components/avatar'
 import { ElButton, ElMessage, ElTooltip } from 'element-plus'
@@ -26,24 +26,51 @@ watch(copied, (val) => {
   >
     <span>{{ label }} {{ wrapperValue(value) }}</span>
 
-    <ElTooltip
-      effect="dark"
-      content="复制参数"
-      placement="top"
-    >
-      <ElButton
-        class="vk-copyable__button"
-        link
-        @click="copy(
-          formatCopyValue({ label, value }),
-        )"
+    <span>
+
+      <ElTooltip
+        effect="dark"
+        placement="top"
       >
-        <VkAvatar
-          :size="24"
-          :icon="CopyDocument"
-        ></VkAvatar>
-      </ElButton>
-    </ElTooltip>
+        <template #content>
+          <div>
+            <strong>类型: </strong>{{ type }}
+            <br />
+            <strong>描述: </strong>{{ description || '-' }}
+          </div>
+
+        </template>
+
+        <ElButton
+          class="vk-copyable__button"
+          link
+        >
+          <VkAvatar
+            :size="24"
+            :icon="QuestionFilled"
+          ></VkAvatar>
+        </ElButton>
+      </ElTooltip>
+
+      <ElTooltip
+        effect="dark"
+        content="复制参数"
+        placement="top"
+      >
+        <ElButton
+          class="vk-copyable__button"
+          link
+          @click="copy(
+            formatCopyValue({ label, value }),
+          )"
+        >
+          <VkAvatar
+            :size="24"
+            :icon="CopyDocument"
+          ></VkAvatar>
+        </ElButton>
+      </ElTooltip>
+    </span>
   </div>
 </template>
 

@@ -1,5 +1,8 @@
 <script lang="ts" setup>
 import { VkAppNode } from '@vunk-flow/components/app-node'
+import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { cloneDeep } from 'lodash-es'
+import { defaultNode } from './const'
 // import { props as dProps, emits } from './ctx'
 import FormItems from './form-items.vue'
 
@@ -8,6 +11,8 @@ defineOptions({
 })
 // const props = defineProps(dProps)
 // const emit = defineEmits(emits)
+
+const defaultProperties = cloneDeep(defaultNode.properties)
 </script>
 
 <template>
@@ -18,6 +23,13 @@ defineOptions({
   >
     <FormItems />
   </VkAppNode>
+
+  <VkNodeSegment
+    label="判断器"
+    value="VkAppNodeIfElse"
+    description="条件判断"
+    :properties="defaultProperties"
+  ></VkNodeSegment>
 </template>
 
 <style>

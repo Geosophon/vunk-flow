@@ -21,6 +21,8 @@ defineProps(dProps)
         :key="field.prop"
         :label="field.label ?? ''"
         :value="field.prop"
+        :type="field.type"
+        :description="field.description ?? ''"
         :format-copy-value="({ value }) => `{{ ${nodeId}.${value} }}`"
       ></VkCopyable>
     </div>

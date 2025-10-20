@@ -10,6 +10,16 @@ export const props = {
     required: true as const,
   },
 
+  type: {
+    type: String,
+    default: '',
+  },
+
+  description: {
+    type: String,
+    default: '',
+  },
+
   formatCopyValue: {
     type: Function as PropType<
       (e: { label: string, value: any }) => string
