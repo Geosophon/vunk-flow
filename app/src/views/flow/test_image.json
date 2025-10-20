@@ -1,0 +1,119 @@
+{
+  "nodes": [
+    {
+      "id": "3638800f-39e3-4136-9b64-e3ffeac4908e",
+      "type": "VkAppNodeUserUpload",
+      "x": 49.027777777777715,
+      "y": 316.2499999999999,
+      "properties": {
+        "input": [],
+        "output": [
+          {
+            "label": "文件名称",
+            "type": "String",
+            "prop": "fileName"
+          },
+          {
+            "label": "文件大小",
+            "type": "Number",
+            "prop": "fileSize"
+          },
+          {
+            "label": "文件地址",
+            "type": "String",
+            "prop": "fileUrl"
+          }
+        ],
+        "accept": [
+          "jpg",
+          "png"
+        ],
+        "collapsed": false,
+        "label": "用户上传文件",
+        "width": 500,
+        "height": 423.96875
+      }
+    },
+    {
+      "id": "02b83310-154a-41f9-87fb-d070a6dfd1da",
+      "type": "VkAppNodeIfElse",
+      "x": 773.94764957265,
+      "y": 201.99192040598274,
+      "properties": {
+        "input": [],
+        "output": [
+          {
+            "label": "分支名称",
+            "prop": "branch_name",
+            "type": "String"
+          }
+        ],
+        "conditions": [
+          {
+            "id": "edb0e814-9965-4130-b5aa-dcbf0710d584",
+            "logical": "OR",
+            "value": [
+              {
+                "reference": [
+                  "3638800f-39e3-4136-9b64-e3ffeac4908e",
+                  "fileName"
+                ],
+                "operator": "ENDS_WITH",
+                "value": "jpg"
+              },
+              {
+                "reference": [
+                  "3638800f-39e3-4136-9b64-e3ffeac4908e",
+                  "fileName"
+                ],
+                "operator": "ENDS_WITH",
+                "value": "png"
+              }
+            ]
+          }
+        ],
+        "collapsed": false,
+        "label": "判断器",
+        "width": 650,
+        "height": 468.34375
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "cedd322f-c8d6-41dc-ba48-7a4605000767",
+      "type": "VkEdgeMaxkb",
+      "properties": {},
+      "sourceNodeId": "3638800f-39e3-4136-9b64-e3ffeac4908e",
+      "targetNodeId": "02b83310-154a-41f9-87fb-d070a6dfd1da",
+      "sourceAnchorId": "3638800f-39e3-4136-9b64-e3ffeac4908e-right",
+      "targetAnchorId": "02b83310-154a-41f9-87fb-d070a6dfd1da-left",
+      "startPoint": {
+        "x": 299.02777777777703,
+        "y": 316.2499999999999
+      },
+      "endPoint": {
+        "x": 448.94764957265,
+        "y": 201.99192040598274
+      },
+      "pointsList": [
+        {
+          "x": 299.02777777777703,
+          "y": 316.2499999999999
+        },
+        {
+          "x": 399.0277777777767,
+          "y": 316.2499999999999
+        },
+        {
+          "x": 348.94764957265,
+          "y": 201.99192040598274
+        },
+        {
+          "x": 448.94764957265,
+          "y": 201.99192040598274
+        }
+      ]
+    }
+  ]
+}
