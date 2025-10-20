@@ -37,6 +37,7 @@ defineProps(dProps)
           :title-props="{
             prop: 'label',
           }"
+          :gap="bodyGap"
           @update:model-value="properties.collapsed = !$event"
         >
           <slot></slot>
