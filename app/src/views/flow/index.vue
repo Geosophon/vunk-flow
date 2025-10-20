@@ -1,34 +1,28 @@
 <script lang="ts" setup>
 import type LogicFlow from '@logicflow/core'
 import type { __VkAppFlow } from '@vunk-flow/components/app-flow'
-import type { __VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkAppFlow } from '@vunk-flow/components/app-flow'
 import { VkAppMenu } from '@vunk-flow/components/app-menu'
-import { VkAppNodeIfElseConst } from '@vunk-flow/components/app-node-if-else'
-import { VkAppNodeStartConst } from '@vunk-flow/components/app-node-start'
+import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 import { VkDuplexCalc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
-import { shallowRef } from 'vue'
+
+import { sleep } from '@vunk/shared/promise'
+import { markRaw } from 'vue'
 import Registers from './registers'
+import test_image from './test_image.json'
 
 const formsDef = useDeferred<__VkAppFlow.FormsRef>()
-const defaultData: LogicFlow.GraphConfigData = {
-  edges: [],
-  nodes: [
-    VkAppNodeStartConst.defaultNode,
-    VkAppNodeIfElseConst.defaultNode,
-  ],
-}
-const lf = shallowRef<LogicFlow>()
-const handleLoad: __VkLogicFlow.OnLoad = (e) => {
-  lf.value = e.lf
-}
+const lfDef = useDeferred<LogicFlow>()
+const fitView = { horizontalOffset: 200, verticalOffset: 200 }
+
+const defaultData: LogicFlow.GraphConfigData = test_image
 function handleSave () {
   formsDef.value.validate()
     .then(() => {
       console.log('验证通过')
     })
-  const data = lf.value?.getGraphData()
+  const data = lfDef.value?.getGraphData()
   // eslint-disable-next-line no-console
   console.debug(data)
 }
@@ -40,7 +34,6 @@ function handleSave () {
       <div sk-flex="row-end-center" h-50px pr-m>
         <ElButton
           type="primary"
-
           @click="handleSave"
         >
           保存
@@ -49,11 +42,15 @@ function handleSave () {
     </template>
     <template #two>
       <VkAppFlow
-        :default-data="defaultData"
         :forms-ref="formsDef.resolve"
-        @load="handleLoad"
+        @load="lfDef.resolve($event.lf)"
       >
         <Registers />
+
+        <VkLogicFlowRender
+          :model-value="defaultData"
+          :fit-view="fitView"
+        ></VkLogicFlowRender>
 
         <template #menu="{ node, anchor }">
           <VkAppMenu :node="node" :anchor="anchor"></VkAppMenu>

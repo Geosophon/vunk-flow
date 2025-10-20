@@ -17,7 +17,7 @@ export const props = {
   },
 
   fitViewAwait: {
-    type: Function as PropType<() => Promise<void>>,
+    type: Function as PropType<() => Promise<any>>,
     default: sleep,
   },
 }
