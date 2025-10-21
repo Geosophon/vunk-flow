@@ -52,6 +52,9 @@ lf.on('blank:click', (args) => {
 lf.on('graph:rendered', (args) => {
   emitter.emit('graph:rendered', args)
 })
+lf.on('node:properties-change', (args) => {
+  emitter.emit('node:properties-change', args)
+})
 
 onBeforeUnmount(() => {
   emitter.all.clear()
