@@ -58,7 +58,7 @@ function handleNodeMousedown (
     <component :is="slots.icon" v-if="slots.icon"></component>
     <VkAvatar
       v-else
-      :icon="ChromeFilled"
+      :icon="attrs.icon || ChromeFilled"
       class="vk-menu-node-item-avatar"
       :size="50"
       :style="{
