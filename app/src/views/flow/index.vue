@@ -18,7 +18,8 @@ const fitView = { horizontalOffset: 200, verticalOffset: 200 }
 const defaultData: LogicFlow.GraphConfigData = {
   nodes: [
     VkAppNodeUserUploadConst.defaultNode,
-    VkAppNodeIfElseConst.defaultNode,
+    VkAppNodeIfElseConst.createDefaultNode(),
+    VkAppNodeIfElseConst.createDefaultNode(),
   ],
 }
 // const defaultData: LogicFlow.GraphConfigData = test_image

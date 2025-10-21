@@ -9,6 +9,10 @@ import FormItems from './form-items.vue'
 defineOptions({
   name: 'VkAppNodeIfElse',
 })
+
+function createProperties () {
+  return createDefaultNode().properties
+}
 </script>
 
 <template>
@@ -24,9 +28,9 @@ defineOptions({
     label="判断器"
     value="VkAppNodeIfElse"
     description="条件判断"
-    :icon="SwitchFilled"
-    :create-properties="createDefaultNode"
-  ></VkNodeSegment>
+    :properties="createProperties"
+  >
+  </VkNodeSegment>
 </template>
 
 <style>

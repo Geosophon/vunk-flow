@@ -43,11 +43,6 @@ defineProps(dProps)
           <slot></slot>
 
           <template #header__trailing>
-            <ElButton
-              @click="() => console.log(node.anchorsContext)"
-            >
-              properties
-            </ElButton>
             <VkWidgetMore></VkWidgetMore>
           </template>
           <template v-if="properties.output.length" #footer>

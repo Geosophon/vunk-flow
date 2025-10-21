@@ -33,7 +33,14 @@ function handleNodeMousedown (
   attrs: __VkNodeSegment.NodeSegmentAttrs,
   event: MouseEvent,
 ) {
-  const properties = attrs.createProperties?.() ?? attrs.properties
+  const properties = isCallable(attrs.properties)
+    ? attrs.properties(
+      {},
+      props.node as VueNodeModel<any>,
+      props.anchor as __VkRegisterNode.AnchorConfig,
+    ) as NormalObject
+    : { ...attrs.properties }
+
   dndAddStart(
     lf,
     {
