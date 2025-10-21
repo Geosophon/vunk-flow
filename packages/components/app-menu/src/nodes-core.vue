@@ -33,13 +33,18 @@ function handleNodeMousedown (
   attrs: __VkNodeSegment.NodeSegmentAttrs,
   event: MouseEvent,
 ) {
+  const properties = attrs.createProperties?.() ?? attrs.properties
   dndAddStart(
     lf,
     {
       type: attrs.value,
       properties: isCallable(props.propertiesParser)
-        ? props.propertiesParser(props.node, props.anchor) as NormalObject
-        : attrs.properties,
+        ? props.propertiesParser(
+          properties,
+          props.node,
+          props.anchor,
+        ) as NormalObject
+        : properties,
     },
     props.node?.id,
     props.anchor?.id,
