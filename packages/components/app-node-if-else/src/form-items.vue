@@ -8,7 +8,7 @@ import type { Operator } from './static-operator'
 import type { Condition, ConditionItem, NodeProperties } from './types'
 import { createUuid } from '@logicflow/core'
 import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
-import { MagnetRule } from '@vunk-flow/components/register-node'
+import { MagnetRule, useNodeModel } from '@vunk-flow/components/register-node'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 import { Logical, logicalOptions } from './static-logical'
 import { operatorMap, operatorOptions } from './static-operator'
@@ -23,6 +23,7 @@ type ConditionItemCol = __VkfInputCollection.Column<
   ConditionItem,
   __VkAppFormTemplates.FormItem<keyof ConditionItem>
 >
+const node = useNodeModel()
 
 const getAnchor: __VkAnchorSegment.GetAnchor = function ({
   relative,
@@ -94,12 +95,12 @@ const conditionCols: ConditionCol[] = [
   {
     templateType: 'Component',
     is: undefined,
-    createTemplateProps ({ row }) {
+    createTemplateProps ({ row, $index }) {
       return {
         is: () => (
           <VkAnchorSegment
             class="vk-app-node-if-else-conditions__anchor"
-            id={row.id}
+            id={`${node.id}-condition-${$index}`}
             getAnchor={getAnchor}
           >
           </VkAnchorSegment>
@@ -156,7 +157,7 @@ const formItems: FormItem[] = [
     columns: conditionCols,
     defaultItemValue () {
       return {
-        id: createUuid(),
+        id: `${node.id}-condition-${1}`,
         logical: Logical.AND,
         value: [{} as ConditionItem],
       } as Condition
@@ -173,7 +174,7 @@ const formItems: FormItem[] = [
       <div class="vk-app-node-if-else-conditions__else">
 
         <VkAnchorSegment
-          id="ELSE"
+          id={`${node.id}-else`}
           class="vk-app-node-if-else-conditions__anchor"
           getAnchor={getAnchor}
         >
@@ -181,6 +182,7 @@ const formItems: FormItem[] = [
         ElSE
       </div>
     ),
+
   },
 
 ]

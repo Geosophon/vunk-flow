@@ -2,11 +2,12 @@
 import type { EventCallback } from '@logicflow/core'
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkRegisterEdge } from '@vunk-flow/components/register-edge'
-import type { RegisterNodeModel } from './Model'
+// import type { RegisterNodeModel } from './Model'
 import type { RegisterNodeComponentProps } from './types'
 import { register, vueNodesMap } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
-import { anchorSegmentInjectKey } from '@vunk-flow/components/anchor-segment'
+import { VkAnchorSegmentRenderer } from '@vunk-flow/components/anchor-segment'
+// import { anchorSegmentInjectKey } from '@vunk-flow/components/anchor-segment'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
@@ -15,6 +16,7 @@ import { VkSpreadTo } from '@vunk/core/components/spread-to'
 import { sleep } from '@vunk/shared/promise'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watchEffect } from 'vue'
 import { emits, props } from './ctx'
+import SetAnchorCtx from './set-anchor-ctx.vue'
 import { initNodeModel, initNodeProperties } from './use'
 
 const globalRendererKey = 'vkGlobalRendererActiveVM'
@@ -29,14 +31,14 @@ export default defineComponent({
     const lf = useLogicFlow()
 
     const nodeSegmentRendererContext = inject(nodeSegmentInjectKey, null)
-    const anchorSegmentRendererContext = inject(anchorSegmentInjectKey, null)
+    // const anchorSegmentRendererContext = inject(anchorSegmentInjectKey, null)
     const activeVM = inject(globalRendererKey, null)
 
     function initRegisterNodeCtx () {
-      provide(
-        anchorSegmentInjectKey,
-        anchorSegmentRendererContext!,
-      )
+      // provide(
+      //   anchorSegmentInjectKey,
+      //   anchorSegmentRendererContext!,
+      // )
       activeVM && provide(globalRendererKey, activeVM)
       nodeSegmentRendererContext && provide(
         nodeSegmentInjectKey,
@@ -84,9 +86,10 @@ export default defineComponent({
           )
           initNodeProperties(properties)
           initRegisterNodeCtx()
-          if (anchorSegmentRendererContext) {
-            (nodeProps.node as RegisterNodeModel).anchorsContext = anchorSegmentRendererContext
-          }
+          // if (anchorSegmentRendererContext) {
+          //   console.log('anchorSegmentRendererContext', anchorSegmentRendererContext);
+          //   (nodeProps.node as RegisterNodeModel).anchorsContext = anchorSegmentRendererContext
+          // }
 
           const renderSlot = () => {
             return slots.default?.({
@@ -213,12 +216,13 @@ export default defineComponent({
           })
           /* 阻止滚轮事件传播   */
 
-          const getContentEl = async (e) => {
+          const getContentEl = async () => {
             await nextTick() // 等待 DOM 更新
-            const el = e.el as HTMLDivElement
+            const el = containerRef.value as HTMLDivElement
             if (!el) {
               return
             }
+
             const content = el.closest('.lf-node-content')
             if (!content) {
               return
@@ -233,14 +237,18 @@ export default defineComponent({
           })
 
           return () => (
-            <div
-              ref={setContainerRef}
-              class="vk-register-node-x"
-              {...ctx.attrs}
-            >
-              { props.contentClass && spreadToRender() }
-              { renderSlot() }
-            </div>
+            <VkAnchorSegmentRenderer>
+              <SetAnchorCtx />
+              <div
+                ref={setContainerRef}
+                class="vk-register-node-x"
+                {...ctx.attrs}
+              >
+                { props.contentClass && spreadToRender() }
+                { renderSlot() }
+              </div>
+
+            </VkAnchorSegmentRenderer>
           )
         },
       },

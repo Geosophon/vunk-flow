@@ -40,7 +40,9 @@ export default defineConfig(({ mode }) => {
     },
 
     plugins: [
-      VueDevTools(),
+      VueDevTools({
+        launchEditor: 'code-insiders',
+      }),
       vue(),
       vueJSX(),
 
