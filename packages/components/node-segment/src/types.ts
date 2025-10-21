@@ -7,6 +7,7 @@ export interface NodeSegmentAttrs {
   icon?: any
   description?: string
   properties: NormalObject
+  createProperties?: AnyFunc
 }
 
 export interface NodeSegment extends __VkSegmentRenderer.Segment {
