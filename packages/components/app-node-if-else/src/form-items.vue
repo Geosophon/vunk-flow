@@ -95,12 +95,12 @@ const conditionCols: ConditionCol[] = [
   {
     templateType: 'Component',
     is: undefined,
-    createTemplateProps ({ row, $index }) {
+    createTemplateProps ({ row }) {
       return {
         is: () => (
           <VkAnchorSegment
             class="vk-app-node-if-else-conditions__anchor"
-            id={`${node.id}-condition-${$index}`}
+            id={row.id}
             getAnchor={getAnchor}
           >
           </VkAnchorSegment>
@@ -156,8 +156,9 @@ const formItems: FormItem[] = [
     class: 'vk-app-node-if-else-conditions',
     columns: conditionCols,
     defaultItemValue () {
+ 
       return {
-        id: `${node.id}-condition-${1}`,
+        id: createUuid(),
         logical: Logical.AND,
         value: [{} as ConditionItem],
       } as Condition

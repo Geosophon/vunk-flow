@@ -216,7 +216,7 @@ export default defineComponent({
           })
           /* 阻止滚轮事件传播   */
 
-          const getContentEl = async () => {
+          const getContentEl = async (e) => {
             await nextTick() // 等待 DOM 更新
             const el = containerRef.value as HTMLDivElement
             if (!el) {
@@ -235,6 +235,20 @@ export default defineComponent({
             type: 'class',
             data: props.contentClass,
           })
+
+          return () => ( // [TODO] 只能用 div 包裹，作为 root 节点，否则会出现卸载问题 这似乎是 logicflow 的问题
+             <div
+                ref={setContainerRef}
+                class="vk-register-node-x"
+                {...ctx.attrs}
+              >
+                <VkAnchorSegmentRenderer>
+                    <SetAnchorCtx />
+                    { props.contentClass && spreadToRender() }
+                    { renderSlot() }
+                </VkAnchorSegmentRenderer>
+              </div>
+          )
 
           return () => (
             <VkAnchorSegmentRenderer>

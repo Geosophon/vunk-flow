@@ -25,6 +25,7 @@ export interface LogicFlowEvents {
   'graph:resize': EventArgs['graph:resize']
   'graph:transform': EventArgs['graph:transform']
   'graph:rendered': EventArgs['graph:rendered']
+  'node:properties-change': EventArgs['node:properties-change']
 }
 
 export type LogicFlowEmitter = Emitter<LogicFlowEvents & {
