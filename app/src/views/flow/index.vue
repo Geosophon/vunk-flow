@@ -15,13 +15,13 @@ const formsDef = useDeferred<__VkAppFlow.FormsRef>()
 const lfDef = useDeferred<LogicFlow>()
 const fitView = { horizontalOffset: 200, verticalOffset: 200 }
 
-// const defaultData: LogicFlow.GraphConfigData = {
-//   nodes: [
-//     VkAppNodeUserUploadConst.defaultNode,
-//     VkAppNodeIfElseConst.defaultNode,
-//   ],
-// }
-const defaultData: LogicFlow.GraphConfigData = test_image
+const defaultData: LogicFlow.GraphConfigData = {
+  nodes: [
+    VkAppNodeUserUploadConst.defaultNode,
+    VkAppNodeIfElseConst.defaultNode,
+  ],
+}
+// const defaultData: LogicFlow.GraphConfigData = test_image
 function handleSave () {
   formsDef.value.validate()
     .then(() => {

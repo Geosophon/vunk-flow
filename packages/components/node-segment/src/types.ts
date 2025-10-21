@@ -4,6 +4,7 @@ import type { AnyFunc, NormalObject } from '@vunk/shared'
 export interface NodeSegmentAttrs {
   value: string
   label: string
+  icon?: any
   description?: string
   properties: NormalObject
 }
