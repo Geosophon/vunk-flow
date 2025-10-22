@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { AiChatNodeProperties } from './types'
+import type { NodeProperties } from './types'
 import { FieldType, VkAppNode } from '@vunk-flow/components/app-node'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 // import { props as dProps, emits } from './ctx'
@@ -11,7 +11,7 @@ defineOptions({
 // const props = defineProps(dProps)
 // const emit = defineEmits(emits)
 
-const properties: AiChatNodeProperties = {
+const properties: NodeProperties = {
   collapsed: false,
   label: 'AI 对话',
   input: [],

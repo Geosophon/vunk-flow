@@ -1,7 +1,7 @@
-import type { NodeProperties } from '@vunk-flow/shared'
+import type { __VkAppNode } from '@vunk-flow/components/app-node'
 import type { NormalObject } from '@vunk/shared'
 
-export interface AiChatNodeProperties extends NodeProperties {
+export interface NodeProperties extends __VkAppNode.NodeProperties {
   prompt: string
 
   // 系统提示词

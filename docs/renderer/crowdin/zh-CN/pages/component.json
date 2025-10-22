@@ -13,6 +13,10 @@
       {
         "link": "/app-node-user-upload",
         "text": "AppNodeUserUpload"
+      },
+      {
+        "link": "/app-node-image-understanding",
+        "text": "AppNodeImageUnderstanding"
       }
     ]
   },
