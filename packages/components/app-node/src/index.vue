@@ -1,7 +1,9 @@
 <script lang="ts" setup>
+import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
+import { VkNodeSegmentView } from '@vunk-flow/components/node-segment'
 import { VkWidgetMore } from '@vunk-flow/components/widget-more'
 import { setData } from '@vunk/core'
 import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
@@ -11,8 +13,12 @@ import { props as dProps } from './ctx'
 defineOptions({
   name: 'VkAppNode',
 })
-defineProps(dProps)
+const props = defineProps(dProps)
 // const emit = defineEmits(emits)
+
+function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
+  return items.find(i => i.attrs.value === props.type)?.slots?.icon
+}
 </script>
 
 <template>
@@ -41,6 +47,18 @@ defineProps(dProps)
           @update:model-value="properties.collapsed = !$event"
         >
           <slot></slot>
+
+          <template #header__icon>
+            <slot name="icon">
+              <VkNodeSegmentView>
+                <template #default="{ items }">
+                  <component
+                    :is="getCurrentIcon(items)"
+                  ></component>
+                </template>
+              </VkNodeSegmentView>
+            </slot>
+          </template>
 
           <template #header__trailing>
             <VkWidgetMore></VkWidgetMore>

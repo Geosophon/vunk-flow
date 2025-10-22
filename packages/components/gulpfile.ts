@@ -29,6 +29,21 @@ export default parallel(
         rollupRaw(),
         ...createTsPlugins(),
         ...createVuePlugins(),
+
+        // 图片转 base64
+        {
+          name: 'image-to-base64',
+          load (id) {
+            if (/\.(?:png|jpg|jpeg|gif|svg)$/.test(id)) {
+              const data = fs.readFileSync(id)
+              const base64 = data.toString('base64')
+              const ext = path.extname(id).slice(1)
+              return `export default "data:image/${ext};base64,${base64}"`
+            }
+            return null
+          },
+        },
+
       ],
     })
   }),

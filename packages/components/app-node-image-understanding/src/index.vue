@@ -28,7 +28,8 @@ const properties: NodeProperties = cloneDeep(defaultNode.properties)
     value="VkAppNodeImageUnderstanding"
     description="使用 AI 模型理解和分析图片内容"
     :properties="properties"
-  ></VkNodeSegment>
+  >
+  </VkNodeSegment>
 </template>
 
 <style>

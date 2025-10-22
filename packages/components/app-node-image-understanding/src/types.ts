@@ -3,8 +3,8 @@ import type { NormalObject } from '@vunk/shared'
 
 export interface NodeProperties extends __VkAppNode.NodeProperties {
 
-  // 选择图片
-  image: string
+  // 选择图片, 引用类型
+  image: string[]
 
   // 用户输入的提示词
   prompt: string

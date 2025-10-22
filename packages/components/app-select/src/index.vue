@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import type { ElSelect } from 'element-plus'
 import { useLogicFlowEmitter } from '@vunk-flow/composables'
 import { VkfSelect } from '@vunk/form/components/select'
 import { ref } from 'vue'
@@ -11,7 +10,7 @@ defineOptions({
 })
 const props = defineProps(dProps)
 
-const selectRef = ref<InstanceType<typeof ElSelect>>()
+const selectRef = ref()
 const selectResolve = e => selectRef.value = e
 
 const { emitterOn } = useLogicFlowEmitter()
