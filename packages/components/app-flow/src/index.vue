@@ -31,6 +31,7 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
   <VkfTemplateInstancesProvider>
     <!-- 表单模板 -->
     <VkAppFormTemplates></VkAppFormTemplates>
+    <slot name="form"></slot>
 
     <VkfFormsProvider>
       <VkLogicFlow

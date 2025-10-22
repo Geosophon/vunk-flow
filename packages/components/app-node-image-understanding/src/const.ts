@@ -16,6 +16,6 @@ export const defaultNode: Node<NodeProperties> = {
       { prop: 'result', label: '图片理解结果', type: FieldType.String },
     ],
     collapsed: false,
-    label: '开始解析',
+    label: '图片理解',
   },
 }
