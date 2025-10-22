@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import type { __VkAppFormTemplates } from '@vunk-flow/components/app-form-templates'
-import type { AiChatNodeProperties } from './types'
+import type { NodeProperties } from './types'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 
-type FormItem = __VkAppFormTemplates.FormItem<keyof AiChatNodeProperties>
+type FormItem = __VkAppFormTemplates.FormItem<keyof NodeProperties>
 
 const formItems: FormItem[] = [
 

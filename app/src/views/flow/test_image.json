@@ -1,193 +1,123 @@
 {
-  "nodes": [
-    {
-      "id": "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
-      "type": "VkAppNodeUserUpload",
-      "x": -1016.7490101003773,
-      "y": 427.06204507418306,
-      "properties": {
-        "input": [],
-        "output": [
-          {
-            "label": "资源类型",
-            "type": "String",
-            "prop": "source_type",
-            "description": "111"
-          },
-          {
-            "label": "文件名称",
-            "type": "String",
-            "prop": "file_name"
-          },
-          {
-            "label": "文件大小",
-            "type": "Number",
-            "prop": "file_size"
-          },
-          {
-            "label": "文件地址",
-            "type": "String",
-            "prop": "file_url"
-          }
-        ],
-        "accept": [],
-        "collapsed": false,
-        "label": "开始解析",
-        "width": 500,
-        "height": 468.328125
-      }
-    },
-    {
-      "id": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
-      "type": "VkAppNodeIfElse",
-      "x": -246.55265253935823,
-      "y": -111.73134684018001,
-      "properties": {
-        "input": [],
-        "output": [
-          {
-            "label": "分支名称",
-            "prop": "branch_name",
-            "type": "String"
-          }
-        ],
-        "conditions": [
-          {
-            "id": "1f339bdc-b030-4a21-aaff-b3e21fc7710e",
-            "logical": "AND",
-            "value": [
-              {
-                "reference": [
-                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
-                  "source_type"
-                ],
-                "operator": "EQUAL",
-                "value": "document"
-              }
-            ]
-          }
-        ],
-        "collapsed": false,
-        "label": "判断器",
-        "width": 650,
-        "height": 419.953125
-      }
-    },
-    {
-      "id": "a2c71a30-a7ee-4e3f-8f11-8a331938126c",
-      "type": "VkAppNodeIfElse",
-      "x": 621.6723286474186,
-      "y": -244.9012216940949,
-      "properties": {
-        "input": [],
-        "output": [
-          {
-            "label": "分支名称",
-            "prop": "branch_name",
-            "type": "String"
-          }
-        ],
-        "conditions": [
-          {
-            "id": "bb94aeed-9861-4f6f-a6fa-a7701b7a83c0",
-            "logical": "AND",
-            "value": [
-              {
-                "reference": [
-                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
-                  "file_name"
-                ],
-                "operator": "ENDS_WITH",
-                "value": "jpg"
-              },
-              {
-                "reference": [
-                  "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
-                  "file_name"
-                ],
-                "operator": "ENDS_WITH",
-                "value": "png"
-              }
-            ]
-          }
-        ],
-        "collapsed": false,
-        "label": "判断器",
-        "width": 650,
-        "height": 468.84375
-      }
-    }
-  ],
-  "edges": [
-    {
-      "id": "219f6128-e61d-4e5d-bdfe-6233671aadba",
-      "type": "VkEdgeMaxkb",
-      "properties": {},
-      "sourceNodeId": "1cc3092f-d840-45d4-a71a-7db8d0c261b2",
-      "targetNodeId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
-      "sourceAnchorId": "1cc3092f-d840-45d4-a71a-7db8d0c261b2-right",
-      "targetAnchorId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe-left",
-      "startPoint": {
-        "x": -766.7490101003773,
-        "y": 427.06204507418306
-      },
-      "endPoint": {
-        "x": -571.5526525393582,
-        "y": -111.73134684018001
-      },
-      "pointsList": [
+    "nodes": [
         {
-          "x": -766.7490101003773,
-          "y": 427.06204507418306
+            "id": "8d022a76-aefd-4096-9af1-debad581e0fd",
+            "type": "VkAppNodeUserUpload",
+            "x": -878.1250233018355,
+            "y": 65.89812414782034,
+            "properties": {
+                "input": [],
+                "output": [
+                    {
+                        "label": "当前时间",
+                        "type": "String",
+                        "prop": "time"
+                    },
+                    {
+                        "label": "资源地址",
+                        "type": "String",
+                        "prop": "url"
+                    },
+                    {
+                        "label": "资源名称",
+                        "type": "String",
+                        "prop": "name"
+                    },
+                    {
+                        "label": "文件大小",
+                        "type": "Number",
+                        "prop": "size"
+                    }
+                ],
+                "source_type": "document",
+                "allow_archive_upload": false,
+                "accept": [],
+                "collapsed": false,
+                "label": "开始解析",
+                "width": 496,
+                "height": 630.59375
+            }
         },
         {
-          "x": -666.7490101003773,
-          "y": 427.06204507418306
-        },
-        {
-          "x": -671.5526525393582,
-          "y": -111.73134684018001
-        },
-        {
-          "x": -571.5526525393582,
-          "y": -111.73134684018001
+            "id": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf",
+            "type": "VkAppNodeIfElse",
+            "x": -80.89081066122512,
+            "y": -128.50249230615879,
+            "properties": {
+                "input": [],
+                "output": [
+                    {
+                        "label": "分支名称",
+                        "prop": "branch_name",
+                        "type": "String"
+                    }
+                ],
+                "conditions": [
+                    {
+                        "id": "a95bc0a7-a555-4219-b13e-5151b366e20f",
+                        "logical": "OR",
+                        "value": [
+                            {
+                                "reference": [
+                                    "8d022a76-aefd-4096-9af1-debad581e0fd",
+                                    "name"
+                                ],
+                                "operator": "ENDS_WITH",
+                                "value": "png"
+                            },
+                            {
+                                "reference": [
+                                    "8d022a76-aefd-4096-9af1-debad581e0fd",
+                                    "name"
+                                ],
+                                "operator": "ENDS_WITH",
+                                "value": "jpg"
+                            }
+                        ]
+                    }
+                ],
+                "collapsed": false,
+                "label": "判断器",
+                "width": 650,
+                "height": 468.9375
+            }
         }
-      ]
-    },
-    {
-      "id": "19076843-7b62-4f3f-9a16-fe243901982e",
-      "type": "VkEdgeMaxkb",
-      "properties": {},
-      "sourceNodeId": "4a133449-3d35-4ac6-83b9-bc63cfe5cdfe",
-      "targetNodeId": "a2c71a30-a7ee-4e3f-8f11-8a331938126c",
-      "sourceAnchorId": "1f339bdc-b030-4a21-aaff-b3e21fc7710e",
-      "targetAnchorId": "a2c71a30-a7ee-4e3f-8f11-8a331938126c-left",
-      "startPoint": {
-        "x": 78.44734746064177,
-        "y": -167.37550424984795
-      },
-      "endPoint": {
-        "x": 296.67232864741857,
-        "y": -244.9012216940949
-      },
-      "pointsList": [
+    ],
+    "edges": [
         {
-          "x": 78.44734746064177,
-          "y": -167.37550424984795
-        },
-        {
-          "x": 178.44734746064177,
-          "y": -167.37550424984795
-        },
-        {
-          "x": 196.67232864741857,
-          "y": -244.9012216940949
-        },
-        {
-          "x": 296.67232864741857,
-          "y": -244.9012216940949
+            "id": "a4f0b61d-f361-45a6-b18a-71fb38c5473a",
+            "type": "VkEdgeMaxkb",
+            "properties": {},
+            "sourceNodeId": "8d022a76-aefd-4096-9af1-debad581e0fd",
+            "targetNodeId": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf",
+            "sourceAnchorId": "8d022a76-aefd-4096-9af1-debad581e0fd-right",
+            "targetAnchorId": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf-left",
+            "startPoint": {
+                "x": -630.1250233018355,
+                "y": 65.89812414782034
+            },
+            "endPoint": {
+                "x": -405.8908106612254,
+                "y": -128.50249230615879
+            },
+            "pointsList": [
+                {
+                    "x": -630.1250233018355,
+                    "y": 65.89812414782034
+                },
+                {
+                    "x": -530.1250233018355,
+                    "y": 65.89812414782034
+                },
+                {
+                    "x": -505.8908106612254,
+                    "y": -128.50249230615879
+                },
+                {
+                    "x": -405.8908106612254,
+                    "y": -128.50249230615879
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
