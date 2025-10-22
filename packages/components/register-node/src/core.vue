@@ -164,8 +164,29 @@ export default defineComponent({
           })
 
           /* 阻止 drag */
+          const resolveEventPath = (event: MouseEvent) => {
+            if (typeof event.composedPath === 'function') {
+              return event.composedPath()
+            }
+            const fallback: EventTarget[] = []
+            let current: EventTarget | null = event.target as EventTarget | null
+            while (current) {
+              fallback.push(current)
+              if (current instanceof HTMLElement && current.parentElement) {
+                current = current.parentElement
+                continue
+              }
+              if (current instanceof ShadowRoot && current.host) {
+                current = current.host
+                continue
+              }
+              current = (current as Node).parentNode
+            }
+            fallback.push(window)
+            return fallback
+          }
           const stopMousedown = (e: MouseEvent) => {
-            const path = e.composedPath()
+            const path = resolveEventPath(e)
             for (const item of path) {
               if (
                 item instanceof HTMLElement
@@ -216,7 +237,7 @@ export default defineComponent({
           })
           /* 阻止滚轮事件传播   */
 
-          const getContentEl = async (e) => {
+          const getContentEl = async (_event) => {
             await nextTick() // 等待 DOM 更新
             const el = containerRef.value as HTMLDivElement
             if (!el) {
@@ -237,17 +258,17 @@ export default defineComponent({
           })
 
           return () => ( // [TODO] 只能用 div 包裹，作为 root 节点，否则会出现卸载问题 这似乎是 logicflow 的问题
-             <div
-                ref={setContainerRef}
-                class="vk-register-node-x"
-                {...ctx.attrs}
-              >
-                <VkAnchorSegmentRenderer>
-                    <SetAnchorCtx />
-                    { props.contentClass && spreadToRender() }
-                    { renderSlot() }
-                </VkAnchorSegmentRenderer>
-              </div>
+            <div
+              ref={setContainerRef}
+              class="vk-register-node-x"
+              {...ctx.attrs}
+            >
+              <VkAnchorSegmentRenderer>
+                <SetAnchorCtx />
+                { props.contentClass && spreadToRender() }
+                { renderSlot() }
+              </VkAnchorSegmentRenderer>
+            </div>
           )
 
           return () => (
