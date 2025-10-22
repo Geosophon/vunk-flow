@@ -56,6 +56,8 @@ function expandRender () {
                 :is="expandRender"
               ></component>
             </slot>
+
+            <slot name="header__icon"></slot>
           </div>
 
           <VkfEditableText

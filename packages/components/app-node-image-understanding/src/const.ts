@@ -7,7 +7,7 @@ export const defaultNode: Node<NodeProperties> = {
   y: 500,
   properties: {
     input: [],
-    image: '',
+    image: [],
     prompt: '',
     system: '',
     modelId: '',

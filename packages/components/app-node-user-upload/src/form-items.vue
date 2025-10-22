@@ -17,7 +17,12 @@ const formItems: FormItem[] = [
     prop: 'source_type',
     label: '上传类型',
     templateType: 'VkfRadio',
-    options: sourceTypeOptions,
+    options: sourceTypeOptions.map((item) => {
+      return {
+        label: item.label,
+        value: item.value,
+      }
+    }),
     type: 'radio' as never,
     defaultModelValue: 'document',
     onChange: setOutput,

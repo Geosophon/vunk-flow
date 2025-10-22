@@ -1,5 +1,7 @@
 <script lang="ts" setup>
+import { WindPower } from '@element-plus/icons-vue'
 import { VkAppNode } from '@vunk-flow/components/app-node'
+import VkAvatar from '@vunk/plus/components/avatar'
 import { props as dProps, emits } from './ctx'
 import FormItems from './form-items.vue'
 
@@ -17,6 +19,12 @@ const emit = defineEmits(emits)
     body-gap="var(--gap-m)"
     class="app-node-user-upload"
   >
+    <template #icon>
+      <VkAvatar
+        :icon="WindPower"
+      ></VkAvatar>
+    </template>
+
     <FormItems></FormItems>
   </VkAppNode>
 </template>
