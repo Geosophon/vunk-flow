@@ -67,18 +67,16 @@ function handleNodeMousedown (
     class="vk-menu-node-item"
     @mousedown.stop="handleNodeMousedown(attrs, $event)"
   >
-    <component
-      :is="slots.icon" v-if="slots.icon"
-    ></component>
-    <VkAvatar
-      v-else
-      :icon="attrs.icon || ChromeFilled"
-      class="vk-menu-node-item-avatar"
-      :size="50"
-      :style="{
-        fontSize: '30px',
-      }"
-    ></VkAvatar>
+    <div class="vk-menu-node-item__icon">
+      <component
+        :is="slots.icon" v-if="slots.icon"
+      ></component>
+      <VkAvatar
+        v-else
+        :icon="attrs.icon || ChromeFilled"
+        class="vk-menu-node-item-avatar"
+      ></VkAvatar>
+    </div>
 
     <div
       class="vk-menu-node-item-text"
@@ -98,6 +96,14 @@ function handleNodeMousedown (
 </template>
 
 <style>
+.vk-menu-node-item__icon{
+  padding: 5px;
+}
+.vk-menu-node-item .el-avatar{
+  --el-avatar-size: 40px;
+  --el-avatar-icon-size: 30px;
+}
+
 .vk-menu-node-item{
   display: flex;
   align-items: center;
