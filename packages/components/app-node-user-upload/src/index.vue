@@ -18,11 +18,15 @@ const emit = defineEmits(emits)
     :anchors="['right']"
     body-gap="var(--gap-m)"
     class="app-node-user-upload"
+    :label-readonly="true"
   >
     <template #icon>
       <VkAvatar
         :icon="WindPower"
       ></VkAvatar>
+    </template>
+    <template #trailing>
+      <span></span>
     </template>
 
     <FormItems></FormItems>

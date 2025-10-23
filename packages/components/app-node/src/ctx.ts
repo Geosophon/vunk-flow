@@ -41,6 +41,10 @@ export const props = {
     type: String,
   },
 
+  labelReadonly: {
+    type: Boolean,
+    default: false,
+  },
 }
 
 export const emits = {
