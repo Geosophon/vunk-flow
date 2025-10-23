@@ -42,6 +42,7 @@ function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
           :class="collapseClass"
           :title-props="{
             prop: 'label',
+            readonly: labelReadonly,
           }"
           :gap="bodyGap"
           @update:model-value="properties.collapsed = !$event"
@@ -61,8 +62,11 @@ function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
           </template>
 
           <template #header__trailing>
-            <VkWidgetMore></VkWidgetMore>
+            <slot name="trailing">
+              <VkWidgetMore></VkWidgetMore>
+            </slot>
           </template>
+
           <template v-if="properties.output.length" #footer>
             <VkAppOutputs
               class="vk-app-node-outputs"
