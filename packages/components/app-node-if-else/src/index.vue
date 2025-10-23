@@ -2,6 +2,7 @@
 import { SwitchFilled } from '@element-plus/icons-vue'
 import { VkAppNode } from '@vunk-flow/components/app-node'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { VkConditionAvatar } from '@vunk-flow/icons/condition'
 import { createDefaultNode } from './const'
 // import { props as dProps, emits } from './ctx'
 import FormItems from './form-items.vue'
@@ -30,6 +31,11 @@ function createProperties () {
     description="条件判断"
     :properties="createProperties"
   >
+    <template #icon>
+      <VkConditionAvatar
+        background="var(--el-color-primary)"
+      ></VkConditionAvatar>
+    </template>
   </VkNodeSegment>
 </template>
 

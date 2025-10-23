@@ -56,7 +56,6 @@ function handleCommand (command: string) {
     @command="handleCommand"
   >
     <VkAvatar
-
       :icon="More"
       class="vk-widget-more"
     />
