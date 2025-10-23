@@ -37,7 +37,7 @@
     "@vunk-flow/icons": "workspace:*",
     "@vunk-flow/shared": "workspace:*",
     "@vunk-flow/stores": "workspace:*",
-    "@vunk/core": "1.6.5",
+    "@vunk/core": "1.6.6",
     "@vunk/flow": "workspace:*",
     "@vunk/form": "2.15.0",
     "@vunk/plus": "^1.6.9",

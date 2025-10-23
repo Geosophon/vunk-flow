@@ -17,6 +17,10 @@
       {
         "link": "/app-node-image-understanding",
         "text": "AppNodeImageUnderstanding"
+      },
+      {
+        "link": "/app-node-loop",
+        "text": "AppNodeLoop"
       }
     ]
   },
