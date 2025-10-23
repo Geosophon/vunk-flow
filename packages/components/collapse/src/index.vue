@@ -56,20 +56,21 @@ function expandRender () {
                 :is="expandRender"
               ></component>
             </slot>
-
-            <slot name="header__icon"></slot>
           </div>
 
-          <VkfEditableText
-            v-model="title"
-            class="vk-collapse-header__title"
-            v-bind="titleProps"
-            :text-props="{
-              placement: 'top',
-              truncated: true,
-            }"
-          >
-          </VkfEditableText>
+          <div class="vk-collapse-header__title">
+            <slot name="header__icon"></slot>
+            <VkfEditableText
+              v-model="title"
+              class="vk-collapse-header__title-text"
+              v-bind="titleProps"
+              :text-props="{
+                placement: 'top',
+                truncated: true,
+              }"
+            >
+            </VkfEditableText>
+          </div>
 
           <div class="vk-collapse-header__trailing">
             <slot
@@ -128,12 +129,20 @@ function expandRender () {
   align-items: center;
   justify-content: center;
 }
+
 .vk-collapse-header__title {
   overflow: hidden;
   font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+.vk-collapse-header__title-text{
+  flex: 1;
+  overflow: hidden;
 }
 
-.vk-collapse-header__trailing {
+.vk-collapse-header__title > * + * {
+  margin-left: var(--gap-s, 4px);
 
 }
 </style>
