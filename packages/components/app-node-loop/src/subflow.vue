@@ -7,6 +7,7 @@ import { VkEdgeMaxkb } from '@vunk-flow/components/edge-maxkb'
 
 import { useLogicFlow, VkLogicFlow } from '@vunk-flow/components/logic-flow'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
+import { VkMenuSingletonRenderer } from '@vunk-flow/components/menu-singleton'
 import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
 import { useNodeModel, useNodeProperties } from '@vunk-flow/composables'
 import { Dagre } from '@vunk-flow/shared/plugins'
@@ -81,13 +82,18 @@ const flowOptions: __VkLogicFlow.DefaultOptions = {
     <VkLogicFlow
       class="register-loop-node__flow"
       :default-options="flowOptions"
-
+      :default-edge-type="VkEdgeMaxkb.name"
       @mousedown.stop
       @load="handleLoad"
     >
       <VkEdgeMaxkb></VkEdgeMaxkb>
       <VkNodeSegmentRenderer>
-        <slot></slot>
+        <VkMenuSingletonRenderer>
+          <template #menu="e">
+            <slot name="menu" v-bind="e" />
+          </template>
+          <slot></slot>
+        </VkMenuSingletonRenderer>
       </VkNodeSegmentRenderer>
 
       <VkLogicFlowRender

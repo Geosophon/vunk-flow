@@ -51,6 +51,12 @@ const defaultData: LogicFlow.GraphConfigData = {
         <template #flow>
           <VkAppNodeImageUnderstanding />
         </template>
+        <template #menu="{ anchor, node }">
+          <VkAppMenu
+            :anchor="anchor"
+            :node="node"
+          ></VkAppMenu>
+        </template>
       </VkAppNodeLoop>
 
       <VkLogicFlowRender

@@ -26,15 +26,16 @@ const emit = defineEmits(emits)
     :create-model="createModel"
   >
     <template #default="{ properties }">
-      <!-- <VkNodeSegmentRenderer> -->
       <Core
         :type="type"
         :data="properties"
         @set-data="setData(properties, $event)"
       >
         <slot name="flow"></slot>
+        <template #menu="e">
+          <slot name="menu" v-bind="e" />
+        </template>
       </Core>
-      <!-- </VkNodeSegmentRenderer> -->
     </template>
     <template #anchor_pane="paneProps">
       <VkMenuSingletonTemplate
