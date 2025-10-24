@@ -8,11 +8,9 @@ import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkNodeSegmentView } from '@vunk-flow/components/node-segment'
 import { VkWidgetMore } from '@vunk-flow/components/widget-more'
 import { useLogicFlow, useNodeModel } from '@vunk-flow/composables'
-import { setData } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
 import { VkAvatar } from '@vunk/plus/components/avatar'
-import { ElButton } from 'element-plus'
-import { nextTick, ref, watchEffect } from 'vue'
+import { ref, watchEffect } from 'vue'
 import Subflow from './subflow.vue'
 
 const props = defineProps({
@@ -49,7 +47,6 @@ watchEffect(() => {
 })
 
 function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
-  console.log('items', items)
   return items.find(i => i.attrs.value === props.type)?.slots?.icon
 }
 </script>
@@ -104,6 +101,9 @@ function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
           :full="isFull"
           @load="(e) => lfDef.resolve(e.lf)"
         >
+          <template #menu="e">
+            <slot name="menu" v-bind="e" />
+          </template>
           <slot></slot>
         </Subflow>
       </VkCollapse>
