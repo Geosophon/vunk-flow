@@ -1,7 +1,11 @@
 <script lang="ts" setup>
+import { VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
-import { VkNodeSegmentRenderer } from '@vunk-flow/components/node-segment'
+import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { VkLoopAvatar } from '@vunk-flow/icons/loop'
 import { setData } from '@vunk/core'
+import { defaultProperties } from './const'
+import Core from './core.vue'
 import { createModel } from './createModel'
 import { props as dProps, emits } from './ctx'
 
@@ -22,17 +26,41 @@ const emit = defineEmits(emits)
     :create-model="createModel"
   >
     <template #default="{ properties }">
-      <VkNodeSegmentRenderer>
-        <Core
-          :data="properties"
-          @set-data="setData(properties, $event)"
-        >
-          <slot name="flow"></slot>
-        </Core>
-      </VkNodeSegmentRenderer>
+      <!-- <VkNodeSegmentRenderer> -->
+      <Core
+        :type="type"
+        :data="properties"
+        @set-data="setData(properties, $event)"
+      >
+        <slot name="flow"></slot>
+      </Core>
+      <!-- </VkNodeSegmentRenderer> -->
     </template>
-    <template #anchor_pane>
-      <NodeMenu />
+    <template #anchor_pane="paneProps">
+      <VkMenuSingletonTemplate
+        v-bind="paneProps"
+      ></VkMenuSingletonTemplate>
     </template>
   </VkNodeDefault>
+
+  <VkNodeSegment
+    label="循环"
+    :value="type"
+    :propertites="{ ...defaultProperties }"
+  >
+    <template #icon>
+      <VkLoopAvatar
+        background="var(--el-color-primary)"
+        color="#fff"
+      ></VkLoopAvatar>
+    </template>
+  </VkNodeSegment>
 </template>
+
+<style>
+/* [TODO] 为什么嵌套节点的 w h 计算不正确 */
+.register-loop-node .vk-resizable > .vk-logic-flow .lf-graph {
+  width: 100%!important;
+  height: 100%!important;
+}
+</style>
