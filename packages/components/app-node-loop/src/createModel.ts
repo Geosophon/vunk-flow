@@ -14,14 +14,25 @@ export function createModel (): typeof RegisterNodeModel {
       }
     }
 
+    parserLabel (label: string): [string, number] {
+      let currentName = [label, 0] as [string, number]
+      // 使用正则分割 props.label 用数组 [name, number] 形式存储
+      const reg = /(.*?)(\d+)$/
+      const match = label.match(reg)
+      if (match) {
+        currentName = [match[1], Number.parseInt(match[2])]
+      }
+      return currentName
+    }
+
     getNodesName (num: number) {
       const number = num
       const props = this.getProperties() as NormalObject
-      const name = props.stepName + number
+      const name = this.parserLabel(props.label)[0] + number
 
-      if (!this.graphModel.nodes?.some(node => node.properties.stepName === name.trim())) {
+      if (!this.graphModel.nodes?.some(node => node.properties.label === name.trim())) {
         // props.model.properties.stepName = name
-        this.setProperty('stepName', name)
+        this.setProperty('label', name)
       }
       else {
         this.getNodesName(number + 1)

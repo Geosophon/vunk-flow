@@ -270,21 +270,6 @@ export default defineComponent({
               </VkAnchorSegmentRenderer>
             </div>
           )
-
-          return () => (
-            <VkAnchorSegmentRenderer>
-              <SetAnchorCtx />
-              <div
-                ref={setContainerRef}
-                class="vk-register-node-x"
-                {...ctx.attrs}
-              >
-                { props.contentClass && spreadToRender() }
-                { renderSlot() }
-              </div>
-
-            </VkAnchorSegmentRenderer>
-          )
         },
       },
       model: RegisterVueNodeModel,
