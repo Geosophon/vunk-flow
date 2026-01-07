@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useLogicFlow } from '@vunk-flow/composables'
 import { isEmptyObject } from '@vunk/shared/object'
-import { watch, watchEffect } from 'vue'
+import { nextTick, watch, watchEffect } from 'vue'
 import { props as dProps } from './ctx'
 
 defineOptions({
@@ -19,7 +19,9 @@ watchEffect(() => {
     await props.fitViewAwait()
     fitView()
   })
-  lf.render(props.modelValue)
+  nextTick(() => {
+    lf.render(props.modelValue)
+  })
 })
 
 watch(() => props.fitView, (v) => {
