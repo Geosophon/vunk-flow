@@ -5,3 +5,4 @@ docs/public/Esri
 .pnpm-store
 *.tar
 
+.dev
