@@ -2,7 +2,7 @@
 import type { Model } from '@logicflow/core'
 import type { Node } from '@vunk-flow/shared'
 import type { PropType } from 'vue'
-import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
+import { GlobalRendererTemplate } from './core'
 
 defineProps({
   visible: {
@@ -38,7 +38,7 @@ defineProps({
 </script>
 
 <template>
-  <VkGlobalRendererTemplate
+  <GlobalRendererTemplate
     :active="visible"
     :data="{
       to: el,
@@ -46,5 +46,5 @@ defineProps({
       node,
       anchor,
     }"
-  ></VkGlobalRendererTemplate>
+  ></GlobalRendererTemplate>
 </template>

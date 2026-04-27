@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-import { VkGlobalRenderer } from '@vunk/core/components/global-renderer'
+import { GlobalRenderer } from './core'
 </script>
 
 <template>
-  <VkGlobalRenderer>
+  <GlobalRenderer>
     <!-- 将 menu 设置为单例  -->
     <template #preset="menuProps">
       <div v-show="false">
@@ -22,5 +22,5 @@ import { VkGlobalRenderer } from '@vunk/core/components/global-renderer'
     </template>
 
     <slot></slot>
-  </VkGlobalRenderer>
+  </GlobalRenderer>
 </template>

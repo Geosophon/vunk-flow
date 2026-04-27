@@ -7,6 +7,7 @@ import { VkAppNodeImageUnderstanding, VkAppNodeImageUnderstandingConst } from '@
 import { VkAppNodeLoop } from '@vunk-flow/components/app-node-loop'
 import { VkAppNodeUserUpload, VkAppNodeUserUploadConst } from '@vunk-flow/components/app-node-user-upload'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
+import Test from './test.vue'
 
 const defaultData: LogicFlow.GraphConfigData = {
   edges: [],
@@ -16,27 +17,28 @@ const defaultData: LogicFlow.GraphConfigData = {
       x: 200,
       y: 200,
     },
-    {
-      type: 'VkAppNodeLoop',
-      x: 600,
-      y: 200,
-      properties: {
-        collapsed: false,
-        label: '循环处理图像',
-        flow: {
-          nodes: [
-            {
-              ...VkAppNodeImageUnderstandingConst.defaultNode,
-              x: 300,
-              y: 200,
-            },
-          ],
-          edges: [],
-        },
-        input: [],
-        output: [],
-      } as __VkAppNodeLoop.NodeProperties,
-    },
+    // {
+    //   type: 'VkAppNodeLoop',
+    //   x: 600,
+    //   y: 200,
+    //   properties: {
+    //     collapsed: false,
+    //     label: '循环处理图像',
+    //     flow: {
+    //       nodes: [
+
+    //         {
+    //           ...VkAppNodeUserUploadConst.defaultNode,
+    //           x: 200,
+    //           y: 200,
+    //         },
+    //       ],
+    //       edges: [],
+    //     },
+    //     input: [],
+    //     output: [],
+    //   } as __VkAppNodeLoop.NodeProperties,
+    // },
   ],
 }
 </script>
@@ -46,23 +48,12 @@ const defaultData: LogicFlow.GraphConfigData = {
     <VkAppFlow>
       <VkAppNodeUserUpload />
       <VkAppNodeImageUnderstanding />
-
-      <VkAppNodeLoop>
+      <!-- <VkAppNodeLoop>
         <template #flow>
           <VkAppNodeImageUnderstanding />
+          <VkAppNodeUserUpload />
         </template>
-        <template #menu="{ anchor, node }">
-          <VkAppMenu
-            :anchor="anchor"
-            :node="node"
-          ></VkAppMenu>
-        </template>
-      </VkAppNodeLoop>
-
-      <VkLogicFlowRender
-        :model-value="defaultData"
-        :fit-view="false"
-      ></VkLogicFlowRender>
+      </VkAppNodeLoop> -->
 
       <template #menu="{ anchor, node }">
         <VkAppMenu
@@ -70,6 +61,11 @@ const defaultData: LogicFlow.GraphConfigData = {
           :node="node"
         ></VkAppMenu>
       </template>
+
+      <VkLogicFlowRender
+        :model-value="defaultData"
+        :fit-view="false"
+      ></VkLogicFlowRender>
     </VkAppFlow>
   </div>
 </template>

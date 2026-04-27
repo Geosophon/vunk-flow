@@ -1,9 +1,10 @@
 <script lang="ts" setup>
-import { VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
+import { VkMenuSingletonRenderer, VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { VkLoopAvatar } from '@vunk-flow/icons/loop'
 import { setData } from '@vunk/core'
+import { cloneDeep } from 'lodash-es'
 import { defaultProperties } from './const'
 import Core from './core.vue'
 import { createModel } from './createModel'
@@ -14,6 +15,10 @@ defineOptions({
 })
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
+
+function createProperties () {
+  return cloneDeep(defaultProperties)
+}
 </script>
 
 <template>
@@ -47,7 +52,7 @@ const emit = defineEmits(emits)
   <VkNodeSegment
     label="循环"
     :value="type"
-    :propertites="{ ...defaultProperties }"
+    :properties="createProperties"
   >
     <template #icon>
       <VkLoopAvatar

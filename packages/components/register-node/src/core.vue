@@ -4,10 +4,11 @@ import type { VueNodeModel } from '@logicflow/vue-node-registry'
 import type { __VkRegisterEdge } from '@vunk-flow/components/register-edge'
 // import type { RegisterNodeModel } from './Model'
 import type { RegisterNodeComponentProps } from './types'
-import { register, vueNodesMap } from '@logicflow/vue-node-registry'
+import { getVueNodeConfig, register } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { VkAnchorSegmentRenderer } from '@vunk-flow/components/anchor-segment'
 // import { anchorSegmentInjectKey } from '@vunk-flow/components/anchor-segment'
+import { globalRendererKey } from '@vunk-flow/components/menu-singleton'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
@@ -18,8 +19,6 @@ import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provi
 import { emits, props } from './ctx'
 import SetAnchorCtx from './set-anchor-ctx.vue'
 import { initNodeModel, initNodeProperties } from './use'
-
-const globalRendererKey = 'vkGlobalRendererActiveVM'
 
 export default defineComponent({
   name: 'VkRegisterNode',
@@ -102,7 +101,7 @@ export default defineComponent({
 
           const hanldePropertiesChange:
           EventCallback<'node:properties-change'> = ({ keys, id }) => {
-            const content = vueNodesMap[nodeProps.node.type]
+            const content = getVueNodeConfig(nodeProps.node.type, nodeProps.graph)
             if (content && id === nodeProps.node.id) {
               const { effect } = content
               if (!effect || keys.some(key => effect.includes(key))) {
@@ -164,7 +163,7 @@ export default defineComponent({
           })
 
           /* 阻止 drag */
-          const resolveEventPath = (event: MouseEvent) => {
+          const resolveEventPath = (event: Event) => {
             if (typeof event.composedPath === 'function') {
               return event.composedPath()
             }
@@ -185,26 +184,27 @@ export default defineComponent({
             fallback.push(window)
             return fallback
           }
-          const stopMousedown = (e: MouseEvent) => {
-            const path = resolveEventPath(e)
-            for (const item of path) {
-              if (
-                item instanceof HTMLElement
-              ) {
-                for (const className of props.stopMousedownClass) {
-                  if (item.classList.contains(className)) {
-                    e.stopPropagation()
-                    return
-                  }
-                }
+          const isStopNodeDragTarget = (event: Event) => {
+            const path = resolveEventPath(event)
+            return path.some((item) => {
+              if (!(item instanceof HTMLElement)) {
+                return false
               }
+              return props.stopMousedownClass.some(className => item.classList.contains(className))
+            })
+          }
+          const stopNodeDrag = (e: Event) => {
+            if (isStopNodeDragTarget(e)) {
+              e.stopPropagation()
             }
           }
           onMounted(() => {
-            containerRef.value?.addEventListener('mousedown', stopMousedown)
+            containerRef.value?.addEventListener('pointerdown', stopNodeDrag)
+            containerRef.value?.addEventListener('mousedown', stopNodeDrag)
           })
           onBeforeUnmount(() => {
-            containerRef.value?.removeEventListener('mousedown', stopMousedown)
+            containerRef.value?.removeEventListener('pointerdown', stopNodeDrag)
+            containerRef.value?.removeEventListener('mousedown', stopNodeDrag)
           })
           /* 阻止 drag END */
 

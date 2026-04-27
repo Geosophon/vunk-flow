@@ -1,6 +1,6 @@
 import type { GConstructor } from '@vunk/core/shared'
 import { BezierEdge, h } from '@logicflow/core'
-import { connect, isActive, vueNodesMap } from '@logicflow/vue-node-registry'
+import { connect, getVueNodeConfig, isActive } from '@logicflow/vue-node-registry'
 import { createApp, h as vh } from 'vue'
 
 export class RegisterEdgeView extends RegisterEdgeViewMixin(BezierEdge) {
@@ -115,7 +115,12 @@ export function RegisterEdgeViewMixin<
 
       const { model, graphModel } = this.props
 
-      const { component } = vueNodesMap[model.type]
+      const nodeConfig = getVueNodeConfig(model.type, graphModel)
+      const component = nodeConfig?.component
+
+      if (!component) {
+        return
+      }
 
       if (isActive()) {
         connect(

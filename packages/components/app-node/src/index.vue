@@ -2,11 +2,12 @@
 import type { __VkNodeSegment } from '@vunk-flow/components/node-segment'
 import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
+// import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
+import { VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegmentView } from '@vunk-flow/components/node-segment'
 import { VkWidgetMore } from '@vunk-flow/components/widget-more'
 import { setData } from '@vunk/core'
-import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
 import { VkfForm } from '@vunk/form'
 import { props as dProps } from './ctx'
 
@@ -80,7 +81,7 @@ function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
 
     <template #anchor_pane="paneProps">
       <slot name="anchor_pane" v-bind="paneProps">
-        <VkGlobalRendererTemplate
+        <VkMenuSingletonTemplate
           :active="paneProps.visible"
           :data="{
             to: paneProps.el,
@@ -88,7 +89,7 @@ function getCurrentIcon (items: __VkNodeSegment.NodeSegment[]) {
             node: paneProps.node,
             anchor: paneProps.anchor,
           }"
-        ></VkGlobalRendererTemplate>
+        ></VkMenuSingletonTemplate>
       </slot>
     </template>
   </VkNodeDefault>

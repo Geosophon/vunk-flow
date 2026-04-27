@@ -2,7 +2,7 @@
 import type { BaseEdgeModel, EventCallback } from '@logicflow/core'
 import type { AnyFunc } from '@vunk/shared'
 import type { RegisterEdgeComponentProps } from './types'
-import { vueNodesMap } from '@logicflow/vue-node-registry'
+import { getVueNodeConfig } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { createPropertyProxy } from '@vunk-flow/shared/proxy'
@@ -60,7 +60,7 @@ export default defineComponent({
 
           const hanldePropertiesChange:
           EventCallback<'node:properties-change'> = ({ keys, id }) => {
-            const content = vueNodesMap[nodeProps.node.type]
+            const content = getVueNodeConfig(nodeProps.node.type, nodeProps.graph)
             if (content && id === nodeProps.node.id) {
               const { effect } = content
               if (!effect || keys.some(key => effect.includes(key))) {
