@@ -1,6 +1,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { NormalObject } from '@vunk/shared'
 import { RegisterNodeModel } from '@vunk-flow/components/register-node'
+import { defaultProperties } from './const'
 
 export function createModel (): typeof RegisterNodeModel {
   return class RegisterNodeMaxKbModel extends RegisterNodeModel {
@@ -14,11 +15,14 @@ export function createModel (): typeof RegisterNodeModel {
       }
     }
 
-    parserLabel (label: string): [string, number] {
-      let currentName = [label, 0] as [string, number]
+    parserLabel (label?: unknown): [string, number] {
+      const normalizedLabel = typeof label === 'string' && label.trim()
+        ? label
+        : defaultProperties.label
+      let currentName = [normalizedLabel, 0] as [string, number]
       // 使用正则分割 props.label 用数组 [name, number] 形式存储
       const reg = /(.*?)(\d+)$/
-      const match = label.match(reg)
+      const match = normalizedLabel.match(reg)
       if (match) {
         currentName = [match[1], Number.parseInt(match[2])]
       }
@@ -30,7 +34,7 @@ export function createModel (): typeof RegisterNodeModel {
       const props = this.getProperties() as NormalObject
       const name = this.parserLabel(props.label)[0] + number
 
-      if (!this.graphModel.nodes?.some(node => node.properties.label === name.trim())) {
+      if (!this.graphModel.nodes?.some(node => node.properties?.label === name.trim())) {
         // props.model.properties.stepName = name
         this.setProperty('label', name)
       }

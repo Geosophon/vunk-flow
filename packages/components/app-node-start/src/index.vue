@@ -39,10 +39,10 @@ defineProps(dProps)
     </template>
 
     <template #anchor_pane="{ el, visible, node, anchor }">
-      <VkGlobalRendererTemplate
+      <VkMenuSingletonTemplate
         :active="visible"
         :data="{ to: el, visible, node, anchor }"
-      ></VkGlobalRendererTemplate>
+      ></VkMenuSingletonTemplate>
     </template>
   </VkNodeDefault>
 </template>

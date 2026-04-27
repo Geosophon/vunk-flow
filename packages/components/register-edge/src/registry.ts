@@ -1,5 +1,5 @@
 import type LogicFlow from '@logicflow/core'
-import { vueNodesMap } from '@logicflow/vue-node-registry'
+import { register as registerVueNodeConfig } from '@logicflow/vue-node-registry'
 import { RegisterEdgeModel } from './Model'
 import { RegisterEdgeView } from './View'
 
@@ -22,14 +22,11 @@ export function register (config: VueEdgeConfig, lf: LogicFlow) {
   if (!type) {
     throw new Error('You should specify type in config')
   }
-  vueNodesMap[type] = {
+  registerVueNodeConfig({
+    type,
     component,
     effect,
-  }
-
-  lf.register({
-    type,
     view: CustomEdgeView || RegisterEdgeView,
     model: CustomEdgeModel || RegisterEdgeModel,
-  })
+  }, lf)
 }

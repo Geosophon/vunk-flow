@@ -43,7 +43,7 @@ export const props = {
   },
 
   /**
-   * @description 阻止某些元素的的 mousedown 冒泡，以阻止后续拖拽
+   * @description 阻止某些元素的 pointerdown/mousedown 冒泡，以阻止后续拖拽
    */
   stopMousedownClass: {
     type: Array<string>,
