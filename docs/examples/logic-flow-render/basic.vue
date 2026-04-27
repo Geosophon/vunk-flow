@@ -13,16 +13,12 @@ const renderData = {
       x: 100, // 节点形状中心在x轴位置
       y: 100, // 节点形状中心在y轴的位置
       text: 'Origin Usage-rect', // 节点文本
-      properties: { // 自定义属性，用于存储需要这个节点携带的信息，可以传入宽高以重设节点的宽高
-        width: 160,
-        height: 80,
-      },
     },
     {
       id: '50',
       type: 'circle',
-      x: 300,
-      y: 300,
+      x: 50,
+      y: -100,
       text: 'Origin Usage-circle',
       properties: {
         r: 60,
@@ -36,6 +32,7 @@ const renderData = {
       type: 'polyline', // 边类型
       sourceNodeId: '50', // 起始节点Id
       targetNodeId: '21', // 目标节点Id
+      targetAnchorId: '21-left',
     },
   ],
 }
@@ -48,11 +45,20 @@ const flowData = ref(renderData)
     <VkLogicFlow
       :default-options="{
         grid: true,
+        textEdit: false,
+        adjustEdge: false,
       }"
     >
       <VkNodeDefault
         type="node-default"
-      ></VkNodeDefault>
+        :anchors="['left']"
+      >
+        <div class="custom-node-content">
+          <div h-200px>
+            Custom Node
+          </div>
+        </div>
+      </VkNodeDefault>
       <VkLogicFlowRender
         v-model="flowData"
       ></VkLogicFlowRender>

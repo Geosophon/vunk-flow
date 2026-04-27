@@ -94,4 +94,8 @@ const getAnchor: GetDefaultAnchor = function () {
 .vk-node-default .vk-register-node-anchor.is-rule-active {
   cursor: pointer;
 }
+
+.lf-node-content.vk-node-default rect[filter="url(#shadow)"] {
+  fill: transparent;
+}
 </style>
