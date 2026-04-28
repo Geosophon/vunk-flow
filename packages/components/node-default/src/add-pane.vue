@@ -5,7 +5,7 @@ import { OnClickOutside } from '@vueuse/components'
 import { MagnetRule } from '@vunk-flow/components/register-node'
 import { useLogicFlowEmitter, useMobxRef, useNodeModel } from '@vunk-flow/composables'
 import { useModelComputed } from '@vunk/core/composables'
-import { computed, ref, watchEffect } from 'vue'
+import { computed, ref, shallowRef, watchEffect } from 'vue'
 
 defineOptions({
   inheritAttrs: false,
@@ -41,6 +41,7 @@ const nodeEndY = computed(() => nodeY.value + nodeHeight.value / 2)
 
 const currentAnchorId = ref<string>()
 const currentAnchor = computed(() => nodeModel.anchors.find(anchor => anchor.id === currentAnchorId.value))
+const currentAnchorSnapshot = shallowRef<AnchorConfig>()
 const currentAnchorTop = computed(() => {
   if (!currentAnchor.value) {
     return
@@ -65,6 +66,7 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
   }
 
   currentAnchorId.value = data.id
+  currentAnchorSnapshot.value = { ...data }
   show.value = true
 })
 </script>
@@ -86,7 +88,7 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
     >
       <slot
         :el="addPaneRef" :visible="show"
-        :anchor="currentAnchor"
+        :anchor="currentAnchorSnapshot"
       ></slot>
     </div>
   </OnClickOutside>
