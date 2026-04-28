@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
+import { VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
-import { VkGlobalRendererTemplate } from '@vunk/core/components/global-renderer-template'
 import { props as dProps } from './ctx'
 
 defineOptions({
@@ -21,7 +21,7 @@ defineProps(dProps)
         :title-props="{
           readonly: true,
         }"
-        @update:model-value="(properties.collapsed = !properties.collapsed)"
+        @update:model-value="properties.collapsed = !$event"
       >
         <VkAppOutputs
           :data="properties.global"

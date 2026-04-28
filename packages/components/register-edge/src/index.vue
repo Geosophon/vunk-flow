@@ -1,12 +1,10 @@
 <script lang="tsx">
-import type { BaseEdgeModel, EventCallback } from '@logicflow/core'
+import type { EventCallback } from '@logicflow/core'
 import type { AnyFunc } from '@vunk/shared'
 import type { RegisterEdgeComponentProps } from './types'
 import { getVueNodeConfig } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
 import { useLogicFlow } from '@vunk-flow/composables'
-import { createPropertyProxy } from '@vunk-flow/shared/proxy'
-import { getValue } from '@vunk/core'
 import { defineComponent, onBeforeUnmount, reactive, ref } from 'vue'
 import { emits, props } from './ctx'
 import { register } from './registry'
@@ -29,23 +27,7 @@ export default defineComponent({
         setup (nodeProps: RegisterEdgeComponentProps) {
           // const effectCount = ref(0)
           const properties = reactive(nodeProps.node.properties)
-          const model = createPropertyProxy(
-            nodeProps.node,
-            {
-              self: properties,
-              get: (target: BaseEdgeModel, path) => {
-                return getValue(
-                  target.getProperties(),
-                  path,
-                  undefined,
-                  true,
-                )
-              },
-              set: (target: BaseEdgeModel, path, value) => {
-                target.setProperty(path, value)
-              },
-            },
-          )
+          const model = properties
 
           const renderSlot = () => {
             // noop(effectCount.value)
@@ -64,13 +46,7 @@ export default defineComponent({
             if (content && id === nodeProps.node.id) {
               const { effect } = content
               if (!effect || keys.some(key => effect.includes(key))) {
-                Reflect.ownKeys(properties).forEach((key) => {
-                  Reflect.deleteProperty(properties, key)
-                })
-                Object.assign(
-                  properties,
-                  nodeProps.node.properties,
-                )
+                Object.assign(properties, nodeProps.node.properties)
                 // effectCount.value ^= 1
               }
             }
