@@ -1,6 +1,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { GConstructor } from '@vunk/core'
-import { BezierEdgeModel } from '@logicflow/core'
+import { BezierEdgeModel, formatData } from '@logicflow/core'
+import { assign, set } from 'lodash-es'
 import { action, observable } from 'mobx'
 
 export class RegisterEdgeModel extends RegisterEdgeModelMixin(BezierEdgeModel) {
@@ -16,6 +17,16 @@ export function RegisterEdgeModelMixin<
     @action setLabelSize (width: number, height: number) {
       this.labelWidth = width
       this.labelHeight = height
+    }
+
+    @action setProperty (key: string, val: any): void {
+      set(this.properties, key, formatData(val))
+      this.setAttributes()
+    }
+
+    @action setProperties (properties: Record<string, any>): void {
+      assign(this.properties, formatData(properties))
+      this.setAttributes()
     }
 
     /**

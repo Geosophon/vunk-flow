@@ -1,13 +1,50 @@
 import type LogicFlow from '@logicflow/core'
 import type { __VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import type { AnchorConfig } from './types'
+import { EventType, formatData } from '@logicflow/core'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
+import { has, mapKeys, set } from 'lodash-es'
+import { action, toJS } from 'mobx'
 import { MagnetRule } from './const'
 
 export class RegisterNodeModel extends VueNodeModel {
   anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
 
   setAttributes () {}
+
+  emitPropertiesChange (preProperties: Record<string, any>, keys: string[]) {
+    this.setAttributes()
+    this.graphModel.eventCenter.emit(EventType.NODE_PROPERTIES_CHANGE, {
+      id: this.id,
+      keys,
+      preProperties,
+      properties: this.properties,
+    })
+  }
+
+  @action setProperty (key: string, val: any): void {
+    const preProperties = toJS(this.properties)
+    set(this.properties, key, formatData(val))
+    this.emitPropertiesChange(preProperties, [key])
+  }
+
+  @action setProperties (properties: Record<string, any>): void {
+    const preProperties = toJS(this.properties)
+    const nextProperties = formatData(properties)
+    const updateKeys: string[] = []
+
+    mapKeys(nextProperties, (val, key) => {
+      if (
+        (has(preProperties, key) && preProperties[key] !== val)
+        || !has(preProperties, key)
+      ) {
+        updateKeys.push(key)
+      }
+    })
+
+    Object.assign(this.properties, nextProperties)
+    this.emitPropertiesChange(preProperties, updateKeys)
+  }
 
   initNodeData (data: LogicFlow.NodeConfig): void {
     super.initNodeData(data)
