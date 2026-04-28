@@ -44,7 +44,10 @@ function createProperties () {
     </template>
     <template #anchor_pane="paneProps">
       <VkMenuSingletonTemplate
-        v-bind="paneProps"
+        :visible="paneProps.visible"
+        :el="paneProps.el"
+        :node="paneProps.node"
+        :anchor="paneProps.anchor"
       ></VkMenuSingletonTemplate>
     </template>
   </VkNodeDefault>
