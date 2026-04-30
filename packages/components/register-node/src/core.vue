@@ -63,6 +63,10 @@ export default defineComponent({
         setup (nodeProps: RegisterNodeComponentProps) {
           initNodeModel(nodeProps.node)
           const properties = reactive(nodeProps.node.properties)
+
+          // 建立引用
+          nodeProps.node.properties = properties
+
           const model = properties
           initNodeProperties(properties)
           initRegisterNodeCtx()
@@ -88,6 +92,8 @@ export default defineComponent({
               if (!effect || keys.some(key => effect.includes(key))) {
                 Object.assign(properties, nodeProps.node.properties)
               }
+              // 引用回归
+              nodeProps.node.properties = properties
             }
           }
           nodeProps.graph.eventCenter.on('node:properties-change', hanldePropertiesChange)
