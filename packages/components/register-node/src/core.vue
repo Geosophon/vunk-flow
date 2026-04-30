@@ -175,10 +175,7 @@ export default defineComponent({
           }
           const stopNodeDragEvents = [
             'pointerdown',
-            'pointerup',
             'mousedown',
-            'mouseup',
-            'click',
           ]
           onMounted(() => {
             stopNodeDragEvents.forEach((eventName) => {
