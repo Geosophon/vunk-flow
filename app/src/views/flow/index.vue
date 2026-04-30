@@ -32,6 +32,18 @@ function handleSave () {
   // eslint-disable-next-line no-console
   console.debug(data)
 }
+
+async function handleChangeData () {
+  const lf = await lfDef.promise
+
+  const node = lf.getNodeModelById('8d022a76-aefd-4096-9af1-debad581e0fd')
+  if (!node) {
+    return
+  }
+  node.setProperties({
+    label: '修改后的节点',
+  })
+}
 </script>
 
 <template>
@@ -43,6 +55,12 @@ function handleSave () {
           @click="handleSave"
         >
           保存
+        </ElButton>
+
+        <ElButton
+          @click="handleChangeData"
+        >
+          change data
         </ElButton>
       </div>
     </template>
