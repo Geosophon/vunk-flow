@@ -1,18 +1,22 @@
 <script lang="ts" setup>
 import { VkCopyable } from '@vunk-flow/components/copyable'
+import { useLocale } from '@vunk-flow/composables/element-plus'
+import { computed } from 'vue'
 import { props as dProps } from './ctx'
 
 defineOptions({
   name: 'VkAppOutputs',
 })
-defineProps(dProps)
+const props = defineProps(dProps)
+const { tr } = useLocale()
+const headerText = computed(() => props.header || tr('vk.appOutputs.header', '输出参数'))
 // const emit = defineEmits(emits)
 </script>
 
 <template>
   <div class="vk-app-outputs">
     <div class="vk-app-outputs-header">
-      {{ header }}
+      {{ headerText }}
     </div>
 
     <div class="vk-app-outputs-body">

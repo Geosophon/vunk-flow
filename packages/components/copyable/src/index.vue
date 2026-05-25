@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { CopyDocument, QuestionFilled } from '@element-plus/icons-vue'
 import { useClipboard } from '@vueuse/core'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import VkAvatar from '@vunk/plus/components/avatar'
 import { ElButton, ElMessage, ElTooltip } from 'element-plus'
 import { watch } from 'vue'
@@ -9,11 +10,12 @@ import { props as dProps } from './ctx'
 defineProps(dProps)
 const wrapperValue = v => `{${v}}`
 const { copy, copied } = useClipboard({ legacy: true })
+const { tr } = useLocale()
 
 watch(copied, (val) => {
   if (val) {
     ElMessage({
-      message: '复制成功',
+      message: tr('vk.copyable.copySuccess', '复制成功'),
       type: 'success',
     })
   }
@@ -34,9 +36,9 @@ watch(copied, (val) => {
       >
         <template #content>
           <div>
-            <strong>类型: </strong>{{ type }}
+            <strong>{{ tr('vk.common.type', '类型') }}: </strong>{{ type }}
             <br />
-            <strong>描述: </strong>{{ description || '-' }}
+            <strong>{{ tr('vk.common.description', '描述') }}: </strong>{{ description || '-' }}
           </div>
 
         </template>
@@ -54,7 +56,7 @@ watch(copied, (val) => {
 
       <ElTooltip
         effect="dark"
-        content="复制参数"
+        :content="tr('vk.copyable.copyParam', '复制参数')"
         placement="top"
       >
         <ElButton

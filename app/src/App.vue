@@ -1,22 +1,40 @@
-<script>
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+<script setup>
+import { en as vkEn, zhCn as vkZhCn } from '@vunk-flow/locale'
+import elEn from 'element-plus/dist/locale/en.mjs'
+import elZhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import { computed, onMounted, provide, ref } from 'vue'
 import { useInitTheme } from '@/composables'
+import { appLocaleContextKey } from '@/composables/use-app-locale'
 
-export default {
-  name: 'App',
-  data () {
-    return {
-      zhCn,
-    }
+const locales = {
+  'zh-cn': {
+    ...elZhCn,
+    ...vkZhCn,
   },
-  mounted () {
-    useInitTheme()
+  'en': {
+    ...elEn,
+    ...vkEn,
   },
 }
+const language = ref('zh-cn')
+const locale = computed(() => locales[language.value])
+
+function setLanguage (value) {
+  language.value = value
+}
+
+provide(appLocaleContextKey, {
+  language,
+  setLanguage,
+})
+
+onMounted(() => {
+  useInitTheme()
+})
 </script>
 
 <template>
-  <el-config-provider :locale="zhCn">
+  <el-config-provider :locale="locale">
     <router-view></router-view>
   </el-config-provider>
 </template>

@@ -1,2 +1,2 @@
 export * from './types'
-export { FieldType, fieldTypeMap, fieldTypeOptions } from '@vunk-flow/components/app-node'
+export { createFieldTypeOptions, FieldType, fieldTypeMap, fieldTypeOptions } from '@vunk-flow/components/app-node'

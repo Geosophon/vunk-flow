@@ -2,6 +2,7 @@
 import { SwitchFilled } from '@element-plus/icons-vue'
 import { VkAppNode } from '@vunk-flow/components/app-node'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkConditionAvatar } from '@vunk-flow/icons/condition'
 import { createDefaultNode } from './const'
 // import { props as dProps, emits } from './ctx'
@@ -10,9 +11,10 @@ import FormItems from './form-items.vue'
 defineOptions({
   name: 'VkAppNodeIfElse',
 })
+const { tr } = useLocale()
 
 function createProperties () {
-  return createDefaultNode().properties
+  return createDefaultNode(tr).properties
 }
 </script>
 
@@ -26,9 +28,9 @@ function createProperties () {
   </VkAppNode>
 
   <VkNodeSegment
-    label="判断器"
+    :label="tr('vk.appNodeIfElse.nodeName', '判断器')"
     value="VkAppNodeIfElse"
-    description="条件判断"
+    :description="tr('vk.appNodeIfElse.segmentDescription', '条件判断')"
     :properties="createProperties"
   >
     <template #icon>

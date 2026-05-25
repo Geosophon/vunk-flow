@@ -3,12 +3,14 @@ import { VkAppOutputs } from '@vunk-flow/components/app-outputs'
 import { VkCollapse } from '@vunk-flow/components/collapse'
 import { VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { props as dProps } from './ctx'
 
 defineOptions({
   name: 'VkAppNodeStart',
 })
 defineProps(dProps)
+const { tr } = useLocale()
 </script>
 
 <template>
@@ -26,7 +28,7 @@ defineProps(dProps)
         <VkAppOutputs
           :data="properties.global"
           node-id="global"
-          header="全局变量"
+          :header="tr('vk.appNodeStart.globalVariables', '全局变量')"
         ></VkAppOutputs>
 
         <template #footer>

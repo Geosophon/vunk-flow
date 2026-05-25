@@ -1,0 +1,8 @@
+{
+  "name": "@vunk-flow/locale",
+  "private": true,
+  "module": "index.ts",
+  "scripts": {
+    "build": "gulp -f gulpfile.ts"
+  }
+}

@@ -6,11 +6,15 @@ import { VkAppMenu } from '@vunk-flow/components/app-menu'
 import { VkAppNodeIfElseConst } from '@vunk-flow/components/app-node-if-else'
 import { VkAppNodeUserUploadConst } from '@vunk-flow/components/app-node-user-upload'
 import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkDuplexCalc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
+import { type AppLanguage, useAppLocale } from '@/composables'
 import Registers from './registers'
 import test_image from './test_image.json'
 
+const { language, setLanguage } = useAppLocale()
+const { tr } = useLocale()
 const formsDef = useDeferred<__VkAppFlow.FormsRef>()
 const lfDef = useDeferred<LogicFlow>()
 const fitView = { horizontalOffset: 200, verticalOffset: 200 }
@@ -44,24 +48,48 @@ async function handleChangeData () {
     label: '修改后的节点',
   })
 }
+
+function handleLanguageChange (value: AppLanguage) {
+  setLanguage(value)
+}
 </script>
 
 <template>
   <VkDuplexCalc>
     <template #one>
-      <div sk-flex="row-end-center" h-50px pr-m>
-        <ElButton
-          type="primary"
-          @click="handleSave"
-        >
-          保存
-        </ElButton>
+      <div sk-flex="row-between-center" h-50px px-m>
+        <div sk-flex="row-center-center" gap-8px>
+          <span>{{ tr('vk.appFlowPage.language', '语言') }}</span>
+          <ElButtonGroup>
+            <ElButton
+              :type="language === 'zh-cn' ? 'primary' : 'default'"
+              @click="handleLanguageChange('zh-cn')"
+            >
+              中文
+            </ElButton>
+            <ElButton
+              :type="language === 'en' ? 'primary' : 'default'"
+              @click="handleLanguageChange('en')"
+            >
+              English
+            </ElButton>
+          </ElButtonGroup>
+        </div>
 
-        <ElButton
-          @click="handleChangeData"
-        >
-          change data
-        </ElButton>
+        <div sk-flex="row-center-center" gap-8px>
+          <ElButton
+            type="primary"
+            @click="handleSave"
+          >
+            {{ tr('vk.appFlowPage.save', '保存') }}
+          </ElButton>
+
+          <ElButton
+            @click="handleChangeData"
+          >
+            {{ tr('vk.appFlowPage.changeData', 'change data') }}
+          </ElButton>
+        </div>
       </div>
     </template>
     <template #two>

@@ -4,7 +4,7 @@ import { PropType } from 'vue'
 export const props = {
   header: {
     type: String,
-    default: '输出参数',
+    default: '',
   },
   data: {
     type: Array<__VkAppNode.Field>,

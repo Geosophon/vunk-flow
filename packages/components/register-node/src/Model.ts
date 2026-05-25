@@ -7,8 +7,15 @@ import { has, mapKeys, set } from 'lodash-es'
 import { action, toJS } from 'mobx'
 import { MagnetRule } from './const'
 
+export type RegisterNodeTranslate = (path: string, fallback: string) => string
+
 export class RegisterNodeModel extends VueNodeModel {
   anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
+  ruleTranslate?: RegisterNodeTranslate
+
+  translate (path: string, fallback: string) {
+    return this.ruleTranslate?.(path, fallback) ?? fallback
+  }
 
   setAttributes () {}
 
@@ -71,7 +78,7 @@ export class RegisterNodeModel extends VueNodeModel {
     }
 
     this.sourceRules.push({
-      message: '不可循环连线',
+      message: this.translate('vk.registerNode.noLoop', '不可循环连线'),
       validate: (sourceNode, targetNode) => {
         if (!sourceNode || !targetNode) {
           return false
@@ -81,7 +88,7 @@ export class RegisterNodeModel extends VueNodeModel {
     })
 
     this.sourceRules.push({
-      message: '只允许从主动的锚点连出',
+      message: this.translate('vk.registerNode.activeAnchorOnly', '只允许从主动的锚点连出'),
       validate: (
         sourceNode,
         targetNode,
@@ -92,7 +99,7 @@ export class RegisterNodeModel extends VueNodeModel {
     })
 
     this.targetRules.push({
-      message: '只允许连接到被动的锚点',
+      message: this.translate('vk.registerNode.passiveAnchorOnly', '只允许连接到被动的锚点'),
       validate: (
         sourceNode,
         targetNode,
@@ -104,7 +111,7 @@ export class RegisterNodeModel extends VueNodeModel {
     })
 
     this.sourceRules.push({
-      message: '不能重复连接到同一个目标节点',
+      message: this.translate('vk.registerNode.duplicateTarget', '不能重复连接到同一个目标节点'),
       validate: (
         sourceNode,
         targetNode,

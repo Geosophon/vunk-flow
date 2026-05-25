@@ -59,98 +59,106 @@ export interface OperatorMedia {
   fieldType: FieldType[]
 }
 
-export const operatorOptions: OperatorMedia[] = [
-  {
-    value: Operator.EQUAL,
-    label: '等于',
-    symbol: '=',
-    fieldType: [
-      FieldType.String,
-      FieldType.Integer,
-      FieldType.Boolean,
-      FieldType.Number,
-    ],
-  },
-  {
-    value: Operator.NOT_EQUAL,
-    label: '不等于',
-    symbol: '!=',
-    fieldType: [
-      FieldType.String,
-      FieldType.Integer,
-      FieldType.Boolean,
-      FieldType.Number,
-    ],
-  },
-  {
-    value: Operator.GREATER_THAN,
-    label: '大于',
-    symbol: '>',
-    fieldType: [
-      FieldType.Integer,
-      FieldType.Number,
-    ],
-  },
-  {
-    value: Operator.GREATER_THAN_OR_EQUAL,
-    label: '大于等于',
-    symbol: '>=',
-    fieldType: [FieldType.Integer, FieldType.Number],
-  },
-  {
-    value: Operator.LESS_THAN,
-    label: '小于',
-    symbol: '<',
-    fieldType: [
-      FieldType.Integer,
-      FieldType.Number,
-    ],
-  },
-  {
-    value: Operator.LESS_THAN_OR_EQUAL,
-    label: '小于等于',
-    symbol: '<=',
-    fieldType: [
-      FieldType.Integer,
-      FieldType.Number,
-    ],
-  },
+export type Translate = (path: string, fallback: string) => string
 
-  {
-    value: Operator.CONTAINS,
-    label: '包含',
-    symbol: '⊃',
-    fieldType: [
-      FieldType.String,
-      FieldType.Array,
-    ],
-  },
-  {
-    value: Operator.NOT_CONTAINS,
-    label: '不包含',
-    symbol: '⊅',
-    fieldType: [
-      FieldType.String,
-      FieldType.Array,
-    ],
-  },
-  {
-    value: Operator.STARTS_WITH,
-    label: '开始为',
-    symbol: '^=',
-    fieldType: [
-      FieldType.String,
-    ],
-  },
-  {
-    value: Operator.ENDS_WITH,
-    label: '结束为',
-    symbol: '$=',
-    fieldType: [
-      FieldType.String,
-    ],
-  },
-]
+const defaultTranslate: Translate = (_, fallback) => fallback
+
+export function createOperatorOptions (tr: Translate = defaultTranslate): OperatorMedia[] {
+  return [
+    {
+      value: Operator.EQUAL,
+      label: tr('vk.appNodeIfElse.operators.equal', '等于'),
+      symbol: '=',
+      fieldType: [
+        FieldType.String,
+        FieldType.Integer,
+        FieldType.Boolean,
+        FieldType.Number,
+      ],
+    },
+    {
+      value: Operator.NOT_EQUAL,
+      label: tr('vk.appNodeIfElse.operators.notEqual', '不等于'),
+      symbol: '!=',
+      fieldType: [
+        FieldType.String,
+        FieldType.Integer,
+        FieldType.Boolean,
+        FieldType.Number,
+      ],
+    },
+    {
+      value: Operator.GREATER_THAN,
+      label: tr('vk.appNodeIfElse.operators.greaterThan', '大于'),
+      symbol: '>',
+      fieldType: [
+        FieldType.Integer,
+        FieldType.Number,
+      ],
+    },
+    {
+      value: Operator.GREATER_THAN_OR_EQUAL,
+      label: tr('vk.appNodeIfElse.operators.greaterThanOrEqual', '大于等于'),
+      symbol: '>=',
+      fieldType: [FieldType.Integer, FieldType.Number],
+    },
+    {
+      value: Operator.LESS_THAN,
+      label: tr('vk.appNodeIfElse.operators.lessThan', '小于'),
+      symbol: '<',
+      fieldType: [
+        FieldType.Integer,
+        FieldType.Number,
+      ],
+    },
+    {
+      value: Operator.LESS_THAN_OR_EQUAL,
+      label: tr('vk.appNodeIfElse.operators.lessThanOrEqual', '小于等于'),
+      symbol: '<=',
+      fieldType: [
+        FieldType.Integer,
+        FieldType.Number,
+      ],
+    },
+
+    {
+      value: Operator.CONTAINS,
+      label: tr('vk.appNodeIfElse.operators.contains', '包含'),
+      symbol: '⊃',
+      fieldType: [
+        FieldType.String,
+        FieldType.Array,
+      ],
+    },
+    {
+      value: Operator.NOT_CONTAINS,
+      label: tr('vk.appNodeIfElse.operators.notContains', '不包含'),
+      symbol: '⊅',
+      fieldType: [
+        FieldType.String,
+        FieldType.Array,
+      ],
+    },
+    {
+      value: Operator.STARTS_WITH,
+      label: tr('vk.appNodeIfElse.operators.startsWith', '开始为'),
+      symbol: '^=',
+      fieldType: [
+        FieldType.String,
+      ],
+    },
+    {
+      value: Operator.ENDS_WITH,
+      label: tr('vk.appNodeIfElse.operators.endsWith', '结束为'),
+      symbol: '$=',
+      fieldType: [
+        FieldType.String,
+      ],
+    },
+  ]
+}
+
+export const operatorOptions: OperatorMedia[] = createOperatorOptions()
 
 export const operatorMap = operatorOptions.reduce((acc, item) => {
   acc[item.value] = item
