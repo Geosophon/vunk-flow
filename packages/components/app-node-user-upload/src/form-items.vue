@@ -2,22 +2,25 @@
 import type { __VkAppFormTemplates } from '@vunk-flow/components/app-form-templates'
 import type { NodeProperties } from './types'
 import { useNodeModel, useNodeProperties } from '@vunk-flow/composables'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { FieldType } from '@vunk-flow/shared'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
-import { nextTick } from 'vue'
-import { sourceTypeMap, sourceTypeOptions } from './static-source-type'
+import { computed, nextTick } from 'vue'
+import { createSourceTypeMap, createSourceTypeOptions } from './static-source-type'
 
 type FormItem = __VkAppFormTemplates.FormItem<keyof NodeProperties>
 
 const properties = useNodeProperties() as NodeProperties
 const node = useNodeModel()
+const { tr } = useLocale()
+const sourceTypeMap = computed(() => createSourceTypeMap(tr))
 
-const formItems: FormItem[] = [
+const formItems = computed<FormItem[]>(() => [
   {
     prop: 'source_type',
-    label: '上传类型',
+    label: tr('vk.appNodeUserUpload.uploadType', '上传类型'),
     templateType: 'VkfRadio',
-    options: sourceTypeOptions.map((item) => {
+    options: createSourceTypeOptions(tr).map((item) => {
       return {
         label: item.label,
         value: item.value,
@@ -30,15 +33,15 @@ const formItems: FormItem[] = [
 
   {
     prop: 'accept',
-    label: '可接受的文件类型',
+    label: tr('vk.appNodeUserUpload.accept', '可接受的文件类型'),
     templateType: 'VkfInputTag',
     templateIf: 'return data.source_type !== "webpage"',
-    formItemTip: '使用回车键分隔多种类型，留空表示接受所有类型',
+    formItemTip: tr('vk.appNodeUserUpload.acceptTip', '使用回车键分隔多种类型，留空表示接受所有类型'),
   },
 
   {
     prop: 'file_size_limit',
-    label: '文件大小限制',
+    label: tr('vk.appNodeUserUpload.fileSizeLimit', '文件大小限制'),
     templateType: 'VkfInputNumber',
     templateIf: 'return data.source_type !== "webpage"',
     unit: 'MB',
@@ -46,16 +49,16 @@ const formItems: FormItem[] = [
 
   {
     prop: 'allow_archive_upload',
-    label: '允许压缩包上传',
+    label: tr('vk.appNodeUserUpload.allowArchiveUpload', '允许压缩包上传'),
     templateType: 'VkfSwitch',
     templateIf: 'return data.source_type !== "webpage"',
     onChange: setOutput,
   },
 
-]
+])
 
 function setOutput () {
-  const media = sourceTypeMap[properties.source_type]
+  const media = sourceTypeMap.value[properties.source_type]
   const fields = [...media.fields]
   const dynamicField = media.dynamicFields?.(properties) || []
   fields.push(...dynamicField)

@@ -6,6 +6,7 @@ import type { AnyFunc, NormalObject } from '@vunk/shared'
 import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { isCallable } from '@vunk/shared/function'
 import { ElText } from 'element-plus'
@@ -28,6 +29,7 @@ const props = defineProps({
   propertiesParser: null,
 })
 const lf = useLogicFlow()
+const { tr } = useLocale()
 
 function handleNodeMousedown (
   attrs: __VkNodeSegment.NodeSegmentAttrs,
@@ -90,7 +92,7 @@ function handleNodeMousedown (
     v-if="items.length === 0"
   >
     <ElText type="info">
-      暂无组件
+      {{ tr('vk.appMenu.empty', '暂无组件') }}
     </ElText>
   </div>
 </template>

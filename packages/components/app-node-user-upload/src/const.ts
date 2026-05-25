@@ -1,22 +1,31 @@
 import type { NodeProperties } from './types'
 import { FieldType, type Node } from '@vunk-flow/shared'
-import { SourceType, sourceTypeMap } from './static-source-type'
+import { createSourceTypeMap, SourceType } from './static-source-type'
 
-export const defaultNode: Node<NodeProperties> = {
-  type: 'VkAppNodeUserUpload',
-  x: 250,
-  y: 500,
-  properties: {
-    input: [],
+export type Translate = (path: string, fallback: string) => string
 
-    output: [ // 文件上传结果
-      ...sourceTypeMap[SourceType.Document].fields,
-    ],
-    source_type: SourceType.Document,
-    allow_archive_upload: true,
+const defaultTranslate: Translate = (_, fallback) => fallback
 
-    accept: [],
-    collapsed: false,
-    label: '开始解析',
-  },
+export const defaultNode: Node<NodeProperties> = createDefaultNode()
+
+export function createDefaultNode (tr: Translate = defaultTranslate): Node<NodeProperties> {
+  const sourceTypeMap = createSourceTypeMap(tr)
+  return {
+    type: 'VkAppNodeUserUpload',
+    x: 250,
+    y: 500,
+    properties: {
+      input: [],
+
+      output: [ // 文件上传结果
+        ...sourceTypeMap[SourceType.Document].fields,
+      ],
+      source_type: SourceType.Document,
+      allow_archive_upload: true,
+
+      accept: [],
+      collapsed: false,
+      label: tr('vk.appNodeUserUpload.nodeName', '开始解析'),
+    },
+  }
 }

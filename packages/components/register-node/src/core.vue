@@ -10,6 +10,7 @@ import { VkAnchorSegmentRenderer } from '@vunk-flow/components/anchor-segment'
 import { globalRendererKey } from '@vunk-flow/components/menu-singleton'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow } from '@vunk-flow/composables'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
 import { sleep } from '@vunk/shared/promise'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watchEffect } from 'vue'
@@ -25,6 +26,7 @@ export default defineComponent({
   setup (props, ctx) {
     const { slots } = ctx
     const lf = useLogicFlow()
+    const { tr } = useLocale()
 
     const nodeSegmentRendererContext = inject(nodeSegmentInjectKey, null)
     // const anchorSegmentRendererContext = inject(anchorSegmentInjectKey, null)
@@ -47,6 +49,7 @@ export default defineComponent({
     // ref: https://github.com/didi/LogicFlow/blob/master/packages/core/src/model/node/HtmlNodeModel.ts#L18
     const RegisterVueNodeModel = props.createModel!(props, ctx)
     const RegisterVueNodeView = props.createView!(props, ctx)
+    RegisterVueNodeModel.prototype.ruleTranslate = tr
 
     watchEffect(() => { // 控制链接桩
       if (!props.getDefaultAnchor) {

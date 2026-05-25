@@ -9,9 +9,11 @@ import type { Condition, ConditionItem, NodeProperties } from './types'
 import { createUuid } from '@logicflow/core'
 import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import { MagnetRule, useNodeModel } from '@vunk-flow/components/register-node'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
+import { computed } from 'vue'
 import { Logical, logicalOptions } from './static-logical'
-import { operatorMap, operatorOptions } from './static-operator'
+import { createOperatorOptions, operatorMap } from './static-operator'
 
 type FormItem = __VkAppFormTemplates.FormItem<keyof NodeProperties>
 
@@ -24,6 +26,7 @@ type ConditionItemCol = __VkfInputCollection.Column<
   __VkAppFormTemplates.FormItem<keyof ConditionItem>
 >
 const node = useNodeModel()
+const { tr } = useLocale()
 
 const getAnchor: __VkAnchorSegment.GetAnchor = function ({
   relative,
@@ -53,11 +56,11 @@ const logicalItem: __VkAppFormTemplates.FormItem = {
   prop: '',
 }
 
-const conditionItemCols: ConditionItemCol[] = [
+const conditionItemCols = computed<ConditionItemCol[]>(() => [
   {
     templateType: 'VkAppCascaderNodeOutput',
     prop: 'reference',
-    label: '变量',
+    label: tr('vk.appNodeIfElse.variable', '变量'),
     templateProps: {
       teleported: true,
     },
@@ -65,10 +68,10 @@ const conditionItemCols: ConditionItemCol[] = [
   {
     templateType: 'VkfSelect',
     prop: 'operator',
-    label: '操作符',
+    label: tr('vk.appNodeIfElse.operator', '操作符'),
     width: 80,
     templateProps: {
-      options: operatorOptions,
+      options: createOperatorOptions(tr),
       selectSlots: {
         label: ({ value }: { value: Operator }) => {
           return (
@@ -86,12 +89,12 @@ const conditionItemCols: ConditionItemCol[] = [
   {
     templateType: 'VkfInput',
     prop: 'value',
-    label: '值',
+    label: tr('vk.appNodeIfElse.value', '值'),
 
   },
-]
+])
 
-const conditionCols: ConditionCol[] = [
+const conditionCols = computed<ConditionCol[]>(() => [
   {
     templateType: 'Component',
     is: undefined,
@@ -111,13 +114,13 @@ const conditionCols: ConditionCol[] = [
 
   {
     templateType: 'VkfInputCollection',
-    label: '条件列表',
+    label: tr('vk.appNodeIfElse.conditionList', '条件列表'),
     prop: 'value',
 
     templateProps: {
       templateType: 'VkfInputCollection',
       labelActions: true,
-      columns: conditionItemCols,
+      columns: conditionItemCols.value,
       keepLast: true,
 
     } as FormItem,
@@ -143,9 +146,9 @@ const conditionCols: ConditionCol[] = [
 
   },
 
-]
+])
 
-const formItems: FormItem[] = [
+const formItems = computed<FormItem[]>(() => [
   {
     templateType: 'VkfCardInputCollection',
     labelActions: true,
@@ -154,9 +157,8 @@ const formItems: FormItem[] = [
     topSplicable: false,
     keepLast: true,
     class: 'vk-app-node-if-else-conditions',
-    columns: conditionCols,
+    columns: conditionCols.value,
     defaultItemValue () {
- 
       return {
         id: createUuid(),
         logical: Logical.AND,
@@ -186,7 +188,7 @@ const formItems: FormItem[] = [
 
   },
 
-]
+])
 </script>
 
 <template>

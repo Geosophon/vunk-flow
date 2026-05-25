@@ -2,15 +2,19 @@
 import type { NodeProperties } from './types'
 import { VkAppNode } from '@vunk-flow/components/app-node'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { cloneDeep } from 'lodash-es'
-import { defaultNode } from './const'
+import { createDefaultNode } from './const'
 import FormItems from './form-items.vue'
 
 defineOptions({
   name: 'VkAppNodeImageUnderstanding',
 })
+const { tr } = useLocale()
 
-const properties: NodeProperties = cloneDeep(defaultNode.properties)
+function createProperties (): NodeProperties {
+  return cloneDeep(createDefaultNode(tr).properties)
+}
 </script>
 
 <template>
@@ -24,10 +28,10 @@ const properties: NodeProperties = cloneDeep(defaultNode.properties)
   </VkAppNode>
 
   <VkNodeSegment
-    label="图片理解节点"
+    :label="tr('vk.appNodeImageUnderstanding.segmentLabel', '图片理解节点')"
     value="VkAppNodeImageUnderstanding"
-    description="使用 AI 模型理解和分析图片内容"
-    :properties="properties"
+    :description="tr('vk.appNodeImageUnderstanding.segmentDescription', '使用 AI 模型理解和分析图片内容')"
+    :properties="createProperties"
   >
   </VkNodeSegment>
 </template>

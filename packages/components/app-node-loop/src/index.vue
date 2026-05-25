@@ -2,10 +2,11 @@
 import { VkMenuSingletonRenderer, VkMenuSingletonTemplate } from '@vunk-flow/components/menu-singleton'
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
 import { VkNodeSegment } from '@vunk-flow/components/node-segment'
+import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkLoopAvatar } from '@vunk-flow/icons/loop'
 import { setData } from '@vunk/core'
 import { cloneDeep } from 'lodash-es'
-import { defaultProperties } from './const'
+import { createDefaultProperties } from './const'
 import Core from './core.vue'
 import { createModel } from './createModel'
 import { props as dProps, emits } from './ctx'
@@ -15,9 +16,10 @@ defineOptions({
 })
 const props = defineProps(dProps)
 const emit = defineEmits(emits)
+const { tr } = useLocale()
 
 function createProperties () {
-  return cloneDeep(defaultProperties)
+  return cloneDeep(createDefaultProperties(tr))
 }
 </script>
 
@@ -53,7 +55,7 @@ function createProperties () {
   </VkNodeDefault>
 
   <VkNodeSegment
-    label="循环"
+    :label="tr('vk.appNodeLoop.segmentLabel', '循环')"
     :value="type"
     :properties="createProperties"
   >
