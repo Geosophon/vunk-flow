@@ -112,7 +112,7 @@ const inputCols = computed<InputCol[]>(() => {
                   }
                 },
               },
-            ] as FormItemRule[],
+            ] as unknown as FormItemRule[],
           }
         }
         return {}

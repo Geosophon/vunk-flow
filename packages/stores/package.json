@@ -4,6 +4,8 @@
   "module": "index.ts",
   "type": "module",
   "scripts": {
-    "build": "gulp -f gulpfile.ts"
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
   }
 }

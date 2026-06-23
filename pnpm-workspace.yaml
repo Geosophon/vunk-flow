@@ -5,3 +5,11 @@ packages:
   - app
   - app-ssr
   - slidev
+allowBuilds:
+  '@logicflow/core': true
+  '@parcel/watcher': true
+  '@vaadin/vaadin-usage-statistics': true
+  core-js: true
+  esbuild: true
+  unrs-resolver: true
+  vue-demi: true
