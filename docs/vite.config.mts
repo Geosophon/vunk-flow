@@ -65,6 +65,15 @@ export default defineConfig(async ({ mode }) => {
       target: ['esnext'],
     },
 
+    esbuild: {
+      tsconfigRaw: {
+        compilerOptions: {
+          experimentalDecorators: true,
+          emitDecoratorMetadata: true,
+        },
+      },
+    },
+
     plugins: [
       vueDevTools(),
 
@@ -110,6 +119,12 @@ export default defineConfig(async ({ mode }) => {
         },
         supported: {
           bigint: true,
+        },
+        tsconfigRaw: {
+          compilerOptions: {
+            experimentalDecorators: true,
+            emitDecoratorMetadata: true,
+          },
         },
       },
 

@@ -9,6 +9,7 @@ import { VkLogicFlowRender } from '@vunk-flow/components/logic-flow-render'
 import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkDuplexCalc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
+import { useTextDirection } from '@vueuse/core'
 import { type AppLanguage, useAppLocale } from '@/composables'
 import Registers from './registers'
 import test_image from './test_image.json'
@@ -18,6 +19,8 @@ const { tr } = useLocale()
 const formsDef = useDeferred<__VkAppFlow.FormsRef>()
 const lfDef = useDeferred<LogicFlow>()
 const fitView = { horizontalOffset: 200, verticalOffset: 200 }
+
+const textDir = useTextDirection({ selector: 'html', initialValue: 'ltr' })
 
 // const defaultData: LogicFlow.GraphConfigData = {
 //   nodes: [
@@ -72,6 +75,21 @@ function handleLanguageChange (value: AppLanguage) {
               @click="handleLanguageChange('en')"
             >
               English
+            </ElButton>
+          </ElButtonGroup>
+
+          <ElButtonGroup>
+            <ElButton
+              :type="textDir === 'ltr' ? 'primary' : 'default'"
+              @click="textDir = 'ltr'"
+            >
+              LTR
+            </ElButton>
+            <ElButton
+              :type="textDir === 'rtl' ? 'primary' : 'default'"
+              @click="textDir = 'rtl'"
+            >
+              RTL
             </ElButton>
           </ElButtonGroup>
         </div>

@@ -64,7 +64,7 @@ function getAnchor (
       }"
       @load="flowLoad"
     >
-      <VkNodeDefault type="node-default" :anchors="['left', 'segment']">
+      <VkNodeDefault type="node-default" :anchors="['start', 'segment']">
         <div>
           <h3>Node Default</h3>
           <p>这是一个默认节点的示例。</p>
