@@ -8,7 +8,7 @@ export const props = {
   },
 
   anchors: {
-    type: Array as PropType<('left' | 'right' | 'segment')[]>,
+    type: Array as PropType<('start' | 'end' | 'left' | 'right' | 'segment')[]>,
     default: () => ['segment'],
   },
 

@@ -11,6 +11,7 @@ export type RegisterNodeTranslate = (path: string, fallback: string) => string
 
 export class RegisterNodeModel extends VueNodeModel {
   anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
+  isRtl = false
   ruleTranslate?: RegisterNodeTranslate
 
   translate (path: string, fallback: string) {

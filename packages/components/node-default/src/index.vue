@@ -2,6 +2,7 @@
 import type { AnchorConfig, GetDefaultAnchor } from './types'
 
 import { MagnetRule, VkRegisterNode } from '@vunk-flow/components/register-node'
+import { computed } from 'vue'
 import AddPane from './add-pane.vue'
 import { props as dProps, emits } from './ctx'
 
@@ -11,35 +12,78 @@ defineOptions({
 const props = defineProps(dProps)
 defineEmits(emits)
 
+interface ResolvedAnchor {
+  group: 'left' | 'right'
+  magnetRule?: AnchorConfig['magnetRule']
+  edgeAddable?: boolean
+}
+
+function resolveAnchors (rtl: boolean) {
+  const result: ResolvedAnchor[] = []
+  for (const anchor of props.anchors) {
+    if (anchor === 'segment') {
+      continue
+    }
+
+    if (anchor === 'start') {
+      result.push({
+        group: rtl ? 'right' : 'left',
+        magnetRule: MagnetRule.passive,
+        edgeAddable: false,
+      })
+      continue
+    }
+
+    if (anchor === 'end') {
+      result.push({
+        group: rtl ? 'left' : 'right',
+        magnetRule: MagnetRule.active,
+      })
+      continue
+    }
+
+    if (anchor === 'left') {
+      result.push({
+        group: 'left',
+        magnetRule: MagnetRule.passive,
+        edgeAddable: false,
+      })
+      continue
+    }
+
+    if (anchor === 'right') {
+      result.push({
+        group: 'right',
+        magnetRule: MagnetRule.active,
+      })
+    }
+  }
+  return result
+}
+
+const hasSegmentAnchor = computed(() => props.anchors.includes('segment'))
+
 const getAnchor: GetDefaultAnchor = function () {
   const anchors: AnchorConfig[] = []
   const x = this.x
   const y = this.y
   const width = this.width
   const id = this.id
+  const resolvedAnchors = resolveAnchors(this.isRtl)
 
-  if (props.anchors.includes('left')) {
-    anchors.push({
-      group: 'left',
-      id: `${id}-left`,
-      x: x - width / 2,
+  anchors.push(...resolvedAnchors.map((anchor) => {
+    const group = anchor.group!
+    const isLeft = group === 'left'
+    return {
+      ...anchor,
+      group,
+      id: `${id}-${group}`,
+      x: isLeft ? x - width / 2 : x + width / 2,
       y,
-      magnetRule: MagnetRule.passive,
-      edgeAddable: false,
-    })
-  }
+    }
+  }))
 
-  if (props.anchors.includes('right')) {
-    anchors.push({
-      group: 'right',
-      id: `${id}-right`,
-      x: x + width / 2,
-      y,
-      magnetRule: MagnetRule.active,
-    })
-  }
-
-  if (props.anchors.includes('segment')) {
+  if (hasSegmentAnchor.value) {
     const { items } = this.anchorsContext
     const configList = items
       .map(item => ({

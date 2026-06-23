@@ -8,7 +8,7 @@ import type { Operator } from './static-operator'
 import type { Condition, ConditionItem, NodeProperties } from './types'
 import { createUuid } from '@logicflow/core'
 import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
-import { MagnetRule, useNodeModel } from '@vunk-flow/components/register-node'
+import { MagnetRule, useIsRtl, useNodeModel } from '@vunk-flow/components/register-node'
 import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkfFormItemRenderer } from '@vunk/form/components/form-item-renderer'
 import { computed } from 'vue'
@@ -26,23 +26,27 @@ type ConditionItemCol = __VkfInputCollection.Column<
   __VkAppFormTemplates.FormItem<keyof ConditionItem>
 >
 const node = useNodeModel()
+const isRtl = useIsRtl()
 const { tr } = useLocale()
 
 const getAnchor: __VkAnchorSegment.GetAnchor = function ({
   relative,
 }) {
   const properties = this.properties as unknown as NodeProperties
+  const x = (isRtl?.value ?? false)
+    ? this.x - this.width / 2
+    : this.x + this.width / 2
 
   if (properties.collapsed) {
     return {
-      x: this.x + this.width / 2,
+      x,
       y: this.y,
       magnetRule: MagnetRule.active,
     }
   }
 
   return {
-    x: this.x + this.width / 2,
+    x,
     y: this.y - this.height / 2 + relative.y,
     magnetRule: MagnetRule.active,
   }

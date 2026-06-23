@@ -37,7 +37,7 @@ function createProperties (): NodeProperties {
 <template>
   <VkAppNode
     type="VkAppNodeAiChat" collapse-class="vk-app-node-ai-chat-collapse"
-    :anchors="['left', 'right']"
+    :anchors="['start', 'end']"
   >
     <FormItems></FormItems>
   </VkAppNode>

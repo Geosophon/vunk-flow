@@ -21,7 +21,7 @@ function createProperties (): NodeProperties {
   <VkAppNode
     type="VkAppNodeImageUnderstanding"
     collapse-class="vk-app-node-image-understanding-collapse"
-    :anchors="['left', 'right']"
+    :anchors="['start', 'end']"
     body-gap="var(--gap-m)"
   >
     <FormItems></FormItems>

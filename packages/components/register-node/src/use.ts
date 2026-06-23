@@ -1,4 +1,5 @@
 import type { VueNodeModel } from '@logicflow/vue-node-registry'
+import type { ComputedRef } from 'vue'
 import { inject, type InjectionKey, provide } from 'vue'
 
 const nodeModelInjectKey = '@vunk/flow:nodeModel' as unknown as InjectionKey<VueNodeModel>
@@ -31,4 +32,14 @@ export function useNodeProperties () {
     console.warn('useNodeProperties must be used within a component that provides node properties')
   }
   return properties ?? {}
+}
+
+const isRtlInjectKey = '@vunk/flow:isRtl' as unknown as InjectionKey<ComputedRef<boolean>>
+
+export function initIsRtl (isRtl: ComputedRef<boolean>) {
+  provide(isRtlInjectKey, isRtl)
+}
+
+export function useIsRtl () {
+  return inject(isRtlInjectKey, null)
 }

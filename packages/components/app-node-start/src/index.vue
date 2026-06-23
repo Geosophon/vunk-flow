@@ -14,7 +14,7 @@ const { tr } = useLocale()
 </script>
 
 <template>
-  <VkNodeDefault :type="type" :anchors="['right']">
+  <VkNodeDefault :type="type" :anchors="['end']">
     <template #default="{ node, properties }">
       <VkCollapse
         v-model:title="properties.label"

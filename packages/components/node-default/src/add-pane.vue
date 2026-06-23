@@ -35,6 +35,7 @@ const nodeModel = useNodeModel()
 
 const addPaneRef = ref() as Ref<HTMLDivElement>
 
+const nodeX = useMobxRef(() => nodeModel.x)
 const nodeY = useMobxRef(() => nodeModel.y)
 const nodeHeight = useMobxRef(() => nodeModel.height)
 const nodeEndY = computed(() => nodeY.value + nodeHeight.value / 2)
@@ -42,6 +43,13 @@ const nodeEndY = computed(() => nodeY.value + nodeHeight.value / 2)
 const currentAnchorId = ref<string>()
 const currentAnchor = computed(() => nodeModel.anchors.find(anchor => anchor.id === currentAnchorId.value))
 const currentAnchorSnapshot = shallowRef<AnchorConfig>()
+const currentAnchorSide = computed(() => {
+  const anchor = currentAnchor.value ?? currentAnchorSnapshot.value
+  if (!anchor) {
+    return 'right'
+  }
+  return anchor.x < nodeX.value ? 'left' : 'right'
+})
 const currentAnchorTop = computed(() => {
   if (!currentAnchor.value) {
     return
@@ -81,6 +89,7 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
       v-show="show || true"
       ref="addPaneRef"
       class="vk-node-default-add-pane"
+      :class="`is-${currentAnchorSide}`"
       :style="{
         '--vk-node-default-y': currentAnchorTop,
       }"
@@ -97,11 +106,19 @@ emitterOn('anchor:click', ({ data, nodeModel }) => {
 <style>
 .vk-node-default-add-pane{
   position: absolute;
-  left: 100%;
   width: max-content;
-  margin-left: var(--gap-m);
   top: var(--vk-node-default-y, 0);
   transform: translateY(-50%);
   background: var(--el-fill-color-blank);
+}
+
+.vk-node-default-add-pane.is-right{
+  left: 100%;
+  margin-left: var(--gap-m);
+}
+
+.vk-node-default-add-pane.is-left{
+  right: 100%;
+  margin-right: var(--gap-m);
 }
 </style>
