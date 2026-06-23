@@ -1,6 +1,7 @@
 import type LogicFlow from '@logicflow/core'
 import type { PropType } from 'vue'
 import { sleep } from '@vunk/core/shared/utils-promise'
+import { FitView } from './types'
 
 export const props = {
   modelValue: {
@@ -9,11 +10,8 @@ export const props = {
   },
 
   fitView: {
-    type: [Boolean, Object] as PropType<boolean | {
-      verticalOffset?: number
-      horizontalOffset?: number
-    }>,
-    default: true,
+    type: [Boolean, Object] as PropType<FitView>,
+    default: true as FitView,
   },
 
   fitViewAwait: {
