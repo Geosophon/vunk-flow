@@ -51,7 +51,7 @@ const flowData = ref(renderData)
     >
       <VkNodeDefault
         type="node-default"
-        :anchors="['left']"
+        :anchors="['start']"
       >
         <div class="custom-node-content">
           <div h-200px>

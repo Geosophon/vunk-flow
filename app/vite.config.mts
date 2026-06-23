@@ -19,6 +19,15 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: path.resolve(appRoot, `./dist${env.VITE_BASE_URL}`),
     },
+    esbuild: {
+      tsconfigRaw: {
+        compilerOptions: {
+          experimentalDecorators: true,
+          emitDecoratorMetadata: true,
+        },
+      },
+    },
+
     server: {
       host: '0.0.0.0',
       proxy: {
