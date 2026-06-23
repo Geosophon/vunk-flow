@@ -21,7 +21,7 @@ function createProperties () {
 <template>
   <VkAppNode
     type="VkAppNodeIfElse"
-    :anchors="['left', 'segment']"
+    :anchors="['start', 'segment']"
     collapse-class="vk-app-node-if-else-collapse"
   >
     <FormItems />

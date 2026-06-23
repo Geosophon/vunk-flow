@@ -1,7 +1,7 @@
 <script lang="tsx">
 import type { EventCallback } from '@logicflow/core'
 import type { __VkRegisterEdge } from '@vunk-flow/components/register-edge'
-// import type { RegisterNodeModel } from './Model'
+import type { RegisterNodeModel } from './Model'
 import type { RegisterNodeComponentProps } from './types'
 import { getVueNodeConfig, register } from '@logicflow/vue-node-registry'
 import { useResizeObserver } from '@vueuse/core'
@@ -9,14 +9,14 @@ import { VkAnchorSegmentRenderer } from '@vunk-flow/components/anchor-segment'
 // import { anchorSegmentInjectKey } from '@vunk-flow/components/anchor-segment'
 import { globalRendererKey } from '@vunk-flow/components/menu-singleton'
 import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
-import { useLogicFlow } from '@vunk-flow/composables'
+import { useLogicFlow, useRtl } from '@vunk-flow/composables'
 import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
 import { sleep } from '@vunk/shared/promise'
-import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watchEffect } from 'vue'
+import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch, watchEffect } from 'vue'
 import { emits, props } from './ctx'
 import SetAnchorCtx from './set-anchor-ctx.vue'
-import { initNodeModel, initNodeProperties } from './use'
+import { initIsRtl, initNodeModel, initNodeProperties } from './use'
 
 export default defineComponent({
   name: 'VkRegisterNode',
@@ -106,6 +106,15 @@ export default defineComponent({
 
           const containerRef = ref<HTMLElement>()
           const setContainerRef = e => containerRef.value = e
+
+          const isRtl = useRtl(containerRef)
+          initIsRtl(isRtl)
+          watch(isRtl, (value) => {
+            const node = nodeProps.node as RegisterNodeModel
+            node.isRtl = value
+            node.setIsShowAnchor(false)
+            node.setIsShowAnchor(true)
+          }, { immediate: true })
 
           const isInitalized = ref(false)
           onMounted(async () => {

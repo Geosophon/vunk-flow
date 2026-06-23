@@ -15,7 +15,7 @@ const emit = defineEmits(emits)
 <template>
   <VkAppNode
     :type="type"
-    :anchors="['right']"
+    :anchors="['end']"
     body-gap="var(--gap-m)"
     class="app-node-user-upload"
     :label-readonly="true"

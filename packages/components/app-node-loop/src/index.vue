@@ -26,7 +26,7 @@ function createProperties () {
 <template>
   <VkNodeDefault
     :type="type"
-    :anchors="['left', 'right']"
+    :anchors="['start', 'end']"
     :stop-mousedown-class="['vk-resizable__tl', 'vk-resizable__br', 'el-input']"
     :stop-wheel-class="['register-loop-node__flow', 'vk-register-node-stop-wheel']"
     class="register-loop-node"
