@@ -4,8 +4,8 @@ interface EdgeLike {
   id?: string
   sourceNodeId: string
   targetNodeId: string
-  sourceAnchorId: string
-  targetAnchorId: string
+  sourceAnchorId?: string
+  targetAnchorId?: string
   startPoint?: Partial<LogicFlow.Point>
   endPoint?: Partial<LogicFlow.Point>
   updateStartPoint: (point: LogicFlow.Point) => void
@@ -59,14 +59,14 @@ function updateEdgePath (edge: EdgeLike, graphModel: GraphModelLike) {
   }
 
   const sourceNode = graphModel.getNodeModelById(edge.sourceNodeId)
-  const sourceAnchor = sourceNode?.getAnchorInfo(edge.sourceAnchorId)
+  const sourceAnchor = (edge.sourceAnchorId ? sourceNode?.getAnchorInfo(edge.sourceAnchorId) : undefined)
     || { x: edge.startPoint?.x, y: edge.startPoint?.y }
   if (sourceAnchor.x !== undefined && sourceAnchor.y !== undefined) {
     edge.updateStartPoint({ x: sourceAnchor.x, y: sourceAnchor.y })
   }
 
   const targetNode = graphModel.getNodeModelById(edge.targetNodeId)
-  const targetAnchor = targetNode?.getAnchorInfo(edge.targetAnchorId)
+  const targetAnchor = (edge.targetAnchorId ? targetNode?.getAnchorInfo(edge.targetAnchorId) : undefined)
     || { x: edge.endPoint?.x, y: edge.endPoint?.y }
   if (targetAnchor.x !== undefined && targetAnchor.y !== undefined) {
     edge.updateEndPoint({ x: targetAnchor.x, y: targetAnchor.y })
@@ -92,6 +92,7 @@ function remapEdgeAnchorIds (
 ) {
   edges.forEach((edge) => {
     const currentAnchorId = edge[anchorIdKey]
+    if (!currentAnchorId) return
     const previousAnchor = previousById.get(currentAnchorId)
     if (!previousAnchor?.semanticGroup) {
       return
