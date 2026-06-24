@@ -4,7 +4,7 @@ import type { AnchorConfig } from './types'
 import { EventType, formatData } from '@logicflow/core'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
 import { has, mapKeys, set } from 'lodash-es'
-import { action, toJS } from 'mobx'
+import { action, makeObservable, toJS } from 'mobx'
 import { MagnetRule } from './const'
 
 export type RegisterNodeTranslate = (path: string, fallback: string) => string
@@ -13,6 +13,14 @@ export class RegisterNodeModel extends VueNodeModel {
   anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
   isRtl = false
   ruleTranslate?: RegisterNodeTranslate
+
+  constructor (...args: any[]) {
+    super(...(args as [any, any]))
+    makeObservable(this, {
+      setProperty: action,
+      setProperties: action,
+    })
+  }
 
   translate (path: string, fallback: string) {
     return this.ruleTranslate?.(path, fallback) ?? fallback
@@ -30,13 +38,13 @@ export class RegisterNodeModel extends VueNodeModel {
     })
   }
 
-  @action setProperty (key: string, val: any): void {
+  setProperty (key: string, val: any): void {
     const preProperties = toJS(this.properties)
     set(this.properties, key, formatData(val))
     this.emitPropertiesChange(preProperties, [key])
   }
 
-  @action setProperties (properties: Record<string, any>): void {
+  setProperties (properties: Record<string, any>): void {
     const preProperties = toJS(this.properties)
     const nextProperties = formatData(properties)
     const updateKeys: string[] = []
