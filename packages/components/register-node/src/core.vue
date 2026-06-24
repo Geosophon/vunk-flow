@@ -1,6 +1,5 @@
 <script lang="tsx">
 import type { EventCallback } from '@logicflow/core'
-import type { __VkRegisterEdge } from '@vunk-flow/components/register-edge'
 import type { RegisterNodeModel } from './Model'
 import type { RegisterNodeComponentProps } from './types'
 import { getVueNodeConfig, register } from '@logicflow/vue-node-registry'
@@ -12,6 +11,7 @@ import { nodeSegmentInjectKey } from '@vunk-flow/components/node-segment'
 import { useLogicFlow, useRtl } from '@vunk-flow/composables'
 import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkSpreadTo } from '@vunk/core/components/spread-to'
+import { syncEdgesBySemanticAnchor, updateEdgesByNode } from '@vunk-flow/shared/lf'
 import { sleep } from '@vunk/shared/promise'
 import { defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, watch, watchEffect } from 'vue'
 import { emits, props } from './ctx'
@@ -109,11 +109,15 @@ export default defineComponent({
 
           const isRtl = useRtl(containerRef)
           initIsRtl(isRtl)
-          watch(isRtl, (value) => {
+          watch(isRtl, (value, oldValue) => {
             const node = nodeProps.node as RegisterNodeModel
+            if (oldValue !== undefined && oldValue !== value) {
+              syncEdgesBySemanticAnchor(node, oldValue, value)
+            }
             node.isRtl = value
             node.setIsShowAnchor(false)
             node.setIsShowAnchor(true)
+            updateEdgesByNode(node)
           }, { immediate: true })
 
           const isInitalized = ref(false)
@@ -142,17 +146,7 @@ export default defineComponent({
               )
             }
 
-            nodeProps.node.outgoing.edges.forEach((
-              edge: __VkRegisterEdge.RegisterEdgeModel,
-            ) => {
-              edge.updatePathByAnchor?.()
-            })
-
-            nodeProps.node.incoming.edges.forEach((
-              edge: __VkRegisterEdge.RegisterEdgeModel,
-            ) => {
-              edge.updatePathByAnchor?.()
-            })
+            updateEdgesByNode(nodeProps.node as RegisterNodeModel)
           })
 
           /* 阻止 drag */
