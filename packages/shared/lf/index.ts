@@ -1,5 +1,109 @@
 import type LogicFlow from '@logicflow/core'
 
+interface EdgeLike {
+  id?: string
+  sourceNodeId: string
+  targetNodeId: string
+  sourceAnchorId: string
+  targetAnchorId: string
+  startPoint?: Partial<LogicFlow.Point>
+  endPoint?: Partial<LogicFlow.Point>
+  updateStartPoint: (point: LogicFlow.Point) => void
+  updateEndPoint: (point: LogicFlow.Point) => void
+  updatePathByAnchor?: () => void
+}
+
+interface AnchorLike {
+  id?: string
+  semanticGroup?: string
+}
+
+interface GraphNodeLike {
+  getAnchorInfo: (anchorId: string) => LogicFlow.Point | undefined
+}
+
+interface GraphModelLike {
+  getNodeModelById: (id: string) => GraphNodeLike | undefined
+  getAnchorIncomingEdge: (anchorId: string) => EdgeLike[] | undefined
+  getAnchorOutgoingEdge: (anchorId: string) => EdgeLike[] | undefined
+}
+
+interface NodeLike {
+  graphModel: GraphModelLike
+  isRtl: boolean
+  getDefaultAnchor: () => AnchorLike[]
+  outgoing: {
+    edges: EdgeLike[]
+  }
+  incoming: {
+    edges: EdgeLike[]
+  }
+}
+
+function uniqueEdges (edges: EdgeLike[]) {
+  return Array.from(new Set(edges))
+}
+
+function collectUpdatedEdgeIds (edges: EdgeLike[]) {
+  return Array.from(new Set(
+    edges
+      .map(edge => edge.id)
+      .filter((id): id is string => Boolean(id)),
+  ))
+}
+
+function updateEdgePath (edge: EdgeLike, graphModel: GraphModelLike) {
+  if (edge.updatePathByAnchor) {
+    edge.updatePathByAnchor()
+    return
+  }
+
+  const sourceNode = graphModel.getNodeModelById(edge.sourceNodeId)
+  const sourceAnchor = sourceNode?.getAnchorInfo(edge.sourceAnchorId)
+    || { x: edge.startPoint?.x, y: edge.startPoint?.y }
+  if (sourceAnchor.x !== undefined && sourceAnchor.y !== undefined) {
+    edge.updateStartPoint({ x: sourceAnchor.x, y: sourceAnchor.y })
+  }
+
+  const targetNode = graphModel.getNodeModelById(edge.targetNodeId)
+  const targetAnchor = targetNode?.getAnchorInfo(edge.targetAnchorId)
+    || { x: edge.endPoint?.x, y: edge.endPoint?.y }
+  if (targetAnchor.x !== undefined && targetAnchor.y !== undefined) {
+    edge.updateEndPoint({ x: targetAnchor.x, y: targetAnchor.y })
+  }
+}
+
+function getAnchorSnapshots (node: NodeLike, rtl: boolean) {
+  const previousRtl = node.isRtl
+  node.isRtl = rtl
+  const anchors = node.getDefaultAnchor().map(anchor => ({
+    id: anchor.id,
+    semanticGroup: anchor.semanticGroup,
+  }))
+  node.isRtl = previousRtl
+  return anchors
+}
+
+function remapEdgeAnchorIds (
+  edges: EdgeLike[],
+  previousById: Map<string, AnchorLike>,
+  nextBySemantic: Map<string, AnchorLike>,
+  anchorIdKey: 'sourceAnchorId' | 'targetAnchorId',
+) {
+  edges.forEach((edge) => {
+    const currentAnchorId = edge[anchorIdKey]
+    const previousAnchor = previousById.get(currentAnchorId)
+    if (!previousAnchor?.semanticGroup) {
+      return
+    }
+
+    const nextAnchor = nextBySemantic.get(previousAnchor.semanticGroup)
+    if (nextAnchor?.id && nextAnchor.id !== currentAnchorId) {
+      edge[anchorIdKey] = nextAnchor.id
+    }
+  })
+}
+
 // 使用示例： updateEdgesByAnchor(lf, 'node123_anchor_left')
 export function updateEdgesByAnchor (
   lf: LogicFlow,
@@ -8,34 +112,48 @@ export function updateEdgesByAnchor (
   if (!anchorId)
     return []
 
-  const graphModel = lf.graphModel
-  // 取到所有以该 anchor 为终点/起点的边（返回的是 edge model 实例数组）
+  const graphModel = lf.graphModel as unknown as GraphModelLike
   const incoming = graphModel.getAnchorIncomingEdge(anchorId) || []
   const outgoing = graphModel.getAnchorOutgoingEdge(anchorId) || []
+  const edges = uniqueEdges([...incoming, ...outgoing])
 
-  const updatedEdgeIds: string[] = []
+  edges.forEach(edge => updateEdgePath(edge, graphModel))
+  return collectUpdatedEdgeIds(edges)
+}
 
-  // 更新所有以此 anchor 为终点的边（targetAnchorId === anchorId）
-  incoming.forEach((edge) => {
-    const targetNode = graphModel.getNodeModelById(edge.targetNodeId)
-    // 优先通过节点模型拿到 anchor info（坐标）
-    const anchorInfo = targetNode?.getAnchorInfo(edge.targetAnchorId) || { x: edge.endPoint?.x, y: edge.endPoint?.y }
-    if (anchorInfo && (anchorInfo.x !== undefined && anchorInfo.y !== undefined)) {
-      edge.updateEndPoint({ x: anchorInfo.x, y: anchorInfo.y })
-      edge.id && updatedEdgeIds.push(edge.id)
-    }
-  })
+export function updateEdgesByNode (node: NodeLike) {
+  const edges = uniqueEdges([
+    ...node.outgoing.edges,
+    ...node.incoming.edges,
+  ])
 
-  // 更新所有以此 anchor 为起点的边（sourceAnchorId === anchorId）
-  outgoing.forEach((edge) => {
-    const sourceNode = graphModel.getNodeModelById(edge.sourceNodeId)
-    const anchorInfo = sourceNode?.getAnchorInfo(edge.sourceAnchorId) || { x: edge.startPoint?.x, y: edge.startPoint?.y }
-    if (anchorInfo && (anchorInfo.x !== undefined && anchorInfo.y !== undefined)) {
-      edge.updateStartPoint({ x: anchorInfo.x, y: anchorInfo.y })
-      edge.id && updatedEdgeIds.push(edge.id)
-    }
-  })
+  edges.forEach(edge => updateEdgePath(edge, node.graphModel))
+  return collectUpdatedEdgeIds(edges)
+}
 
-  // 返回已经更新的 edge id 列表（方便做日志或触发其他处理）
-  return Array.from(new Set(updatedEdgeIds))
+export function syncEdgesBySemanticAnchor (
+  node: NodeLike,
+  fromRtl: boolean,
+  toRtl: boolean,
+) {
+  const previousAnchors = getAnchorSnapshots(node, fromRtl)
+  const nextAnchors = getAnchorSnapshots(node, toRtl)
+  const previousById = new Map(
+    previousAnchors
+      .filter(anchor => anchor.id)
+      .map(anchor => [anchor.id!, anchor]),
+  )
+  const nextBySemantic = new Map(
+    nextAnchors
+      .filter(anchor => anchor.id && anchor.semanticGroup)
+      .map(anchor => [anchor.semanticGroup!, anchor]),
+  )
+
+  remapEdgeAnchorIds(node.outgoing.edges, previousById, nextBySemantic, 'sourceAnchorId')
+  remapEdgeAnchorIds(node.incoming.edges, previousById, nextBySemantic, 'targetAnchorId')
+
+  return collectUpdatedEdgeIds(uniqueEdges([
+    ...node.outgoing.edges,
+    ...node.incoming.edges,
+  ]))
 }

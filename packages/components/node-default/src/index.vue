@@ -14,6 +14,7 @@ defineEmits(emits)
 
 interface ResolvedAnchor {
   group: 'left' | 'right'
+  semanticGroup: 'start' | 'end' | 'left' | 'right'
   magnetRule?: AnchorConfig['magnetRule']
   edgeAddable?: boolean
 }
@@ -28,6 +29,7 @@ function resolveAnchors (rtl: boolean) {
     if (anchor === 'start') {
       result.push({
         group: rtl ? 'right' : 'left',
+        semanticGroup: 'start',
         magnetRule: MagnetRule.passive,
         edgeAddable: false,
       })
@@ -37,6 +39,7 @@ function resolveAnchors (rtl: boolean) {
     if (anchor === 'end') {
       result.push({
         group: rtl ? 'left' : 'right',
+        semanticGroup: 'end',
         magnetRule: MagnetRule.active,
       })
       continue
@@ -45,6 +48,7 @@ function resolveAnchors (rtl: boolean) {
     if (anchor === 'left') {
       result.push({
         group: 'left',
+        semanticGroup: 'left',
         magnetRule: MagnetRule.passive,
         edgeAddable: false,
       })
@@ -54,6 +58,7 @@ function resolveAnchors (rtl: boolean) {
     if (anchor === 'right') {
       result.push({
         group: 'right',
+        semanticGroup: 'right',
         magnetRule: MagnetRule.active,
       })
     }
