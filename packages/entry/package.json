@@ -1,11 +1,14 @@
 {
   "name": "@vunk/flow",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "",
   "author": "",
   "license": "ISC",
   "keywords": [],
   "main": "index.ts",
+  "peerDependencies": {
+    "mobx": "5.x"
+  },
   "scripts": {
     "build": "run-p build:es build:types",
     "build:es": "vite build",

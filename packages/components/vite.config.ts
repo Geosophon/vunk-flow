@@ -36,8 +36,10 @@ export default defineConfig(async () => {
         output: {
           exports: 'named',
         },
+        
       },
     },
+    
     css: {
       preprocessorOptions: {
         scss: {
@@ -48,6 +50,16 @@ export default defineConfig(async () => {
         },
       },
     },
+
+    esbuild: {
+      tsconfigRaw: {
+        compilerOptions: {
+          experimentalDecorators: true,
+          emitDecoratorMetadata: true,
+        },
+      },
+    },
+
     plugins: [
       vue(),
       vueJsx(),
