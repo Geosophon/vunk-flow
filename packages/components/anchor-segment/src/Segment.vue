@@ -45,9 +45,6 @@ watchEffect(read)
 watch(nodePosition, read, { deep: true })
 
 function read () {
-
-  console.log('read anchor segment', props.id, nodePosition.value)
-  
   const data = props.getAnchor!.call(node, {
     id: props.id,
     relative: getRelativePosition(),
