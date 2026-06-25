@@ -19,7 +19,7 @@ interface ResolvedAnchor {
   edgeAddable?: boolean
 }
 
-function resolveAnchors (rtl: boolean) {
+function resolveAnchors(rtl: boolean) {
   const result: ResolvedAnchor[] = []
   for (const anchor of props.anchors) {
     if (anchor === 'segment') {
@@ -105,34 +105,24 @@ const getAnchor: GetDefaultAnchor = function () {
 </script>
 
 <template>
-  <VkRegisterNode
-    :type="props.type"
-    :get-default-anchor="getDefaultAnchor ?? getAnchor"
-    :content-class="{
-      'vk-node-default': true,
-    }"
-  >
+  <VkRegisterNode :type="props.type" :get-default-anchor="getDefaultAnchor ?? getAnchor" :content-class="{
+    'vk-node-default': true,
+  }">
     <template #default="slotProps">
       <slot v-bind="slotProps">
         <div :style="{ width: '300px', height: '200px' }">
         </div>
       </slot>
 
-      <AddPane
-        :node-id="slotProps.node.id"
-        :model-value="anchorPaneVisible"
-        @update:model-value="$emit('update:anchorPaneVisible', $event)"
-      >
+      <AddPane :node-id="slotProps.node.id" :model-value="anchorPaneVisible"
+        @update:model-value="$emit('update:anchorPaneVisible', $event)">
         <template #default="{ el, visible, anchor }">
-          <slot
-            name="anchor_pane"
-            v-bind="{
-              ...slotProps,
-              el,
-              visible,
-              anchor,
-            }"
-          ></slot>
+          <slot name="anchor_pane" v-bind="{
+            ...slotProps,
+            el,
+            visible,
+            anchor,
+          }"></slot>
         </template>
       </AddPane>
     </template>
