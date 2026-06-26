@@ -7,6 +7,7 @@ export function dndAddStart (
   fromNodeId?: string,
   anchorId?: string,
   mousedownEvent?: MouseEvent,
+  isRtl?: boolean,
 ) {
   lf.dnd.startDrag(nodeConfig)
 
@@ -22,19 +23,27 @@ export function dndAddStart (
     const data = e.data
     const upEvent: MouseEvent = (e as NormalObject).e
 
-    lf.graphModel.addEdge({ // 添加连线
+    const targetNode = lf.graphModel.getNodeModelById(data.id)
+    const targetAnchorId = targetNode?.anchors.find(anchor => anchor.magnetRule === 'passive')?.id
+    const edgeConfig: LogicFlow.EdgeConfig = {
       sourceNodeId: fromNode.id,
       targetNodeId: data.id,
       sourceAnchorId: anchorId,
-    })
+    }
+    if (targetAnchorId) {
+      edgeConfig.targetAnchorId = targetAnchorId
+    }
 
-    // 如果 downEvent 和 upEvent 的位置太近，则视为点击事件, 将节点向右偏移一段距离
+    lf.graphModel.addEdge(edgeConfig) // 添加连线
+
+    // 如果 downEvent 和 upEvent 的位置太近，则视为点击事件, 将节点向偏移一段距离
     if (
       mousedownEvent && upEvent
       && Math.abs(mousedownEvent.clientX - upEvent.clientX) < 5
       && Math.abs(mousedownEvent.clientY - upEvent.clientY) < 5
     ) {
-      lf.graphModel.moveNode(data.id, 250, 0)
+      const offsetX = isRtl ? -250 : 250
+      lf.graphModel.moveNode(data.id, offsetX, 0)
     }
 
     // 清除选中状态

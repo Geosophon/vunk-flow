@@ -19,18 +19,19 @@ const NodeMenu = defineAsyncComponent(() => import('@/workflow/node-menu'))
 
 const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const { x, y, width, id } = this
+  const startIsLeft = !this.isRtl
 
   return [
     {
-      id: `${id}-left`,
-      x: x - width / 2,
+      id: `${id}-start`,
+      x: startIsLeft ? x - width / 2 : x + width / 2,
       y,
       magnetRule: MagnetRule.passive,
       edgeAddable: false,
     },
     {
-      id: `${id}-right`,
-      x: x + width / 2,
+      id: `${id}-end`,
+      x: startIsLeft ? x + width / 2 : x - width / 2,
       y,
       magnetRule: MagnetRule.active,
     },

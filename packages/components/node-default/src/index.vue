@@ -13,8 +13,8 @@ const props = defineProps(dProps)
 defineEmits(emits)
 
 interface ResolvedAnchor {
-  group: 'left' | 'right'
-  semanticGroup: 'start' | 'end' | 'left' | 'right'
+  side: 'left' | 'right'
+  idGroup: 'start' | 'end' | 'left' | 'right'
   magnetRule?: AnchorConfig['magnetRule']
   edgeAddable?: boolean
 }
@@ -28,8 +28,8 @@ function resolveAnchors(rtl: boolean) {
 
     if (anchor === 'start') {
       result.push({
-        group: rtl ? 'right' : 'left',
-        semanticGroup: 'start',
+        side: rtl ? 'right' : 'left',
+        idGroup: 'start',
         magnetRule: MagnetRule.passive,
         edgeAddable: false,
       })
@@ -38,8 +38,8 @@ function resolveAnchors(rtl: boolean) {
 
     if (anchor === 'end') {
       result.push({
-        group: rtl ? 'left' : 'right',
-        semanticGroup: 'end',
+        side: rtl ? 'left' : 'right',
+        idGroup: 'end',
         magnetRule: MagnetRule.active,
       })
       continue
@@ -47,8 +47,8 @@ function resolveAnchors(rtl: boolean) {
 
     if (anchor === 'left') {
       result.push({
-        group: 'left',
-        semanticGroup: 'left',
+        side: 'left',
+        idGroup: 'left',
         magnetRule: MagnetRule.passive,
         edgeAddable: false,
       })
@@ -57,8 +57,8 @@ function resolveAnchors(rtl: boolean) {
 
     if (anchor === 'right') {
       result.push({
-        group: 'right',
-        semanticGroup: 'right',
+        side: 'right',
+        idGroup: 'right',
         magnetRule: MagnetRule.active,
       })
     }
@@ -76,13 +76,11 @@ const getAnchor: GetDefaultAnchor = function () {
   const id = this.id
   const resolvedAnchors = resolveAnchors(this.isRtl)
 
-  anchors.push(...resolvedAnchors.map((anchor) => {
-    const group = anchor.group!
-    const isLeft = group === 'left'
+  anchors.push(...resolvedAnchors.map(({ side, idGroup, ...anchor }) => {
+    const isLeft = side === 'left'
     return {
       ...anchor,
-      group,
-      id: `${id}-${group}`,
+      id: `${id}-${idGroup}`,
       x: isLeft ? x - width / 2 : x + width / 2,
       y,
     }

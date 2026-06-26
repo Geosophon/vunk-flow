@@ -7,6 +7,7 @@ import type { PropType } from 'vue'
 import { ChromeFilled } from '@element-plus/icons-vue'
 import { useLogicFlow } from '@vunk-flow/composables'
 import { useLocale } from '@vunk-flow/composables/element-plus'
+import { RegisterNodeModel } from '@vunk-flow/components/register-node'
 import { VkAvatar } from '@vunk/plus/components/avatar'
 import { isCallable } from '@vunk/shared/function'
 import { ElText } from 'element-plus'
@@ -58,6 +59,7 @@ function handleNodeMousedown (
     props.node?.id,
     props.anchor?.id,
     event,
+    (props.node as RegisterNodeModel | null)?.isRtl,
   )
 }
 </script>

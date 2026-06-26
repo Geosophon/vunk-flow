@@ -32,7 +32,7 @@ const renderData = {
       type: 'polyline', // 边类型
       sourceNodeId: '50', // 起始节点Id
       targetNodeId: '21', // 目标节点Id
-      targetAnchorId: '21-left',
+      targetAnchorId: '21-start',
     },
   ],
 }

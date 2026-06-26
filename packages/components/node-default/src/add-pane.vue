@@ -54,7 +54,7 @@ const currentAnchorTop = computed(() => {
   if (!currentAnchor.value) {
     return
   }
-  if (currentAnchor.value.group === 'right') {
+  if (currentAnchorSide.value === 'right') {
     return '50%'
   }
   return `${nodeHeight.value - (nodeEndY.value - currentAnchor.value.y)}px`

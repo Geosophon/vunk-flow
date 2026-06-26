@@ -1,7 +1,8 @@
 <script setup>
-import { en as vkEn, zhCn as vkZhCn } from '@vunk-flow/locale'
+import { ar as vkAr, en as vkEn, zhCn as vkZhCn } from '@vunk-flow/locale'
 import elEn from 'element-plus/dist/locale/en.mjs'
 import elZhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import elAr from 'element-plus/dist/locale/ar.mjs'
 import { computed, onMounted, provide, ref } from 'vue'
 import { useInitTheme } from '@/composables'
 import { appLocaleContextKey } from '@/composables/use-app-locale'
@@ -14,6 +15,10 @@ const locales = {
   'en': {
     ...elEn,
     ...vkEn,
+  },
+  'ar': {
+    ...elAr,
+    ...vkAr,
   },
 }
 const language = ref('zh-cn')

@@ -13,11 +13,6 @@ interface EdgeLike {
   updatePathByAnchor?: () => void
 }
 
-interface AnchorLike {
-  id?: string
-  semanticGroup?: string
-}
-
 interface GraphNodeLike {
   getAnchorInfo: (anchorId: string) => LogicFlow.Point | undefined
 }
@@ -31,7 +26,6 @@ interface GraphModelLike {
 interface NodeLike {
   graphModel: GraphModelLike
   isRtl: boolean
-  getDefaultAnchor: () => AnchorLike[]
   outgoing: {
     edges: EdgeLike[]
   }
@@ -73,39 +67,7 @@ function updateEdgePath (edge: EdgeLike, graphModel: GraphModelLike) {
   }
 }
 
-function getAnchorSnapshots (node: NodeLike, rtl: boolean) {
-  const previousRtl = node.isRtl
-  node.isRtl = rtl
-  const anchors = node.getDefaultAnchor().map(anchor => ({
-    id: anchor.id,
-    semanticGroup: anchor.semanticGroup,
-  }))
-  node.isRtl = previousRtl
-  return anchors
-}
-
-function remapEdgeAnchorIds (
-  edges: EdgeLike[],
-  previousById: Map<string, AnchorLike>,
-  nextBySemantic: Map<string, AnchorLike>,
-  anchorIdKey: 'sourceAnchorId' | 'targetAnchorId',
-) {
-  edges.forEach((edge) => {
-    const currentAnchorId = edge[anchorIdKey]
-    if (!currentAnchorId) return
-    const previousAnchor = previousById.get(currentAnchorId)
-    if (!previousAnchor?.semanticGroup) {
-      return
-    }
-
-    const nextAnchor = nextBySemantic.get(previousAnchor.semanticGroup)
-    if (nextAnchor?.id && nextAnchor.id !== currentAnchorId) {
-      edge[anchorIdKey] = nextAnchor.id
-    }
-  })
-}
-
-// 使用示例： updateEdgesByAnchor(lf, 'node123_anchor_left')
+// 使用示例： updateEdgesByAnchor(lf, 'node123_anchor')
 export function updateEdgesByAnchor (
   lf: LogicFlow,
   anchorId?: string,
@@ -130,31 +92,4 @@ export function updateEdgesByNode (node: NodeLike) {
 
   edges.forEach(edge => updateEdgePath(edge, node.graphModel))
   return collectUpdatedEdgeIds(edges)
-}
-
-export function syncEdgesBySemanticAnchor (
-  node: NodeLike,
-  fromRtl: boolean,
-  toRtl: boolean,
-) {
-  const previousAnchors = getAnchorSnapshots(node, fromRtl)
-  const nextAnchors = getAnchorSnapshots(node, toRtl)
-  const previousById = new Map(
-    previousAnchors
-      .filter(anchor => anchor.id)
-      .map(anchor => [anchor.id!, anchor]),
-  )
-  const nextBySemantic = new Map(
-    nextAnchors
-      .filter(anchor => anchor.id && anchor.semanticGroup)
-      .map(anchor => [anchor.semanticGroup!, anchor]),
-  )
-
-  remapEdgeAnchorIds(node.outgoing.edges, previousById, nextBySemantic, 'sourceAnchorId')
-  remapEdgeAnchorIds(node.incoming.edges, previousById, nextBySemantic, 'targetAnchorId')
-
-  return collectUpdatedEdgeIds(uniqueEdges([
-    ...node.outgoing.edges,
-    ...node.incoming.edges,
-  ]))
 }

@@ -54,6 +54,11 @@ async function handleChangeData () {
 
 function handleLanguageChange (value: AppLanguage) {
   setLanguage(value)
+  if (value === 'ar') {
+    textDir.value = 'rtl'
+  } else {
+    textDir.value = 'ltr'
+  }
 }
 </script>
 
@@ -75,6 +80,12 @@ function handleLanguageChange (value: AppLanguage) {
               @click="handleLanguageChange('en')"
             >
               English
+            </ElButton>
+            <ElButton
+              :type="language === 'ar' ? 'primary' : 'default'"
+              @click="handleLanguageChange('ar')"
+            >
+              العربية
             </ElButton>
           </ElButtonGroup>
 
