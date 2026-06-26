@@ -10,11 +10,6 @@ export interface RegisterNodeComponentProps {
 
 export interface AnchorConfig extends Model.AnchorConfig {
 
-  /**
-   * @description 语义锚点分组。用于在物理方位变化时，仍能找到同一业务语义的锚点。
-   */
-  semanticGroup?: string
-
   magnetRule?: MagnetRule
 
   /**

@@ -13,11 +13,12 @@ defineOptions({
 
 const getDefaultAnchor: __VkRegisterNode.GetDefaultAnchor = function () {
   const { x, y, width, id } = this
+  const endIsLeft = this.isRtl
 
   return [
     {
-      id: `${id}-right`,
-      x: x + width / 2,
+      id: `${id}-end`,
+      x: endIsLeft ? x - width / 2 : x + width / 2,
       y,
       magnetRule: MagnetRule.active,
 

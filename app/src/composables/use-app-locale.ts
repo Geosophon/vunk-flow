@@ -1,7 +1,7 @@
 import type { InjectionKey, Ref } from 'vue'
 import { inject } from 'vue'
 
-export type AppLanguage = 'zh-cn' | 'en'
+export type AppLanguage = 'zh-cn' | 'en' | 'ar'
 
 export interface AppLocaleContext {
   language: Ref<AppLanguage>

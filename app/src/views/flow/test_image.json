@@ -90,8 +90,8 @@
       "properties": {},
       "sourceNodeId": "8d022a76-aefd-4096-9af1-debad581e0fd",
       "targetNodeId": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf",
-      "sourceAnchorId": "8d022a76-aefd-4096-9af1-debad581e0fd-right",
-      "targetAnchorId": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf-left",
+      "sourceAnchorId": "8d022a76-aefd-4096-9af1-debad581e0fd-end",
+      "targetAnchorId": "208ac474-2c96-4eae-95c9-5b4f4cf9cddf-start",
       "startPoint": {
         "x": -630.1250233018355,
         "y": 65.89812414782034
