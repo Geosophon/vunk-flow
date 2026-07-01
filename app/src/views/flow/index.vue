@@ -10,9 +10,16 @@ import { useLocale } from '@vunk-flow/composables/element-plus'
 import { VkDuplexCalc } from '@vunk/core'
 import { useDeferred } from '@vunk/core/composables'
 import { useTextDirection } from '@vueuse/core'
+import { nextTick, ref } from 'vue'
 import { type AppLanguage, useAppLocale } from '@/composables'
 import Registers from './registers'
 import test_image from './test_image.json'
+
+type TextDirection = 'ltr' | 'rtl'
+
+interface DagreExtension {
+  layout: () => Promise<void>
+}
 
 const { language, setLanguage } = useAppLocale()
 const { tr } = useLocale()
@@ -21,15 +28,8 @@ const lfDef = useDeferred<LogicFlow>()
 const fitView = { horizontalOffset: 200, verticalOffset: 200 }
 
 const textDir = useTextDirection({ selector: 'html', initialValue: 'ltr' })
-
-// const defaultData: LogicFlow.GraphConfigData = {
-//   nodes: [
-//     VkAppNodeUserUploadConst.defaultNode,
-//     VkAppNodeIfElseConst.createDefaultNode(),
-//     VkAppNodeIfElseConst.createDefaultNode(),
-//   ],
-// }
-const defaultData: LogicFlow.GraphConfigData = test_image
+const flowData = ref<LogicFlow.GraphConfigData>(cloneGraphData(test_image))
+const dagreExampleData = createDagreExampleData()
 function handleSave () {
   formsDef.value.validate()
     .then(() => {
@@ -52,6 +52,27 @@ async function handleChangeData () {
   })
 }
 
+async function handleAutoLayout () {
+  const lf = await lfDef.promise
+  const dagre = resolveDagreExtension(lf)
+  if (!dagre) {
+    return
+  }
+  await dagre.layout()
+}
+
+async function handleLoadDagreExample (direction: TextDirection) {
+  const lf = await lfDef.promise
+  lf.once('graph:rendered', async () => {
+    await nextTick()
+    await waitForFrame()
+    await handleAutoLayout()
+  })
+
+  textDir.value = direction
+  flowData.value = cloneGraphData(dagreExampleData)
+}
+
 function handleLanguageChange (value: AppLanguage) {
   setLanguage(value)
   if (value === 'ar') {
@@ -59,6 +80,70 @@ function handleLanguageChange (value: AppLanguage) {
   } else {
     textDir.value = 'ltr'
   }
+}
+
+function createDagreExampleData (): LogicFlow.GraphConfigData {
+  const uploadStart = cloneGraphData(VkAppNodeUserUploadConst.createDefaultNode())
+  uploadStart.id = 'dagre-demo-upload-start'
+  uploadStart.x = 0
+  uploadStart.y = 0
+  uploadStart.properties.label = '上传文件'
+
+  const branch = cloneGraphData(VkAppNodeIfElseConst.createDefaultNode())
+  branch.id = 'dagre-demo-branch'
+  branch.x = 0
+  branch.y = 0
+  branch.properties.label = '格式判断'
+
+  const uploadEnd = cloneGraphData(VkAppNodeUserUploadConst.createDefaultNode())
+  uploadEnd.id = 'dagre-demo-upload-end'
+  uploadEnd.x = 0
+  uploadEnd.y = 0
+  uploadEnd.properties.label = '结果落库'
+
+  return {
+    nodes: [
+      uploadStart,
+      branch,
+      uploadEnd,
+    ],
+    edges: [
+      {
+        id: 'dagre-demo-edge-start-branch',
+        type: 'VkEdgeMaxkb',
+        sourceNodeId: uploadStart.id,
+        targetNodeId: branch.id,
+        sourceAnchorId: `${uploadStart.id}-end`,
+        targetAnchorId: `${branch.id}-start`,
+        properties: {},
+      },
+      {
+        id: 'dagre-demo-edge-branch-end',
+        type: 'VkEdgeMaxkb',
+        sourceNodeId: branch.id,
+        targetNodeId: uploadEnd.id,
+        sourceAnchorId: `${branch.id}-end`,
+        targetAnchorId: `${uploadEnd.id}-start`,
+        properties: {},
+      },
+    ],
+  }
+}
+
+function cloneGraphData<T> (data: T): T {
+  return JSON.parse(JSON.stringify(data)) as T
+}
+
+function waitForFrame () {
+  return new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
+}
+
+function resolveDagreExtension (lf: LogicFlow): DagreExtension | null {
+  const extension = lf.extension.dagre as Partial<DagreExtension> | undefined
+  if (typeof extension?.layout !== 'function') {
+    return null
+  }
+  return extension as DagreExtension
 }
 </script>
 
@@ -103,6 +188,18 @@ function handleLanguageChange (value: AppLanguage) {
               RTL
             </ElButton>
           </ElButtonGroup>
+
+          <ElButtonGroup>
+            <ElButton @click="handleLoadDagreExample('ltr')">
+              Dagre LTR 用例
+            </ElButton>
+            <ElButton @click="handleLoadDagreExample('rtl')">
+              Dagre RTL 用例
+            </ElButton>
+            <ElButton @click="handleAutoLayout">
+              自动布局
+            </ElButton>
+          </ElButtonGroup>
         </div>
 
         <div sk-flex="row-center-center" gap-8px>
@@ -123,13 +220,14 @@ function handleLanguageChange (value: AppLanguage) {
     </template>
     <template #two>
       <VkAppFlow
+        :dir="textDir"
         :forms-ref="formsDef.resolve"
         @load="lfDef.resolve($event.lf)"
       >
         <Registers />
 
         <VkLogicFlowRender
-          :model-value="defaultData"
+          :model-value="flowData"
           :fit-view="fitView"
         ></VkLogicFlowRender>
 
