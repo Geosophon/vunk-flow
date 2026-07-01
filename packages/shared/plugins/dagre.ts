@@ -16,8 +16,8 @@ function resolveNodeSize(node: BaseNodeModel): [number, number] {
     width?: number
     height?: number
   } | undefined
-  const width = properties?.width ?? node.width ?? 1
-  const height = properties?.height ?? node.height ?? 1
+  const width = node.width || properties?.width || 1
+  const height = node.height || properties?.height || 1
   return [Math.max(width, 1), Math.max(height, 1)]
 }
 
