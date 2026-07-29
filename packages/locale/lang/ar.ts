@@ -3,6 +3,7 @@ const ar = {
     common: {
       copy: 'نسخ',
       delete: 'حذف',
+      rename: 'إعادة تسمية',
       type: 'النوع',
       description: 'الوصف',
     },

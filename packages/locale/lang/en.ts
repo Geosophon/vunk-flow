@@ -3,6 +3,7 @@ const en = {
     common: {
       copy: 'Copy',
       delete: 'Delete',
+      rename: 'Rename',
       type: 'Type',
       description: 'Description',
     },

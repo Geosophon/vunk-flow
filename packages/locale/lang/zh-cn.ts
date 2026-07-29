@@ -3,6 +3,7 @@ const zhCn = {
     common: {
       copy: '复制',
       delete: '删除',
+      rename: '重命名',
       type: '类型',
       description: '描述',
     },
