@@ -7,6 +7,7 @@ import { VkAvatar } from '@vunk/plus/components/avatar'
 import { ElCollapseTransition } from 'element-plus'
 import { h } from 'vue'
 import { props as dProps, emits } from './ctx'
+import { initCollapse } from './use'
 
 defineOptions({
   name: 'VkCollapse',
@@ -23,6 +24,9 @@ const title = useModelComputed({
   key: 'title',
   default: '',
 }, props, emit)
+
+const { titleEditable } = initCollapse()
+
 
 function expandRender () {
   return h(VkAvatar, {
@@ -62,6 +66,7 @@ function expandRender () {
             <slot name="header__icon"></slot>
             <VkfEditableText
               v-model="title"
+              v-model:editable="titleEditable"
               class="vk-collapse-header__title-text"
               v-bind="titleProps"
               :text-props="{
@@ -142,7 +147,6 @@ function expandRender () {
 }
 
 .vk-collapse-header__title > * + * {
-  margin-left: var(--gap-s, 4px);
-
+  margin-inline-start: var(--gap-s, 4px);
 }
 </style>
