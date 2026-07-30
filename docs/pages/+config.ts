@@ -1,7 +1,10 @@
 import type { Config } from 'vike/types'
-import Layout from '#s/layouts/default/index.vue'
-// const Layout = 'import:#s/layouts/default/index.vue:default'
+import vikeVue from 'vike-vue/config'
+import vikeVueContent from 'vike-vue-content/config'
 
 export default {
-  Layout,
+  title: 'Vunk Flow',
+  description: 'Vunk Flow 组件文档',
+  prerender: true,
+  extends: [vikeVue, vikeVueContent],
 } satisfies Config

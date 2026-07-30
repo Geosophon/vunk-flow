@@ -10,22 +10,15 @@ import createExternal from 'vite-plugin-external'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import { appRoot, srcRoot } from './path.config'
+import { swcDecoratorsPlugin } from '@lib-env/build-utils'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd()) as unknown as ImportMetaEnv
+  const env = loadEnv(mode, process.cwd())
   return {
     base: `${env.VITE_BASE_URL}/`,
     build: {
       outDir: path.resolve(appRoot, `./dist${env.VITE_BASE_URL}`),
-    },
-    esbuild: {
-      tsconfigRaw: {
-        compilerOptions: {
-          experimentalDecorators: true,
-          emitDecoratorMetadata: true,
-        },
-      },
     },
 
     server: {
@@ -74,16 +67,8 @@ export default defineConfig(({ mode }) => {
         // Specify symbolId format
         symbolId: 'icon-[dir]-[name]',
       }),
+      swcDecoratorsPlugin(),
 
     ],
-
-    css: { // https://www.cnblogs.com/crispyChicken/p/18420010
-      preprocessorOptions: {
-        scss: {
-          api: 'modern',
-        },
-      },
-    },
-
   } as UserConfig
 })
