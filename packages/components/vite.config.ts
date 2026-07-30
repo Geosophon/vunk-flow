@@ -4,7 +4,7 @@ import vueJsx from '@vitejs/plugin-vue-jsx'
 import FastGlob from 'fast-glob'
 import path from 'node:path'
 import { libExternal } from '@lib-env/build-constants'
-import { replaceLibAlias } from '@lib-env/build-utils'
+import { replaceLibAlias, swcDecoratorsPlugin } from '@lib-env/build-utils'
 
 export default defineConfig(async () => {
   const buildLibEntry = getBuildLibEntry()
@@ -51,19 +51,11 @@ export default defineConfig(async () => {
       },
     },
 
-    esbuild: {
-      tsconfigRaw: {
-        compilerOptions: {
-          experimentalDecorators: true,
-          emitDecoratorMetadata: true,
-        },
-      },
-    },
-
     plugins: [
       vue(),
       vueJsx(),
       replaceLibAlias(),
+      swcDecoratorsPlugin(),
     ],
   } as UserConfig
 })

@@ -6,7 +6,14 @@ export default defineBuildConfig({
   ],
   clean: true,
   declaration: true,
+  externals: [
+    '@babel/core',
+    '@babel/plugin-proposal-decorators',
+    'vite',
+    'esbuild',
+  ],
   rollup: {
     emitCJS: true,
   },
+  failOnWarn: false,
 })

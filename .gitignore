@@ -6,3 +6,4 @@ docs/public/Esri
 *.tar
 
 .dev
+.qoder
