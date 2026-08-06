@@ -21,11 +21,11 @@ importers:
         specifier: ^2.3.1
         version: 2.3.2(vue@3.5.40(typescript@5.9.3))
       '@logicflow/core':
-        specifier: ^2.2.3
-        version: 2.2.4
+        specifier: ^2.2.5
+        version: 2.2.5
       '@logicflow/vue-node-registry':
-        specifier: ^1.2.3
-        version: 1.2.4(@logicflow/core@2.2.4)(vue@3.5.40(typescript@5.9.3))
+        specifier: ^1.2.5
+        version: 1.2.5(@logicflow/core@2.2.5)(vue@3.5.40(typescript@5.9.3))
       '@skzz/platform':
         specifier: 0.0.0-alpha.76
         version: 0.0.0-alpha.76
@@ -1538,13 +1538,13 @@ packages:
   '@lit/reactive-element@2.1.2':
     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
 
-  '@logicflow/core@2.2.4':
-    resolution: {integrity: sha512-lupgH9pUJ5cv3JB1+U+ahVwgQJyp1QBK6t3TXGOczzL6FwE53z8DYBj91WQQ2dFgDGShdcp4oSY1ZHMDhRZvmQ==}
+  '@logicflow/core@2.2.5':
+    resolution: {integrity: sha512-EO5oL67dJIW9LkyZldemxV2ZRKHIZ31hi0n9z3mditxJflSQ7iMzG5HVeiMrlNvgotI6yH0W5hnVOOmkm3QavA==}
 
-  '@logicflow/vue-node-registry@1.2.4':
-    resolution: {integrity: sha512-ErrxxXK9OlVKRZTcc3jNSD7cPps0EGdhV9M8n6bpwzvFoqe3odInbv8Veivzbc3B7+97aom7G7h7EAtI81rGOg==}
+  '@logicflow/vue-node-registry@1.2.5':
+    resolution: {integrity: sha512-qndYh+/fV2R6YzHx9qS+F2FVXDTXaigy4TBok9T3L7ls+IykPiEPzjhKVXry4JkySkERGUl+T/3R3ScTjPpLhQ==}
     peerDependencies:
-      '@logicflow/core': 2.2.4
+      '@logicflow/core': ^2.2.5
       '@vue/composition-api': ^1.0.0-rc.10
       vue: ^2.0.0 || >=3.0.0
     peerDependenciesMeta:
@@ -2291,6 +2291,7 @@ packages:
     resolution: {integrity: sha512-PwHXCCS2n64/1Ot6rP1YEYA02MGYBcQlr8CSZZyrUG2O7NH6NklYmvr9v3Jy+5e/eDeNchc/ukmKJi9LuflMIQ==}
     cpu: [loong64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-loong64-musl@4.62.3':
     resolution: {integrity: sha512-vUjxINQu3RC8NZS3ykk1gN65gIz8pAopOq2HXuZhiIxHdx7TFvDG+jgrdSgInu1Eza4/Rfi2VzZgyIgEH4WOaw==}
@@ -2332,6 +2333,7 @@ packages:
     resolution: {integrity: sha512-V4KtWtQfAFMU7+9/A/VDps/VI8CHd3cYz0L8sgJzz8qK7eY7wI4ruFD82UYIYvW9Z4DtlTfhQcsl4XyPHW5uSg==}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@rollup/rollup-linux-x64-musl@4.62.3':
     resolution: {integrity: sha512-LBx9LYXvj2CBkMkjLdNAWLwH0MLMin7do2VcVo9kVPibGLkY0BQQut2fv7NVqkXqZ/CrAu9LqDHVV1xHCMpCPw==}
@@ -5749,6 +5751,7 @@ packages:
 
   jpeg-exif@1.1.4:
     resolution: {integrity: sha512-a+bKEcCjtuW5WTdgeXFzswSrdqi0jk4XlEtZlx5A94wCoBpFjfFTbo/Tra5SpNCl/YFZPvcV1dJc+TAYeg6ROQ==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   js-base64@2.6.4:
     resolution: {integrity: sha512-pZe//GGmwJndub7ZghVHz7vjb2LgC1m8B07Au3eYqeqv9emhESByMXxaEgkUkEqJe87oBbSniGYoQNIBklc7IQ==}
@@ -8035,6 +8038,7 @@ packages:
 
   uuid@9.0.1:
     resolution: {integrity: sha512-b+1eJOlsR9K8HJpow9Ok3fiWOWSIcIzXodvv0rQjVoOVNpWMpxf1wZNpt4y9h10odCNrqnYp1OBzRktckBe3sA==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   v8flags@4.0.1:
@@ -9841,7 +9845,7 @@ snapshots:
     dependencies:
       '@lit-labs/ssr-dom-shim': 1.6.0
 
-  '@logicflow/core@2.2.4':
+  '@logicflow/core@2.2.5':
     dependencies:
       classnames: 2.5.1
       lodash-es: 4.18.1
@@ -9854,9 +9858,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@logicflow/vue-node-registry@1.2.4(@logicflow/core@2.2.4)(vue@3.5.40(typescript@5.9.3))':
+  '@logicflow/vue-node-registry@1.2.5(@logicflow/core@2.2.5)(vue@3.5.40(typescript@5.9.3))':
     dependencies:
-      '@logicflow/core': 2.2.4
+      '@logicflow/core': 2.2.5
       lodash-es: 4.18.1
       vue: 3.5.40(typescript@5.9.3)
       vue-demi: 0.14.10(vue@3.5.40(typescript@5.9.3))

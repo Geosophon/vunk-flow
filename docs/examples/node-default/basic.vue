@@ -7,7 +7,8 @@ import { VkAnchorSegment } from '@vunk-flow/components/anchor-segment'
 import { VkLogicFlow } from '@vunk-flow/components/logic-flow'
 
 import { VkNodeDefault } from '@vunk-flow/components/node-default'
-import { nextTick } from 'vue'
+import { nextTick, ref } from 'vue'
+import { VkfSelect } from '@vunk/form'
 
 const renderData = {
   // 节点数据
@@ -54,6 +55,7 @@ function getAnchor (
     id: `${this.id}_bottom`,
   }
 }
+const value = ref<string[]>([])
 </script>
 
 <template>
@@ -65,19 +67,27 @@ function getAnchor (
       @load="flowLoad"
     >
       <VkNodeDefault type="node-default" :anchors="['start', 'segment']">
-        <div>
+        <div class="w-300px h-500px">
           <h3>Node Default</h3>
           <p>这是一个默认节点的示例。</p>
           <VkAnchorSegment
             :get-anchor="getAnchor"
           ></VkAnchorSegment>
+          <VkfSelect
+            v-model="value"
+            :multiple="true"
+            :allow-create="true"
+            :options="[
+              { label: '选项1', value: '1' },
+              { label: '选项2', value: '2' },
+              { label: '选项3', value: '3' },
+            ]"
+            :filterable="true"
+            :teleported="true"
+          ></VkfSelect>
 
-          32132131
 
-          <h3>Node Default</h3>
-          <p>这是一个默认节点的示例。</p>
-          <h3>Node Default</h3>
-          <p>这是一个默认节点的示例。</p>
+     
         </div>
         <template #anchor_pane>
           321321
