@@ -4,7 +4,7 @@ import type { AnchorConfig } from './types'
 import { EventType, formatData } from '@logicflow/core'
 import { VueNodeModel } from '@logicflow/vue-node-registry'
 import { has, mapKeys, set } from 'lodash-es'
-import { action, toJS } from 'mobx'
+import { action, observable, toJS } from 'mobx'
 import { MagnetRule } from './const'
 
 export type RegisterNodeTranslate = (path: string, fallback: string) => string
@@ -13,6 +13,23 @@ export class RegisterNodeModel extends VueNodeModel {
   anchorsContext: __VkAnchorSegment.AnchorSegmentRendererContext = { items: [], attrs: {} }
   isRtl = false
   ruleTranslate?: RegisterNodeTranslate
+
+  /**
+   * @description
+   * 锚点配置由 Vue 侧渲染结果写入 anchorsContext，它不是可观察对象，
+   * 仅靠 x/y/width/height 变化无法感知锚点位置被重新计算。
+   * 用版本号驱动视图重新读取 anchors。
+   */
+  readonly anchorsVersion = observable.box(0)
+
+  @action updateAnchors () {
+    this.anchorsVersion.set(this.anchorsVersion.get() + 1)
+  }
+
+  get anchors () {
+    this.anchorsVersion.get()
+    return super.anchors
+  }
 
   translate (path: string, fallback: string) {
     return this.ruleTranslate?.(path, fallback) ?? fallback
