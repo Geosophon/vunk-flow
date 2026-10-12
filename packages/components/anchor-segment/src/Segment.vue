@@ -53,7 +53,8 @@ function read () {
 
   nextTick(() => {
     // 触发锚点位置更新
-    node.moveTo(node.x, node.y)
+    // anchorsContext 不是可观察对象，需要通知节点重新读取锚点配置
+    ;(node as unknown as { updateAnchors?: () => void }).updateAnchors?.()
 
     if (props.id) {
       node.graphModel.getAnchorOutgoingEdge(props.id)
