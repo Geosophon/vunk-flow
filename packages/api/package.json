@@ -1,0 +1,11 @@
+{
+  "name": "@vunk-flow/api",
+  "private": true,
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
+  }
+}

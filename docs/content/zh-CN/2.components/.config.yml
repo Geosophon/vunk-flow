@@ -1,0 +1,5 @@
+navigation:
+  label: 组件
+header:
+  enable: true
+redirect: basic/logic-flow

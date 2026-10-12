@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "jsx": "preserve",
+    "allowJs": true,
+    "sourceMap": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "lib": [
+      "ESNext", "DOM", "dom.iterable"
+    ],
+    "rootDir": "../"
+  },
+  "include": [
+    "app.d.ts",
+
+    "components/**/*.ts",
+    "components/**/*.vue",
+
+    "pages/**/*.ts",
+    "pages/**/*.tsx",
+    "pages/**/*.vue",
+
+    "examples/**/*.ts",
+    "examples/**/*.tsx",
+    "examples/**/*.vue",
+
+    "../typings/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

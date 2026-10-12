@@ -1,0 +1,17 @@
+{
+  "name": "@vunk/flow",
+  "version": "1.3.1",
+  "description": "",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "main": "index.ts",
+  "peerDependencies": {
+    "mobx": "5.x"
+  },
+  "scripts": {
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
+  }
+}

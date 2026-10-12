@@ -1,0 +1,11 @@
+{
+  "name": "@vunk-flow/styles",
+  "description": "",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "main": "index.ts",
+  "scripts": {
+    "build": "vite build"
+  }
+}

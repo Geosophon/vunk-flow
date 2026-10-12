@@ -1,0 +1,16 @@
+{
+  "name": "@vunk-flow/shared",
+  "private": true,
+  "module": "index.ts",
+  "scripts": {
+    "build": "run-p build:es build:types",
+    "build:es": "vite build",
+    "build:types": "vue-tsc"
+  },
+  "dependencies": {
+    "qs": "^6.11.0"
+  },
+  "devDependencies": {
+    "@types/qs": "^6.9.7"
+  }
+}

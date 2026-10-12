@@ -1,0 +1,14 @@
+{
+  "name": "@vunk-flow/docs",
+  "type": "module",
+  "scripts": {
+    "dev": "vike dev",
+    "build": "vike build",
+    "preview": "vike build && vike preview"
+  },
+  "dependencies": {
+    "@comark/vue": "^0.4.0",
+    "comark": "^0.4.0",
+    "shiki": "^4.3.1"
+  }
+}
