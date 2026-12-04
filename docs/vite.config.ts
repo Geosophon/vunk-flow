@@ -4,6 +4,7 @@ import vike from 'vike/plugin'
 import { UserConfig, defineConfig, loadEnv } from 'vite'
 import unocss from 'unocss/vite'
 import { swcDecoratorsPlugin } from '@lib-env/build-utils'
+import { docsDemoCollect } from './plugins/docs-demo-collect'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
@@ -18,6 +19,7 @@ export default defineConfig(({ mode }) => {
       target: ['esnext'],
     },
     plugins: [
+      docsDemoCollect(),
       vike(),
       vue(),
       vueJsx({}),
