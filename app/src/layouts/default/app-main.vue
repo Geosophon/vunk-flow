@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useKeepAliverStore } from '@skzz/platform/stores/keep-aliver'
+import { useKeepAliverStore } from '@/stores/keep-aliver'
 
 const keepAliverStore = useKeepAliverStore()
 keepAliverStore.collectingInclude()

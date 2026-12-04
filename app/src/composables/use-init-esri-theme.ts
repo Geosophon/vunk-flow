@@ -1,5 +1,5 @@
 import esriConfig from '@arcgis/core/config'
-import { useSharedDark } from '@skzz/platform/composables'
+import { useSharedDark } from '@/composables/use-shared-dark'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { watch } from 'vue'
 

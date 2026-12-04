@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { AnyFunc } from '@vunk/core'
 import type { Ref } from 'vue'
-import { SkAppIcon } from '@skzz/platform/components/app-icon'
-import { VkRoutesMenuContent } from '@vunk/skzz/components/routes-menu-content'
+import VkAppIcon from '_c/AppIcon/index.vue'
+import { VkRoutesMenuContent } from '@vunk/plus/components/routes-menu-content'
 import LinkVue from '_c/MenuLink/index.vue'
 import { ElMenu } from 'element-plus'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -72,7 +72,7 @@ onMounted(async () => {
               :data="data"
               :to="href"
             >
-              <SkAppIcon
+              <VkAppIcon
                 v-if="data.meta?.icon"
                 class="layout-default-aside-item-icon"
                 :icon="data.meta.icon"
@@ -90,7 +90,7 @@ onMounted(async () => {
               :data="data"
               :to="href"
             >
-              <SkAppIcon
+              <VkAppIcon
                 v-if="data.meta?.icon"
                 class="layout-default-aside-item-icon"
                 :icon="data.meta.icon"

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { Moon, Sunny } from '@element-plus/icons-vue'
-import { useSharedDark } from '@skzz/platform/composables'
+import { useSharedDark } from '@/composables/use-shared-dark'
 import { ElSwitch } from 'element-plus'
 
 const isDark = useSharedDark()
