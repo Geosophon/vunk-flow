@@ -1,4 +1,4 @@
-import { baseFontSize } from '@skzz/platform/theme'
+import { baseFontSize } from '@/theme'
 import { ToggleHandler } from '@vunk/core/shared/utils-class'
 import { loadStyleString } from '@vunk/core/shared/utils-dom'
 import { defineStore } from 'pinia'

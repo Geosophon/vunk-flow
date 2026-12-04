@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { useSharedDark } from '@skzz/platform/composables'
+import { useSharedDark } from '@/composables/use-shared-dark'
 import { VaBasemapToggle, VaBasemapToggleNextBasemap, VaMapView, VaTdtBasemap } from '@vuesri/core'
 import { VaZoom } from '@vuesri/core/components/zoom'
 import { Deferred } from '@vunk/core/shared/utils-promise'

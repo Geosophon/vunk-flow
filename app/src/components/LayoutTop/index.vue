@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useThemeStore } from '@/stores/theme'
-import { logout } from '@skzz/platform/api/login'
+import { logout } from '@/api/login'
 import DarkSwitch from '_c/DarkSwitch/index.vue'
 import SizeCtrl from '_c/SizeCtrl/index.vue'
 import { ElAvatar } from 'element-plus'
