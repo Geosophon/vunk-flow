@@ -1,6 +1,6 @@
-import { useUserStore } from '@skzz/platform/stores/user'
-import { getToken, removeToken } from '@vunk/skzz/shared/utils-auth'
 import { usePermissionStore } from '@/stores/permission'
+import { useUserStore } from '@/stores/user'
+import { getToken, removeToken } from '@/shared/utils-auth'
 import router from './router'
 
 const whiteList: (RegExp | string)[] = [/^\/login/, /^\/_play/] // no redirect whitelist
@@ -8,21 +8,6 @@ const whiteList: (RegExp | string)[] = [/^\/login/, /^\/_play/] // no redirect w
 const loginPath = '/login'
 
 router.beforeEach(async (to, from, next) => {
-  /**
-   * 当在登录页面时
-   * 通过 publicFetch 获取平台信息
-   * 这将重写 platformFetch 的 baseURL
-   * 这个功能仅在 平台管理系统 中使用
-   */
-  // const platformStore = usePlatformStore()
-  // if (to.path.includes('/login')) {
-  //   const platform = to.params.platform as string
-  //   await platformStore.setPlatformInfoByCode(platform)
-  // }
-  // const platformInfo  = await platformStore.getPlatformInfo()
-  // loginPath = '/login/' +  platformInfo.code
-  /* ------------------------------------------------ */
-
   const userStore = useUserStore()
   const permissionStore = usePermissionStore()
 
@@ -47,10 +32,8 @@ router.beforeEach(async (to, from, next) => {
       }
       else {
         try {
-          // get user info
-          // note: roles must be a object array! such as: ['admin'] or ,['developer','editor']
-          // const { roles } = await store.dispatch('user/getInfo')
-          await userStore.setPuppet()
+          // 恢复租户 / 应用上下文，再用 token 拉用户信息
+          await userStore.setPuppetFromRemote()
           await userStore.setUserInfoByToken()
 
           // [TODO] if rUserInfo get roles.length ===  0
@@ -66,12 +49,10 @@ router.beforeEach(async (to, from, next) => {
           // hack method to ensure that addRoutes is complete
           // set the replace: true, so the navigation will not leave a history record
           next({ ...to, replace: true })
-          // next()
         }
         catch (error) {
           console.error(error)
           // remove token and go to login page to re-login
-          // await store.dispatch('user/resetToken')
           removeToken()
           next(loginPath)
         }
@@ -93,8 +74,6 @@ router.beforeEach(async (to, from, next) => {
     else {
       // other pages that do not have permission to access are redirected to the login page.
       next(loginPath)
-
-      // NProgress.done()
     }
   }
 })

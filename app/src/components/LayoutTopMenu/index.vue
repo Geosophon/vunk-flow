@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { RouteRecordRaw } from 'vue-router'
-import { SkAppIcon } from '@skzz/platform/components/app-icon'
-import { VkRoutesMenuContent } from '@vunk/skzz/components/routes-menu-content'
+import VkAppIcon from '_c/AppIcon/index.vue'
+import { VkRoutesMenuContent } from '@vunk/plus/components/routes-menu-content'
 import LinkVue from '_c/MenuLink/index.vue'
 import { filterDeep } from 'deepdash-es/standalone'
 import { ElMenu } from 'element-plus'
@@ -67,11 +67,11 @@ onMounted(() => {
           :data="data"
           :to="href"
         >
-          <SkAppIcon
+          <VkAppIcon
             v-if="data.meta?.icon"
             class="mb-.2"
             :icon="data.meta.icon"
-          ></SkAppIcon>
+          ></VkAppIcon>
 
           {{ viewsStore.addBaseViewToRecord(href, data) }}
         </LinkVue>
@@ -87,11 +87,11 @@ onMounted(() => {
           :data="data"
           :to="href"
         >
-          <SkAppIcon
+          <VkAppIcon
             v-if="data.meta?.icon"
             class="mb-.2"
             :icon="data.meta.icon"
-          ></SkAppIcon>
+          ></VkAppIcon>
         </LinkVue>
 
         <span>

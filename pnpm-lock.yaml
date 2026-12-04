@@ -26,9 +26,6 @@ importers:
       '@logicflow/vue-node-registry':
         specifier: ^1.2.5
         version: 1.2.5(@logicflow/core@2.2.5)(vue@3.5.40(typescript@5.9.3))
-      '@skzz/platform':
-        specifier: 0.0.0-alpha.76
-        version: 0.0.0-alpha.76
       '@vuesri/core':
         specifier: ^2.0.0
         version: 2.1.0(@arcgis/core@4.34.8)(@vunk/core@1.6.9)(vue@3.5.40(typescript@5.9.3))
@@ -80,9 +77,6 @@ importers:
       '@vunk/shared':
         specifier: ^0.8.17
         version: 0.8.20
-      '@vunk/skzz':
-        specifier: 0.0.0-alpha.111
-        version: 0.0.0-alpha.111
       element-plus:
         specifier: 2.14.2
         version: 2.14.2(vue@3.5.40(typescript@5.9.3))
@@ -2433,9 +2427,6 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
-  '@skzz/platform@0.0.0-alpha.76':
-    resolution: {integrity: sha512-I8K4Z/nygAujYPpxf5v/T03WusSolwXCfPO01sEyBtraNFhoZYgrSGfpA3UvZyB5CQF7FBxrWrP8KjNVMYmlsg==}
-
   '@stylistic/eslint-plugin@2.13.0':
     resolution: {integrity: sha512-RnO1SaiCFHn666wNz2QfZEFxvmiNRqhzaMXHXxXXKt+MEP7aajlPxUSMIQpKAaJfverpovEYqjBOXDq6dDcaOQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
@@ -3499,9 +3490,6 @@ packages:
 
   '@vunk/shared@0.8.20':
     resolution: {integrity: sha512-vJJltmDPQq0GnX7IsfN0wjq7NebuDUv/tj675hP5sL1RYmzhBGIgBuq4ImtHlmudOzubsIyGyWtkFQqH2FMaqA==}
-
-  '@vunk/skzz@0.0.0-alpha.111':
-    resolution: {integrity: sha512-Vk/47vffp+RsFXIN0qjdZ943YibHqMuv9SHzsSXGQImXY8p3EO4nJgdXvEyig4FaKZZhIGxNXsYAO9VC8wl3YA==}
 
   '@webassemblyjs/ast@1.14.1':
     resolution: {integrity: sha512-nuBEDgQfm1ccRp/8bCQrx1frohyufl4JlbMMZ4P1wpeOfDhF6FQkxZJ1b/e+PLwr6X1Nhw6OLme5usuBWYBvuQ==}
@@ -10452,8 +10440,6 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
-  '@skzz/platform@0.0.0-alpha.76': {}
-
   '@stylistic/eslint-plugin@2.13.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)':
     dependencies:
       '@typescript-eslint/utils': 8.65.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
@@ -11695,8 +11681,6 @@ snapshots:
   '@vunk/plus@1.13.1': {}
 
   '@vunk/shared@0.8.20': {}
-
-  '@vunk/skzz@0.0.0-alpha.111': {}
 
   '@webassemblyjs/ast@1.14.1':
     dependencies:

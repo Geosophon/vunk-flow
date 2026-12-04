@@ -1,7 +1,7 @@
 import type { NormalObject } from '@vunk/core'
 import { useThemeStore } from '@/stores/theme'
-import { useSharedDark } from '@skzz/platform/composables'
-import { baseFontSize, baseGap, elBgColorWithMode, elBorderColorWithMode, elColorWithMode, elFillColorWithMode, elMenuTheme, elTableV2Theme, elTextColorWithMode, layoutTopTheme, namedFontSize, namedGap } from '@skzz/platform/theme'
+import { useSharedDark } from '@/composables/use-shared-dark'
+import { baseFontSize, baseGap, elBgColorWithMode, elBorderColorWithMode, elColorWithMode, elFillColorWithMode, elMenuTheme, elTableV2Theme, elTextColorWithMode, layoutTopTheme, namedFontSize, namedGap } from '@/theme'
 import { nextTick, watch } from 'vue'
 import { useInitEsriTheme } from './use-init-esri-theme'
 

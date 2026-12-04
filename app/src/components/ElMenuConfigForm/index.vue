@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import type { AllTemplatesSource } from '@vunk/form'
-import { elMenuTheme } from '@skzz/platform/theme'
+import { elMenuTheme } from '@/theme'
 import { VkfForm } from '@vunk/form'
 
 const formItems: AllTemplatesSource<keyof typeof elMenuTheme['default']>[] = [

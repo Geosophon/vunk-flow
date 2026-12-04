@@ -1,8 +1,21 @@
-import type { Pagination } from '@skzz/platform'
-import type { QueryRData, RestFetchQueryOptions } from '@vunk/skzz'
+import type { RestFetchRequestOptions } from '@vunk/shared/fetch'
 import type { Workflow } from './types'
-import { request } from '@skzz/platform/shared/fetch/platform'
+import { request } from '@/api/fetch/platform'
 import { MENU_DATA } from './const'
+
+/** 分页参数 */
+export interface Pagination {
+  pageNum?: number
+  pageSize?: number
+  [key: string]: any
+}
+
+/** 业务查询返回的单个数据集 */
+export interface QueryRData<T> {
+  datas: T[]
+  total?: number
+  [key: string]: any
+}
 
 /**
  * https://www.apifox.cn/link/project/1903413/apis/api-69170149
@@ -26,7 +39,7 @@ export function rWorkflows (query: Partial<Workflow>, pagination?: Pagination) {
       ...MENU_DATA,
       buttonId: 'search',
     },
-  } as RestFetchQueryOptions).then((res) => {
+  } as RestFetchRequestOptions).then((res) => {
     return res.datas[0]
   })
 }

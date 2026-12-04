@@ -1,4 +1,4 @@
-import { namedFontSize, namedGap, unoShortcuts } from '@skzz/platform/theme'
+import { namedFontSize, namedGap, unoShortcuts } from './src/theme'
 import { createUnocssSettings } from '@vunk/shared/vite/unocss'
 import { defineConfig } from 'unocss'
 

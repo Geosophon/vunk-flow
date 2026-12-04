@@ -1,4 +1,4 @@
-import { useTheme } from '@skzz/platform/composables'
+import { useTheme } from '@/composables/use-root-styles'
 import { defineStore } from 'pinia'
 
 export const useThemeStore = defineStore('theme', () => {
