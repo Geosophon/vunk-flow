@@ -2,7 +2,7 @@
   "name": "@vunk-flow/components",
   "description": "",
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "keywords": [],
   "scripts": {
     "build": "run-p build:es build:types",

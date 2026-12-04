@@ -2,7 +2,7 @@
   "name": "@vunk-flow/styles",
   "description": "",
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "keywords": [],
   "main": "index.ts",
   "scripts": {

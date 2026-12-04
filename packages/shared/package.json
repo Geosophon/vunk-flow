@@ -1,5 +1,6 @@
 {
   "name": "@vunk-flow/shared",
+  "license": "MIT",
   "private": true,
   "module": "index.ts",
   "scripts": {

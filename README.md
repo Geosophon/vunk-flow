@@ -4,6 +4,7 @@
 
 [![Docs](https://img.shields.io/badge/docs-online-3b82f6)](https://geosophon.github.io/vunk-flow/)
 [![Deploy Docs](https://github.com/Geosophon/vunk-flow/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/Geosophon/vunk-flow/actions/workflows/deploy-docs.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6)](./LICENSE)
 
 **[在线文档 →](https://geosophon.github.io/vunk-flow/)** ｜ [快速开始](https://geosophon.github.io/vunk-flow/zh-CN/guide/quick-start) ｜ [组件](https://geosophon.github.io/vunk-flow/zh-CN/components/basic/logic-flow)
 
@@ -64,3 +65,7 @@ Issue / PR 都欢迎：<https://github.com/Geosophon/vunk-flow/issues>
 pnpm lint          # eslint（docs）
 pnpm lint:fix      # oxlint 自动修复
 ```
+
+## 许可证
+
+[MIT](./LICENSE) © 2026 EralChen

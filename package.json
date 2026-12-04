@@ -1,4 +1,7 @@
 {
+  "name": "vunk-flow",
+  "private": true,
+  "license": "MIT",
   "scripts": {
     "app:dev": "pnpm run -C app dev",
     "ssr:dev": "pnpm run -C app-ssr dev",
