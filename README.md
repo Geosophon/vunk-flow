@@ -1,76 +1,66 @@
-# 开发集成模板
+# vunk-flow
 
-前端 monorepo 项目开发模板，集成了 Vue3 应用、SSR 应用、组件库和自动化工具等多个功能模块。
+> 基于 [LogicFlow](https://logicflow.tongji.edu.cn/) 的 AI 工作流编排前端，也是可以直接开新项目的 Vue 3 monorepo 底座。
+
+[![Docs](https://img.shields.io/badge/docs-online-3b82f6)](https://geosophon.github.io/vunk-flow/)
+[![Deploy Docs](https://github.com/Geosophon/vunk-flow/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/Geosophon/vunk-flow/actions/workflows/deploy-docs.yml)
+
+**[在线文档 →](https://geosophon.github.io/vunk-flow/)** ｜ [快速开始](https://geosophon.github.io/vunk-flow/zh-CN/guide/quick-start) ｜ [组件](https://geosophon.github.io/vunk-flow/zh-CN/components/basic/logic-flow)
+
+## 是什么
+
+把「画布 + 节点 + 连线 + 节点表单 + 运行态」拆成可复用的 Vue 组件包：新增一种节点（换个大模型、加个检索、加个人工确认）只写一个包，不用动渲染层。
+
+- **画布层** — `logic-flow` / `logic-flow-render` / `register-node` / `register-edge`，把 LogicFlow 实例、渲染、注册拆开
+- **节点层** — `app-node-start`、`app-node-if-else`、`app-node-loop`、`app-node-user-upload`、`app-node-image-understanding`、`app-node-ai-chat` …… 每种节点自带表单、端口和输出
+- **应用外壳** — `app/` 里是完整后台：布局、菜单、权限、暗色主题、keep-alive、请求封装，接后端只改 `.env.*` 与 `api/`
+- **文档同仓** — `docs/` 基于 [vike-vue-content](https://github.com/Geosophon/vike-vue-content)，markdown + 可交互示例，推 master 自动部署到 GitHub Pages
+
+## 快速开始
+
+要求 Node >= 18、pnpm 11。
+
+```bash
+pnpm install      # postinstall 会给 packages/* 打 dev 桩，改源码即时生效
+
+pnpm app:dev      # 主应用      http://localhost:5173
+pnpm dev          # 文档站      http://localhost:9789
+
+pnpm app:build    # 主应用产物  app/dist
+pnpm docs:build   # 文档站产物  docs/dist/client
+pnpm build        # packages/* 打包（gulp 流水线）
+```
+
+主应用的 `/api` 在开发期代理到 `https://llm.geosophon.com/api`（见 `app/vite.config.mts`）。没有后端时登录接口会失败，想看画布直接跑文档站。
 
 ## 目录结构
 
 ```
-├── app/                    # 主应用 (Vue3 SPA)
-├── app-ssr/               # SSR 应用
-├── docs/                  # 文档站点
-├── internal/              # 内部构建工具
-│   ├── build-constants/   # - 构建常量
-│   ├── build-utils/       # - 构建工具函数
-│   └── path/             # - 路径处理工具
-├── packages/              # 共享的包, 各应用可直接引用
-│   ├── api/              # - API 接口
-│   ├── components/       # - UI 组件
-│   ├── composables/      # - 组合式函数
-│   ├── entry/           # - 入口文件
-│   ├── shared/          # - 共享工具/类型
-│   ├── stores/          # - 状态管理
-│   └── theme/           # - 主题相关
-├── scripts/              # 项目脚本
-│   ├── app/             # - 应用相关脚本
-│   ├── build/           # - 构建脚本
-│   ├── create/          # - 创建工具
-│   ├── docker/          # - Docker 相关
-│   └── docs/            # - 文档工具
-├── slidev/              # 演示文稿
-├── tips/                # 使用说明文档
-├── typings/            # 全局类型定义
-└── webdriver/          # 自动化测试
+├── app/           主应用（Vue 3 SPA）
+├── docs/          文档站（Vike + vike-vue-content，预渲染）
+├── packages/      可独立构建的包
+│   ├── components/   画布、节点、边、表单、UI
+│   ├── shared/       fetch / 工具 / 类型
+│   ├── composables/  组合式函数
+│   ├── stores/       跨应用 store
+│   └── icons/ locale/ styles/ entry/ api/
+├── internal/      构建期工具（build-utils / build-constants / path）
+├── scripts/       gulp 脚本：build / publish / docker / 脚手架
+├── typings/       全局类型
+└── tips/ todo/    笔记与待办
 ```
 
-:::tip
-`app-ssr` , `slidev`, `webdriver` 是可选的目录, 若你的项目不需要它们, 直接删除即可！
-:::
+更细的说明见文档里的[目录结构](https://geosophon.github.io/vunk-flow/zh-CN/guide/project-structure)。
 
 ## 技术栈
 
-- Vue 3
-- TypeScript
-- Vite
-- pnpm workspace
-- UnoCSS
-- ESLint
-- Vitest
+Vue 3 · TypeScript · Vite · Vike · pnpm workspace · UnoCSS · Element Plus · LogicFlow · Pinia · Vitest
 
-## 开发说明
+## 贡献
 
-1. 安装依赖
-```bash
-pnpm install
-```
-
-2. 运行主应用
-```bash
-pnpm --filter app dev
-```
-
-3. 运行 SSR 应用
-```bash
-pnpm --filter app-ssr dev
-```
-
-4. 运行文档站点
-```bash
-pnpm --filter docs dev
-```
-
-5. `packages/**` 可被打成 npm 包
+Issue / PR 都欢迎：<https://github.com/Geosophon/vunk-flow/issues>
 
 ```bash
-pnpm build
+pnpm lint          # eslint（docs）
+pnpm lint:fix      # oxlint 自动修复
 ```
-
